@@ -13,6 +13,13 @@ import {
   Settings,
   Sparkles,
   Users,
+  Package,
+  Layout,
+  Users2,
+  Shield,
+  Paperclip,
+  Phone,
+  Calendar,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -23,6 +30,13 @@ const NAV_ITEMS = [
   { href: "/pipeline", label: "Pipeline", icon: KanbanSquare, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/tasks", label: "Tasks", icon: CheckSquare, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/reports", label: "Reports", icon: FileBarChart, roles: ["ADMIN", "MANAGER"] },
+  { href: "/products", label: "Products", icon: Package, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/campaigns", label: "Campaigns", icon: Layout, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/settings/sales-teams", label: "Sales Teams", icon: Users2, roles: ["ADMIN", "MANAGER"] },
+  { href: "/settings/roles", label: "Roles", icon: Shield, roles: ["ADMIN"] },
+  { href: "/attachments", label: "Attachments", icon: Paperclip, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/meetings", label: "Meetings", icon: Calendar, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/calls", label: "Calls", icon: Phone, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/settings", label: "Settings", icon: Settings, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
 ] as const;
 

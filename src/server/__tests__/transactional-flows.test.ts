@@ -14,7 +14,7 @@ vi.mock("next/headers", () => ({
 import { POST as loginRoute } from "@/app/api/auth/login/route";
 import { POST as leadsPost } from "@/app/api/leads/[id]/route";
 import { POST as contactsPost } from "@/app/api/contacts/[id]/route";
-import { POST as sequencesPost } from "@/app/api/sequences/[id]/route";
+import { POST as sequencesPost } from "@/app/api/sequences/[[...id]]/route";
 import { PATCH as settingsPatch } from "@/app/api/settings/[[...section]]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";

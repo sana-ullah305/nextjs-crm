@@ -76,7 +76,7 @@ function logout() {
 describe("Auth /me and /logout routes", () => {
   it("returns 401 for /me without session", async () => {
     cookieStore.clear();
-    const res = await meGet(makeRequest("/api/auth/me") as never);
+    const res = await meGet();
     expect(res.status).toBe(401);
     const body = await res.json();
     expect(body.error.code).toBe("UNAUTHORIZED");
@@ -84,7 +84,7 @@ describe("Auth /me and /logout routes", () => {
 
   it("returns user data for /me with valid session", async () => {
     await loginAs("auth@example.org");
-    const res = await meGet(makeRequest("/api/auth/me") as never);
+    const res = await meGet();
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data.email).toBe("auth@example.org");
@@ -98,7 +98,7 @@ describe("Auth /me and /logout routes", () => {
     cookieStore.clear();
     cookieStore.set("crm_session", { name: "crm_session", value: "invalid-token" });
     
-    const res = await meGet(makeRequest("/api/auth/me") as never);
+    const res = await meGet();
     expect(res.status).toBe(401);
   });
 
@@ -106,11 +106,11 @@ describe("Auth /me and /logout routes", () => {
     await loginAs("auth@example.org");
     
     // Verify we're logged in
-    let res = await meGet(makeRequest("/api/auth/me") as never);
+    let res: any = await meGet();
     expect(res.status).toBe(200);
 
     // Logout
-    res = await call(logoutPost, makeRequest("/api/auth/logout", { method: "POST" }) as never);
+    res = await logoutPost();
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data.ok).toBe(true);
@@ -123,13 +123,13 @@ describe("Auth /me and /logout routes", () => {
     expect(sessions).toHaveLength(0);
 
     // Verify /me now returns 401
-    res = await meGet(makeRequest("/api/auth/me") as never);
+    res = await meGet();
     expect(res.status).toBe(401);
   });
 
   it("handles logout without existing session gracefully", async () => {
     cookieStore.clear();
-    const res = await call(logoutPost, makeRequest("/api/auth/logout", { method: "POST" }) as never);
+    const res = await logoutPost();
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data.ok).toBe(true);

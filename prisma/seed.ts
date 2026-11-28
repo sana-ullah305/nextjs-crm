@@ -1,3 +1,4 @@
+import "dotenv/config";
 /**
  * Seed script: realistic development data.
  *

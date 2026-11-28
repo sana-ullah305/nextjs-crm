@@ -34,7 +34,7 @@ import { POST as loginRoute } from "@/app/api/auth/login/route";
 import {
   GET as sequencesGet,
   POST as sequencesPost,
-} from "@/app/api/sequences/[id]/route";
+} from "@/app/api/sequences/[[...id]]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
 

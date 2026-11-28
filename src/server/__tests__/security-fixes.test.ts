@@ -20,7 +20,7 @@ import { GET as dealsGet, GET as dealsGetSingle } from "@/app/api/deals/[id]/rou
 import { GET as companiesGet, PATCH as companiesPatch } from "@/app/api/companies/[id]/route";
 import { GET as mergePreviewGet } from "@/app/api/merge/preview/route";
 import { PATCH as usersPatch } from "@/app/api/users/[id]/route";
-import { POST as sequencesPost } from "@/app/api/sequences/[id]/route";
+import { POST as sequencesPost } from "@/app/api/sequences/[[...id]]/route";
 import { GET as unsubscribeGet } from "@/app/api/unsubscribe/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";

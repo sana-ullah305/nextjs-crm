@@ -58,7 +58,7 @@ function makeRequest(pathname: string, init?: { method?: string; headers?: Recor
 }
 
 function ctx(id: string | undefined, memberId?: string) {
-  return { params: Promise.resolve({ id, memberId }) };
+  return { params: Promise.resolve({ id: id as string, memberId: memberId as string }) };
 }
 
 const sessionCache = new Map<string, string>(); // email -> session token value
