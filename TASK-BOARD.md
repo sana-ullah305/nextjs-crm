@@ -17,7 +17,7 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 | 6 QA & optimization | COMPLETE |
 | 7 Final delivery | IN PROGRESS (gap-closing agents) |
 
-## Verification Gate (develop @ 2a7e1d3)
+## Verification Gate (develop @ d3cbb65)
 
 | Check | Command | Result |
 |-------|---------|--------|
@@ -38,17 +38,24 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 - `.env` (DATABASE_URL, APP_URL, SCHEDULER_SECRET, ENCRYPTION_KEY) — never commit.
 - Dev server: `npm run start` on :3000 inside proot container.
 
-## Outstanding Gaps (from compliance audit) — assigned to gap-closing agents
-| Gap | Agent |
-|-----|-------|
-| Lead CSV export (API + UI) | Backend + Frontend |
-| Contact categories; company notes/attachments/hierarchy | DB Architect + Frontend |
-| Deal tags + deal→team assignment + forecasting view | CRM Logic + Frontend |
-| Custom activity types + recurring tasks | Backend + DB Architect |
+## Gap-Closing Progress
+
+### ✅ COMPLETED (merged to develop)
+| Gap | Agent | Merge Commit |
+|-----|-------|--------------|
+| Lead CSV export (API) | Backend | afaa91b |
+| Custom activity types + recurring tasks + invoice status + webhooks config | Backend | afaa91b |
+| Contact categories; company notes/attachments/hierarchy | DB Architect + Frontend | 45e8934 |
+| Deal tags + deal→team assignment + forecasting view | CRM Logic + Frontend | 144ffdf |
+| Report drill-down filters, Excel export, forecast report | Reporting/Analytics | 03ff8ab |
+| Automation/workflow rules engine + config UI | Automation/Workflow | dbe0a55 |
+| Product/price-list/quotation/sales-order/campaign management UI | Frontend + Integration | d3cbb65 |
+
+### ⏳ REMAINING GAPS
+| Gap | Recommended Agent |
+|-----|-------------------|
 | Chatter/@mention collaboration | Backend + Frontend |
-| Report drill-down filters, Excel export, forecast report | Reporting/Analytics |
-| Automation/workflow rules engine + config UI | Automation/Workflow |
-| Product/price-list/quotation/sales-order/campaign management pages | Frontend + Integration |
-| Invoice status field | DB Architect + Backend |
 | Saved filters; dashboard team filter + widget customization | Frontend |
-| Webhooks; data backup docs | Integration + Documentation |
+| Webhooks delivery logic | Integration |
+| Data backup docs | Documentation |
+| Full test suite run + CI green | QA Engineer + DevOps |
