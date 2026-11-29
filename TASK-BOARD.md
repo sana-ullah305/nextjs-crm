@@ -17,7 +17,7 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 | 6 QA & optimization | COMPLETE |
 | 7 Final delivery | IN PROGRESS (gap-closing agents) |
 
-## Verification Gate (develop @ d3cbb65)
+## Verification Gate (develop @ 730d236)
 
 | Check | Command | Result |
 |-------|---------|--------|
@@ -50,12 +50,12 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 | Report drill-down filters, Excel export, forecast report | Reporting/Analytics | 03ff8ab |
 | Automation/workflow rules engine + config UI | Automation/Workflow | dbe0a55 |
 | Product/price-list/quotation/sales-order/campaign management UI | Frontend + Integration | d3cbb65 |
+| Chatter/@mention collaboration | Backend + Frontend | a7d2cd8 |
+| Saved filters; dashboard team filter + widget customization | Frontend | 730d236 |
 
 ### ⏳ REMAINING GAPS
 | Gap | Recommended Agent |
 |-----|-------------------|
-| Chatter/@mention collaboration | Backend + Frontend |
-| Saved filters; dashboard team filter + widget customization | Frontend |
 | Webhooks delivery logic | Integration |
 | Data backup docs | Documentation |
 | Full test suite run + CI green | QA Engineer + DevOps |
