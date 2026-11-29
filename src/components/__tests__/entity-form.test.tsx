@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { EntityForm, type FieldDef } from "@/components/entity-form";
 
@@ -16,7 +16,7 @@ const mockFields: FieldDef[] = [
 ];
 
 describe("EntityForm", () => {
-  it("renders form with all fields", () => {
+  it("renders form with all fields", async () => {
     render(
       <EntityForm
         open={true}
@@ -30,13 +30,13 @@ describe("EntityForm", () => {
     );
 
     expect(screen.getByText("Create Contact")).toBeInTheDocument();
-    expect(screen.getByLabelText("First Name *")).toBeInTheDocument();
-    expect(screen.getByLabelText("Last Name *")).toBeInTheDocument();
-    expect(screen.getByLabelText("Email *")).toBeInTheDocument();
-    expect(screen.getByLabelText("Bio")).toBeInTheDocument();
-    expect(screen.getByLabelText("Status *")).toBeInTheDocument();
-    expect(screen.getByLabelText("Start Date")).toBeInTheDocument();
-    expect(screen.getByLabelText("Score")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("First Name*")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Last Name*")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Email*")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Bio")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Status*")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Start Date")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Score")).toBeInTheDocument());
     expect(screen.getByRole("button", { name: /cancel/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /save/i })).toBeInTheDocument();
   });
@@ -58,7 +58,7 @@ describe("EntityForm", () => {
     expect(screen.getByText("Fill in the contact details")).toBeInTheDocument();
   });
 
-  it("populates fields with initial values", () => {
+  it("populates fields with initial values", async () => {
     render(
       <EntityForm
         open={true}
@@ -76,13 +76,15 @@ describe("EntityForm", () => {
       />
     );
 
-    expect(screen.getByDisplayValue("Jane")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Smith")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("jane@example.com")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("active")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByDisplayValue("Jane")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByDisplayValue("Smith")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByDisplayValue("jane@example.com")).toBeInTheDocument());
+    // Radix Select shows value in SelectTrigger text
+    const statusTrigger = await screen.findByLabelText("Status*");
+    await waitFor(() => expect(statusTrigger).toHaveTextContent("Active"));
   });
 
-  it("uses defaultValue when value not provided", () => {
+  it("uses defaultValue when value not provided", async () => {
     const fieldsWithDefaults: FieldDef[] = [
       { name: "country", label: "Country", type: "text", defaultValue: "USA" },
       { name: "role", label: "Role", type: "select", options: [
@@ -103,11 +105,13 @@ describe("EntityForm", () => {
       />
     );
 
-    expect(screen.getByDisplayValue("USA")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("user")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByDisplayValue("USA")).toBeInTheDocument());
+    // Radix Select shows value in SelectTrigger text (role field is not required)
+    const roleTrigger = await screen.findByLabelText("Role");
+    await waitFor(() => expect(roleTrigger).toHaveTextContent("User"));
   });
 
-  it("calls onChange when field value changes", () => {
+  it("calls onChange when field value changes", async () => {
     const onChange = vi.fn();
     
     render(
@@ -122,7 +126,7 @@ describe("EntityForm", () => {
       />
     );
 
-    const firstNameInput = screen.getByLabelText("First Name *");
+    const firstNameInput = await screen.findByLabelText("First Name*");
     fireEvent.change(firstNameInput, { target: { value: "John" } });
 
     expect(onChange).toHaveBeenCalledWith("firstName", "John");
@@ -151,7 +155,7 @@ describe("EntityForm", () => {
     expect(onSubmit).toHaveBeenCalled();
   });
 
-  it("shows field errors when provided", () => {
+  it("shows field errors when provided", async () => {
     render(
       <EntityForm
         open={true}
@@ -165,9 +169,9 @@ describe("EntityForm", () => {
       />
     );
 
-    expect(screen.getByText("Invalid email format")).toBeInTheDocument();
-    expect(screen.getByText("Required")).toBeInTheDocument();
-    expect(screen.getByLabelText("Email *")).toHaveAttribute("aria-invalid", "true");
+    await waitFor(() => expect(screen.getByText("Invalid email format")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Required")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByLabelText("Email*")).toHaveAttribute("aria-invalid", "true"));
   });
 
   it("disables submit button when submitting", () => {
@@ -208,7 +212,7 @@ describe("EntityForm", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it("renders select options correctly", () => {
+  it("renders select options correctly", async () => {
     render(
       <EntityForm
         open={true}
@@ -221,11 +225,12 @@ describe("EntityForm", () => {
       />
     );
 
-    const selectTrigger = screen.getByLabelText("Status *");
+    const selectTrigger = await screen.findByLabelText("Status*");
     fireEvent.click(selectTrigger);
 
-    expect(screen.getByText("Active")).toBeInTheDocument();
-    expect(screen.getByText("Inactive")).toBeInTheDocument();
+    // Options are rendered in a portal (SelectContent), search in document.body
+    await waitFor(() => expect(screen.getByRole("option", { name: "Active" })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("option", { name: "Inactive" })).toBeInTheDocument());
   });
 
   it("uses custom submit label", () => {
