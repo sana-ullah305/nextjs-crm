@@ -758,3 +758,17 @@ export type LeadImportInput = z.infer<typeof leadImportSchema>;
 export type MeetingCreateInput = z.infer<typeof meetingCreateSchema>;
 export type CallCreateInput = z.infer<typeof callCreateSchema>;
 
+export const savedFilterCreateSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100),
+  entity: z.enum(["contacts", "companies", "leads", "deals"]),
+  filters: z.record(z.string(), z.unknown()),
+});
+
+export const savedFilterUpdateSchema = z.object({
+  name: z.string().trim().min(1).max(100).optional(),
+  filters: z.record(z.string(), z.unknown()).optional(),
+});
+
+export type SavedFilterCreateInput = z.infer<typeof savedFilterCreateSchema>;
+export type SavedFilterUpdateInput = z.infer<typeof savedFilterUpdateSchema>;
+

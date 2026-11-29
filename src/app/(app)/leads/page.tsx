@@ -21,6 +21,7 @@ import { formatCurrency, formatDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
 import { useConfirm } from "@/components/ui/confirm-dialog";
+import { SavedFilters } from "@/components/saved-filters";
 
 type Lead = {
   id: string;
@@ -94,6 +95,21 @@ export default function LeadsPage() {
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formErrors, setFormErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+
+  const currentFilters = useMemo(() => {
+    const filters: Record<string, unknown> = {};
+    if (q) filters.q = q;
+    if (status) filters.status = status;
+    if (sort !== "recent") filters.sort = sort;
+    return filters;
+  }, [q, status, sort]);
+
+  function onLoadFilter(filters: Record<string, unknown>) {
+    if (filters.q !== undefined) setQ(filters.q as string);
+    if (filters.status !== undefined) setStatus(filters.status as string);
+    if (filters.sort !== undefined) setSort(filters.sort as string);
+    setPage(1);
+  }
 
   const [convertTarget, setConvertTarget] = useState<Lead | null>(null);
   const [convertOpen, setConvertOpen] = useState(false);
@@ -388,6 +404,11 @@ export default function LeadsPage() {
           <option value="score">Highest score</option>
           <option value="name">Name A–Z</option>
         </select>
+        <SavedFilters
+          entity="leads"
+          currentFilters={currentFilters}
+          onLoadFilter={onLoadFilter}
+        />
       </div>
 
       <BulkActionBar

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Download, KanbanSquare, Plus, Settings2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatCompactCurrency } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
+import { SavedFilters } from "@/components/saved-filters";
 
 type Deal = {
   id: string;
@@ -51,6 +52,16 @@ export default function PipelinePage() {
   const [formOpen, setFormOpen] = useState(false);
   const [formErrors, setFormErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+
+  const currentFilters = useMemo(() => {
+    const filters: Record<string, unknown> = {};
+    if (activePipelineId) filters.pipelineId = activePipelineId;
+    return filters;
+  }, [activePipelineId]);
+
+  function onLoadFilter(filters: Record<string, unknown>) {
+    if (filters.pipelineId !== undefined) setActivePipelineId(filters.pipelineId as string);
+  }
 
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverStage, setDragOverStage] = useState<string | null>(null);
@@ -234,6 +245,11 @@ export default function PipelinePage() {
               </option>
             ))}
           </select>
+          <SavedFilters
+            entity="deals"
+            currentFilters={currentFilters}
+            onLoadFilter={onLoadFilter}
+          />
           <a
             href={`/api/deals/export?pipelineId=${activePipelineId}`}
             download

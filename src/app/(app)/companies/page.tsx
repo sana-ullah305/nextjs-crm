@@ -15,6 +15,7 @@ import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatDate } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
 import { useConfirm } from "@/components/ui/confirm-dialog";
+import { SavedFilters } from "@/components/saved-filters";
 
 type Company = {
   id: string;
@@ -55,6 +56,17 @@ export default function CompaniesPage() {
   const [formErrors, setFormErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [parentOptions, setParentOptions] = useState<{ id: string; name: string }[]>([]);
+
+  const currentFilters = useMemo(() => {
+    const filters: Record<string, unknown> = {};
+    if (q) filters.q = q;
+    return filters;
+  }, [q]);
+
+  function onLoadFilter(filters: Record<string, unknown>) {
+    if (filters.q !== undefined) setQ(filters.q as string);
+    setPage(1);
+  }
 
   const pageSize = 20;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -217,17 +229,24 @@ export default function CompaniesPage() {
         </div>
       </div>
 
-      <div className="relative max-w-md">
-        <Search className="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          className="pl-8"
-          placeholder="Search companies…"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setPage(1);
-          }}
-          aria-label="Search companies"
+      <div className="flex flex-wrap gap-2">
+        <div className="relative min-w-56 flex-1 max-w-md">
+          <Search className="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            className="pl-8"
+            placeholder="Search companies…"
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setPage(1);
+            }}
+            aria-label="Search companies"
+          />
+        </div>
+        <SavedFilters
+          entity="companies"
+          currentFilters={currentFilters}
+          onLoadFilter={onLoadFilter}
         />
       </div>
 

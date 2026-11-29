@@ -1,12 +1,21 @@
-import { apiHandler, ok } from "@/server/api";
+import { apiHandler, ok, parseQuery } from "@/server/api";
 import { requireApiUserWith } from "@/server/rbac";
 import { db } from "@/server/db";
+import { z } from "zod";
 
-export const GET = apiHandler(async () => {
+const dashboardQuerySchema = z.object({
+  teamId: z.string().optional(),
+});
+
+export const GET = apiHandler(async (req) => {
   const user = await requireApiUserWith("contacts:read");
   const orgId = user.organizationId;
+  const { teamId } = parseQuery(req, dashboardQuerySchema);
   const now = new Date();
   const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+  // Build team filter
+  const teamFilter = teamId ? { teamId } : {};
 
   const [
     totalContacts,
@@ -37,17 +46,17 @@ export const GET = apiHandler(async () => {
       where: { organizationId: orgId, deletedAt: null, status: { in: ["NEW", "CONTACTED", "QUALIFIED"] } },
     }),
     db.lead.count({ where: { organizationId: orgId, deletedAt: null, status: "CONVERTED" } }),
-    db.deal.count({ where: { organizationId: orgId, deletedAt: null, status: "OPEN" } }),
+    db.deal.count({ where: { organizationId: orgId, deletedAt: null, status: "OPEN", ...teamFilter } }),
     db.deal.findMany({
-      where: { organizationId: orgId, deletedAt: null, status: "WON", wonAt: { gte: monthAgo } },
+      where: { organizationId: orgId, deletedAt: null, status: "WON", wonAt: { gte: monthAgo }, ...teamFilter },
       select: { value: true },
     }),
     db.deal.aggregate({
-      where: { organizationId: orgId, deletedAt: null, status: "OPEN" },
+      where: { organizationId: orgId, deletedAt: null, status: "OPEN", ...teamFilter },
       _sum: { value: true },
     }),
     db.deal.findMany({
-      where: { organizationId: orgId, deletedAt: null, status: "OPEN" },
+      where: { organizationId: orgId, deletedAt: null, status: "OPEN", ...teamFilter },
       select: { value: true, probability: true },
     }),
     db.activity.findMany({
@@ -73,7 +82,7 @@ export const GET = apiHandler(async () => {
         name: true,
         avatarColor: true,
         ownedDeals: {
-          where: { deletedAt: null, status: "WON", wonAt: { gte: new Date(now.getFullYear(), now.getMonth() - 5, 1) } },
+          where: { deletedAt: null, status: "WON", wonAt: { gte: new Date(now.getFullYear(), now.getMonth() - 5, 1) }, ...teamFilter },
           select: { value: true },
         },
       },
@@ -84,6 +93,7 @@ export const GET = apiHandler(async () => {
         deletedAt: null,
         status: "WON",
         wonAt: { gte: new Date(now.getFullYear(), now.getMonth() - 5, 1) },
+        ...teamFilter,
       },
       select: { value: true, wonAt: true },
     }),

@@ -62,6 +62,7 @@ model Organization {
   webhooks            Webhook[]
   automationRules     AutomationRule[]
   chatters            Chatter[]
+  savedFilters        SavedFilter[]
 }
 
 model Team {
@@ -138,6 +139,7 @@ model User {
   meetingAttendees    MeetingAttendee[]
   createdCalls        Call[]               @relation("CallCreator")
   chatters            Chatter[]
+  savedFilters        SavedFilter[]
 
   @@unique([organizationId, email])
   @@index([organizationId])
@@ -1238,4 +1240,21 @@ model Chatter {
   author       User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([organizationId, entityType, entityId, createdAt])
+}
+
+model SavedFilter {
+  id             String   @id @default(cuid())
+  organizationId String
+  userId         String
+  name           String
+  entity         String
+  filters        Json
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, userId, entity])
+  @@unique([organizationId, userId, name, entity])
 }
