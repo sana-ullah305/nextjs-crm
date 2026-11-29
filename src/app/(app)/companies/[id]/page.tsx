@@ -13,6 +13,7 @@ import { api, ApiError } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { MergeDialog } from "@/components/merge-dialog";
 import { formatDateTime, timeAgo, formatFileSize } from "@/lib/format";
+import { Chatter } from "@/components/chatter";
 
 type Company = {
   id: string;
@@ -336,6 +337,7 @@ export default function CompanyDetailPage() {
           )}
         </CardContent>
       </Card>
+      <Chatter entityType="COMPANY" entityId={id} />
       <MergeDialog open={mergeOpen} onOpenChange={setMergeOpen} sourceType="company" sourceId={id} />
     </div>
   );

@@ -290,6 +290,7 @@ export type UserWhereInput = {
   createdMeetings?: Prisma.MeetingListRelationFilter
   meetingAttendees?: Prisma.MeetingAttendeeListRelationFilter
   createdCalls?: Prisma.CallListRelationFilter
+  chatters?: Prisma.ChatterListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -333,6 +334,7 @@ export type UserOrderByWithRelationInput = {
   createdMeetings?: Prisma.MeetingOrderByRelationAggregateInput
   meetingAttendees?: Prisma.MeetingAttendeeOrderByRelationAggregateInput
   createdCalls?: Prisma.CallOrderByRelationAggregateInput
+  chatters?: Prisma.ChatterOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -380,6 +382,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdMeetings?: Prisma.MeetingListRelationFilter
   meetingAttendees?: Prisma.MeetingAttendeeListRelationFilter
   createdCalls?: Prisma.CallListRelationFilter
+  chatters?: Prisma.ChatterListRelationFilter
 }, "id" | "organizationId_email">
 
 export type UserOrderByWithAggregationInput = {
@@ -466,6 +469,7 @@ export type UserCreateInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -508,6 +512,7 @@ export type UserUncheckedCreateInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUpdateInput = {
@@ -550,6 +555,7 @@ export type UserUpdateInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -592,6 +598,7 @@ export type UserUncheckedUpdateInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1118,6 +1125,20 @@ export type UserUpdateOneRequiredWithoutCreatedCallsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedCallsInput, Prisma.UserUpdateWithoutCreatedCallsInput>, Prisma.UserUncheckedUpdateWithoutCreatedCallsInput>
 }
 
+export type UserCreateNestedOneWithoutChattersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChattersInput, Prisma.UserUncheckedCreateWithoutChattersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChattersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChattersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChattersInput, Prisma.UserUncheckedCreateWithoutChattersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChattersInput
+  upsert?: Prisma.UserUpsertWithoutChattersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChattersInput, Prisma.UserUpdateWithoutChattersInput>, Prisma.UserUncheckedUpdateWithoutChattersInput>
+}
+
 export type UserCreateWithoutOrganizationInput = {
   id?: string
   email: string
@@ -1157,6 +1178,7 @@ export type UserCreateWithoutOrganizationInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutOrganizationInput = {
@@ -1198,6 +1220,7 @@ export type UserUncheckedCreateWithoutOrganizationInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationInput = {
@@ -1287,6 +1310,7 @@ export type UserCreateWithoutTeamMembershipsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipsInput = {
@@ -1328,6 +1352,7 @@ export type UserUncheckedCreateWithoutTeamMembershipsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipsInput = {
@@ -1385,6 +1410,7 @@ export type UserUpdateWithoutTeamMembershipsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
@@ -1426,6 +1452,7 @@ export type UserUncheckedUpdateWithoutTeamMembershipsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1467,6 +1494,7 @@ export type UserCreateWithoutSessionsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1508,6 +1536,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1565,6 +1594,7 @@ export type UserUpdateWithoutSessionsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1606,6 +1636,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutOwnedCompaniesInput = {
@@ -1647,6 +1678,7 @@ export type UserCreateWithoutOwnedCompaniesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutOwnedCompaniesInput = {
@@ -1688,6 +1720,7 @@ export type UserUncheckedCreateWithoutOwnedCompaniesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutOwnedCompaniesInput = {
@@ -1745,6 +1778,7 @@ export type UserUpdateWithoutOwnedCompaniesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedCompaniesInput = {
@@ -1786,6 +1820,7 @@ export type UserUncheckedUpdateWithoutOwnedCompaniesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutOwnedContactsInput = {
@@ -1827,6 +1862,7 @@ export type UserCreateWithoutOwnedContactsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutOwnedContactsInput = {
@@ -1868,6 +1904,7 @@ export type UserUncheckedCreateWithoutOwnedContactsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutOwnedContactsInput = {
@@ -1925,6 +1962,7 @@ export type UserUpdateWithoutOwnedContactsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedContactsInput = {
@@ -1966,6 +2004,7 @@ export type UserUncheckedUpdateWithoutOwnedContactsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutAssignedLeadsInput = {
@@ -2007,6 +2046,7 @@ export type UserCreateWithoutAssignedLeadsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutAssignedLeadsInput = {
@@ -2048,6 +2088,7 @@ export type UserUncheckedCreateWithoutAssignedLeadsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutAssignedLeadsInput = {
@@ -2094,6 +2135,7 @@ export type UserCreateWithoutOwnedLeadsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutOwnedLeadsInput = {
@@ -2135,6 +2177,7 @@ export type UserUncheckedCreateWithoutOwnedLeadsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutOwnedLeadsInput = {
@@ -2192,6 +2235,7 @@ export type UserUpdateWithoutAssignedLeadsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedLeadsInput = {
@@ -2233,6 +2277,7 @@ export type UserUncheckedUpdateWithoutAssignedLeadsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUpsertWithoutOwnedLeadsInput = {
@@ -2285,6 +2330,7 @@ export type UserUpdateWithoutOwnedLeadsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedLeadsInput = {
@@ -2326,6 +2372,7 @@ export type UserUncheckedUpdateWithoutOwnedLeadsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutStageHistoryEntriesInput = {
@@ -2367,6 +2414,7 @@ export type UserCreateWithoutStageHistoryEntriesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutStageHistoryEntriesInput = {
@@ -2408,6 +2456,7 @@ export type UserUncheckedCreateWithoutStageHistoryEntriesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutStageHistoryEntriesInput = {
@@ -2465,6 +2514,7 @@ export type UserUpdateWithoutStageHistoryEntriesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStageHistoryEntriesInput = {
@@ -2506,6 +2556,7 @@ export type UserUncheckedUpdateWithoutStageHistoryEntriesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutOwnedDealsInput = {
@@ -2547,6 +2598,7 @@ export type UserCreateWithoutOwnedDealsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutOwnedDealsInput = {
@@ -2588,6 +2640,7 @@ export type UserUncheckedCreateWithoutOwnedDealsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutOwnedDealsInput = {
@@ -2645,6 +2698,7 @@ export type UserUpdateWithoutOwnedDealsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedDealsInput = {
@@ -2686,6 +2740,7 @@ export type UserUncheckedUpdateWithoutOwnedDealsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCreatedTasksInput = {
@@ -2727,6 +2782,7 @@ export type UserCreateWithoutCreatedTasksInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTasksInput = {
@@ -2768,6 +2824,7 @@ export type UserUncheckedCreateWithoutCreatedTasksInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTasksInput = {
@@ -2814,6 +2871,7 @@ export type UserCreateWithoutTasksInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutTasksInput = {
@@ -2855,6 +2913,7 @@ export type UserUncheckedCreateWithoutTasksInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutTasksInput = {
@@ -2912,6 +2971,7 @@ export type UserUpdateWithoutCreatedTasksInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTasksInput = {
@@ -2953,6 +3013,7 @@ export type UserUncheckedUpdateWithoutCreatedTasksInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUpsertWithoutTasksInput = {
@@ -3005,6 +3066,7 @@ export type UserUpdateWithoutTasksInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTasksInput = {
@@ -3046,6 +3108,7 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutActivitiesInput = {
@@ -3087,6 +3150,7 @@ export type UserCreateWithoutActivitiesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutActivitiesInput = {
@@ -3128,6 +3192,7 @@ export type UserUncheckedCreateWithoutActivitiesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutActivitiesInput = {
@@ -3185,6 +3250,7 @@ export type UserUpdateWithoutActivitiesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActivitiesInput = {
@@ -3226,6 +3292,7 @@ export type UserUncheckedUpdateWithoutActivitiesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutNotesInput = {
@@ -3267,6 +3334,7 @@ export type UserCreateWithoutNotesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutNotesInput = {
@@ -3308,6 +3376,7 @@ export type UserUncheckedCreateWithoutNotesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutNotesInput = {
@@ -3365,6 +3434,7 @@ export type UserUpdateWithoutNotesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotesInput = {
@@ -3406,6 +3476,7 @@ export type UserUncheckedUpdateWithoutNotesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutAttachmentsInput = {
@@ -3447,6 +3518,7 @@ export type UserCreateWithoutAttachmentsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutAttachmentsInput = {
@@ -3488,6 +3560,7 @@ export type UserUncheckedCreateWithoutAttachmentsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutAttachmentsInput = {
@@ -3545,6 +3618,7 @@ export type UserUpdateWithoutAttachmentsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttachmentsInput = {
@@ -3586,6 +3660,7 @@ export type UserUncheckedUpdateWithoutAttachmentsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -3627,6 +3702,7 @@ export type UserCreateWithoutNotificationsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -3668,6 +3744,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -3725,6 +3802,7 @@ export type UserUpdateWithoutNotificationsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -3766,6 +3844,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutSentEmailsInput = {
@@ -3807,6 +3886,7 @@ export type UserCreateWithoutSentEmailsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutSentEmailsInput = {
@@ -3848,6 +3928,7 @@ export type UserUncheckedCreateWithoutSentEmailsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutSentEmailsInput = {
@@ -3905,6 +3986,7 @@ export type UserUpdateWithoutSentEmailsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentEmailsInput = {
@@ -3946,6 +4028,7 @@ export type UserUncheckedUpdateWithoutSentEmailsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutRemindersInput = {
@@ -3987,6 +4070,7 @@ export type UserCreateWithoutRemindersInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutRemindersInput = {
@@ -4028,6 +4112,7 @@ export type UserUncheckedCreateWithoutRemindersInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutRemindersInput = {
@@ -4085,6 +4170,7 @@ export type UserUpdateWithoutRemindersInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRemindersInput = {
@@ -4126,6 +4212,7 @@ export type UserUncheckedUpdateWithoutRemindersInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCreatedApiKeysInput = {
@@ -4167,6 +4254,7 @@ export type UserCreateWithoutCreatedApiKeysInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCreatedApiKeysInput = {
@@ -4208,6 +4296,7 @@ export type UserUncheckedCreateWithoutCreatedApiKeysInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedApiKeysInput = {
@@ -4265,6 +4354,7 @@ export type UserUpdateWithoutCreatedApiKeysInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedApiKeysInput = {
@@ -4306,6 +4396,7 @@ export type UserUncheckedUpdateWithoutCreatedApiKeysInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCreatedSequencesInput = {
@@ -4347,6 +4438,7 @@ export type UserCreateWithoutCreatedSequencesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCreatedSequencesInput = {
@@ -4388,6 +4480,7 @@ export type UserUncheckedCreateWithoutCreatedSequencesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedSequencesInput = {
@@ -4445,6 +4538,7 @@ export type UserUpdateWithoutCreatedSequencesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedSequencesInput = {
@@ -4486,6 +4580,7 @@ export type UserUncheckedUpdateWithoutCreatedSequencesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutSequenceEnrollmentsInput = {
@@ -4527,6 +4622,7 @@ export type UserCreateWithoutSequenceEnrollmentsInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutSequenceEnrollmentsInput = {
@@ -4568,6 +4664,7 @@ export type UserUncheckedCreateWithoutSequenceEnrollmentsInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutSequenceEnrollmentsInput = {
@@ -4625,6 +4722,7 @@ export type UserUpdateWithoutSequenceEnrollmentsInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSequenceEnrollmentsInput = {
@@ -4666,6 +4764,7 @@ export type UserUncheckedUpdateWithoutSequenceEnrollmentsInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutUserRolesInput = {
@@ -4707,6 +4806,7 @@ export type UserCreateWithoutUserRolesInput = {
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -4748,6 +4848,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -4805,6 +4906,7 @@ export type UserUpdateWithoutUserRolesInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -4846,6 +4948,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCreatedMeetingsInput = {
@@ -4887,6 +4990,7 @@ export type UserCreateWithoutCreatedMeetingsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCreatedMeetingsInput = {
@@ -4928,6 +5032,7 @@ export type UserUncheckedCreateWithoutCreatedMeetingsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedMeetingsInput = {
@@ -4985,6 +5090,7 @@ export type UserUpdateWithoutCreatedMeetingsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedMeetingsInput = {
@@ -5026,6 +5132,7 @@ export type UserUncheckedUpdateWithoutCreatedMeetingsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutMeetingAttendeesInput = {
@@ -5067,6 +5174,7 @@ export type UserCreateWithoutMeetingAttendeesInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutMeetingAttendeesInput = {
@@ -5108,6 +5216,7 @@ export type UserUncheckedCreateWithoutMeetingAttendeesInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutMeetingAttendeesInput = {
@@ -5165,6 +5274,7 @@ export type UserUpdateWithoutMeetingAttendeesInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMeetingAttendeesInput = {
@@ -5206,6 +5316,7 @@ export type UserUncheckedUpdateWithoutMeetingAttendeesInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCreatedCallsInput = {
@@ -5247,6 +5358,7 @@ export type UserCreateWithoutCreatedCallsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCreatedCallsInput = {
@@ -5288,6 +5400,7 @@ export type UserUncheckedCreateWithoutCreatedCallsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCreatedCallsInput = {
@@ -5345,6 +5458,7 @@ export type UserUpdateWithoutCreatedCallsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedCallsInput = {
@@ -5386,6 +5500,191 @@ export type UserUncheckedUpdateWithoutCreatedCallsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutChattersInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  title?: string
+  phone?: string
+  avatarColor?: string
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  emailNotifications?: boolean
+  inAppNotifications?: boolean
+  notificationPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  teamMemberships?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  ownedCompanies?: Prisma.CompanyCreateNestedManyWithoutOwnerInput
+  ownedContacts?: Prisma.ContactCreateNestedManyWithoutOwnerInput
+  ownedLeads?: Prisma.LeadCreateNestedManyWithoutOwnerInput
+  assignedLeads?: Prisma.LeadCreateNestedManyWithoutAssignedUserInput
+  ownedDeals?: Prisma.DealCreateNestedManyWithoutOwnerInput
+  stageHistoryEntries?: Prisma.StageHistoryCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutAssignedUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  sentEmails?: Prisma.SentEmailCreateNestedManyWithoutUserInput
+  reminders?: Prisma.FollowUpReminderCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyCreateNestedManyWithoutCreatedByInput
+  createdSequences?: Prisma.SequenceCreateNestedManyWithoutCreatedByInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentCreateNestedManyWithoutResponderInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  createdMeetings?: Prisma.MeetingCreateNestedManyWithoutCreatedByInput
+  meetingAttendees?: Prisma.MeetingAttendeeCreateNestedManyWithoutUserInput
+  createdCalls?: Prisma.CallCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutChattersInput = {
+  id?: string
+  organizationId: string
+  email: string
+  name: string
+  passwordHash: string
+  role?: string
+  title?: string
+  phone?: string
+  avatarColor?: string
+  isActive?: boolean
+  lastLoginAt?: Date | string | null
+  emailNotifications?: boolean
+  inAppNotifications?: boolean
+  notificationPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teamMemberships?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  ownedCompanies?: Prisma.CompanyUncheckedCreateNestedManyWithoutOwnerInput
+  ownedContacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOwnerInput
+  ownedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutOwnerInput
+  assignedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutAssignedUserInput
+  ownedDeals?: Prisma.DealUncheckedCreateNestedManyWithoutOwnerInput
+  stageHistoryEntries?: Prisma.StageHistoryUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutUserInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutUserInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  sentEmails?: Prisma.SentEmailUncheckedCreateNestedManyWithoutUserInput
+  reminders?: Prisma.FollowUpReminderUncheckedCreateNestedManyWithoutUserInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+  createdSequences?: Prisma.SequenceUncheckedCreateNestedManyWithoutCreatedByInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUncheckedCreateNestedManyWithoutResponderInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  createdMeetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutCreatedByInput
+  meetingAttendees?: Prisma.MeetingAttendeeUncheckedCreateNestedManyWithoutUserInput
+  createdCalls?: Prisma.CallUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutChattersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChattersInput, Prisma.UserUncheckedCreateWithoutChattersInput>
+}
+
+export type UserUpsertWithoutChattersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChattersInput, Prisma.UserUncheckedUpdateWithoutChattersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChattersInput, Prisma.UserUncheckedCreateWithoutChattersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChattersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChattersInput, Prisma.UserUncheckedUpdateWithoutChattersInput>
+}
+
+export type UserUpdateWithoutChattersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inAppNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutUsersNestedInput
+  teamMemberships?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  ownedCompanies?: Prisma.CompanyUpdateManyWithoutOwnerNestedInput
+  ownedContacts?: Prisma.ContactUpdateManyWithoutOwnerNestedInput
+  ownedLeads?: Prisma.LeadUpdateManyWithoutOwnerNestedInput
+  assignedLeads?: Prisma.LeadUpdateManyWithoutAssignedUserNestedInput
+  ownedDeals?: Prisma.DealUpdateManyWithoutOwnerNestedInput
+  stageHistoryEntries?: Prisma.StageHistoryUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutAssignedUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  sentEmails?: Prisma.SentEmailUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.FollowUpReminderUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUpdateManyWithoutCreatedByNestedInput
+  createdSequences?: Prisma.SequenceUpdateManyWithoutCreatedByNestedInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUpdateManyWithoutResponderNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
+  meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
+  createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChattersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inAppNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notificationPreferences?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teamMemberships?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  ownedCompanies?: Prisma.CompanyUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedContacts?: Prisma.ContactUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedLeads?: Prisma.LeadUncheckedUpdateManyWithoutOwnerNestedInput
+  assignedLeads?: Prisma.LeadUncheckedUpdateManyWithoutAssignedUserNestedInput
+  ownedDeals?: Prisma.DealUncheckedUpdateManyWithoutOwnerNestedInput
+  stageHistoryEntries?: Prisma.StageHistoryUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutAssignedUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutUserNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutUserNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  sentEmails?: Prisma.SentEmailUncheckedUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.FollowUpReminderUncheckedUpdateManyWithoutUserNestedInput
+  createdApiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdSequences?: Prisma.SequenceUncheckedUpdateManyWithoutCreatedByNestedInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUncheckedUpdateManyWithoutResponderNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
+  meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
+  createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyOrganizationInput = {
@@ -5445,6 +5744,7 @@ export type UserUpdateWithoutOrganizationInput = {
   createdMeetings?: Prisma.MeetingUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationInput = {
@@ -5486,6 +5786,7 @@ export type UserUncheckedUpdateWithoutOrganizationInput = {
   createdMeetings?: Prisma.MeetingUncheckedUpdateManyWithoutCreatedByNestedInput
   meetingAttendees?: Prisma.MeetingAttendeeUncheckedUpdateManyWithoutUserNestedInput
   createdCalls?: Prisma.CallUncheckedUpdateManyWithoutCreatedByNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutOrganizationInput = {
@@ -5535,6 +5836,7 @@ export type UserCountOutputType = {
   createdMeetings: number
   meetingAttendees: number
   createdCalls: number
+  chatters: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5561,6 +5863,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   createdMeetings?: boolean | UserCountOutputTypeCountCreatedMeetingsArgs
   meetingAttendees?: boolean | UserCountOutputTypeCountMeetingAttendeesArgs
   createdCalls?: boolean | UserCountOutputTypeCountCreatedCallsArgs
+  chatters?: boolean | UserCountOutputTypeCountChattersArgs
 }
 
 /**
@@ -5734,6 +6037,13 @@ export type UserCountOutputTypeCountCreatedCallsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.CallWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChattersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatterWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5776,6 +6086,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdMeetings?: boolean | Prisma.User$createdMeetingsArgs<ExtArgs>
   meetingAttendees?: boolean | Prisma.User$meetingAttendeesArgs<ExtArgs>
   createdCalls?: boolean | Prisma.User$createdCallsArgs<ExtArgs>
+  chatters?: boolean | Prisma.User$chattersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -5864,6 +6175,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdMeetings?: boolean | Prisma.User$createdMeetingsArgs<ExtArgs>
   meetingAttendees?: boolean | Prisma.User$meetingAttendeesArgs<ExtArgs>
   createdCalls?: boolean | Prisma.User$createdCallsArgs<ExtArgs>
+  chatters?: boolean | Prisma.User$chattersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5900,6 +6212,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdMeetings: Prisma.$MeetingPayload<ExtArgs>[]
     meetingAttendees: Prisma.$MeetingAttendeePayload<ExtArgs>[]
     createdCalls: Prisma.$CallPayload<ExtArgs>[]
+    chatters: Prisma.$ChatterPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6336,6 +6649,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   createdMeetings<T extends Prisma.User$createdMeetingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdMeetingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   meetingAttendees<T extends Prisma.User$meetingAttendeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$meetingAttendeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MeetingAttendeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdCalls<T extends Prisma.User$createdCallsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdCallsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CallPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatters<T extends Prisma.User$chattersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chattersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7331,6 +7645,30 @@ export type User$createdCallsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.CallScalarFieldEnum | Prisma.CallScalarFieldEnum[]
+}
+
+/**
+ * User.chatters
+ */
+export type User$chattersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Chatter
+   */
+  select?: Prisma.ChatterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Chatter
+   */
+  omit?: Prisma.ChatterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatterInclude<ExtArgs> | null
+  where?: Prisma.ChatterWhereInput
+  orderBy?: Prisma.ChatterOrderByWithRelationInput | Prisma.ChatterOrderByWithRelationInput[]
+  cursor?: Prisma.ChatterWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatterScalarFieldEnum | Prisma.ChatterScalarFieldEnum[]
 }
 
 /**

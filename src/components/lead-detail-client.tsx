@@ -36,6 +36,7 @@ import { EnrollDialog } from "@/components/enroll-dialog";
 import { MergeDialog } from "@/components/merge-dialog";
 import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatCurrency, formatDate, formatDateTime, timeAgo } from "@/lib/format";
+import { Chatter } from "@/components/chatter";
 
 export type LeadDetailData = {
   id: string;
@@ -940,6 +941,8 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
         recordName={fullName}
         onEnrolled={() => setNotice(`${leadData.firstName} enrolled in the sequence.`)}
       />
+
+      <Chatter entityType="LEAD" entityId={leadData.id} />
 
       <MergeDialog
         open={mergeOpen}

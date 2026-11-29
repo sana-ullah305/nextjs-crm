@@ -449,7 +449,8 @@ export const ModelName = {
   MeetingAttendee: 'MeetingAttendee',
   Call: 'Call',
   Webhook: 'Webhook',
-  AutomationRule: 'AutomationRule'
+  AutomationRule: 'AutomationRule',
+  Chatter: 'Chatter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -465,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "team" | "teamMember" | "user" | "session" | "company" | "contact" | "tag" | "leadSource" | "lead" | "pipeline" | "stage" | "stageHistory" | "lostReason" | "deal" | "task" | "activity" | "note" | "attachment" | "auditLog" | "notification" | "emailTemplate" | "customField" | "customFieldValue" | "emailSettings" | "sentEmail" | "followUpReminder" | "inboundEmail" | "apiKey" | "sequence" | "sequenceStep" | "sequenceEnrollment" | "sequenceStepEnrollment" | "sequenceDeadLetter" | "role" | "product" | "priceList" | "priceListItem" | "dealLineItem" | "quotation" | "quotationLineItem" | "salesOrder" | "salesOrderLineItem" | "campaign" | "campaignMember" | "permission" | "rolePermission" | "userRole" | "meeting" | "meetingAttendee" | "call" | "webhook" | "automationRule"
+    modelProps: "organization" | "team" | "teamMember" | "user" | "session" | "company" | "contact" | "tag" | "leadSource" | "lead" | "pipeline" | "stage" | "stageHistory" | "lostReason" | "deal" | "task" | "activity" | "note" | "attachment" | "auditLog" | "notification" | "emailTemplate" | "customField" | "customFieldValue" | "emailSettings" | "sentEmail" | "followUpReminder" | "inboundEmail" | "apiKey" | "sequence" | "sequenceStep" | "sequenceEnrollment" | "sequenceStepEnrollment" | "sequenceDeadLetter" | "role" | "product" | "priceList" | "priceListItem" | "dealLineItem" | "quotation" | "quotationLineItem" | "salesOrder" | "salesOrderLineItem" | "campaign" | "campaignMember" | "permission" | "rolePermission" | "userRole" | "meeting" | "meetingAttendee" | "call" | "webhook" | "automationRule" | "chatter"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4391,6 +4392,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Chatter: {
+      payload: Prisma.$ChatterPayload<ExtArgs>
+      fields: Prisma.ChatterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        findMany: {
+          args: Prisma.ChatterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>[]
+        }
+        create: {
+          args: Prisma.ChatterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        createMany: {
+          args: Prisma.ChatterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        update: {
+          args: Prisma.ChatterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatterPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatter>
+        }
+        groupBy: {
+          args: Prisma.ChatterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatterCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5290,6 +5365,20 @@ export const AutomationRuleScalarFieldEnum = {
 export type AutomationRuleScalarFieldEnum = (typeof AutomationRuleScalarFieldEnum)[keyof typeof AutomationRuleScalarFieldEnum]
 
 
+export const ChatterScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  authorId: 'authorId',
+  content: 'content',
+  mentions: 'mentions',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatterScalarFieldEnum = (typeof ChatterScalarFieldEnum)[keyof typeof ChatterScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5624,6 +5713,7 @@ export type GlobalOmitConfig = {
   call?: Prisma.CallOmit
   webhook?: Prisma.WebhookOmit
   automationRule?: Prisma.AutomationRuleOmit
+  chatter?: Prisma.ChatterOmit
 }
 
 /* Types for Logging */
