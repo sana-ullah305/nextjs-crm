@@ -38,6 +38,8 @@ type ReportData = {
   }[];
   funnel: { status: string; count: number }[];
   acquisitionBySource: { source: string; leads: number; converted: number }[];
+  forecastByStage: { stage: string; probability: number; weightedValue: number; count: number }[];
+  monthlyTrend: { month: string; expectedRevenue: number; weightedRevenue: number; count: number }[];
 };
 
 export default function ReportsPage() {

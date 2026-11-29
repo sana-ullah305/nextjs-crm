@@ -24,6 +24,7 @@ const listQuerySchema = z.object({
   pipelineId: z.string().trim().max(64).optional(),
   status: z.string().trim().max(20).optional(),
   ownerId: z.string().trim().max(64).optional(),
+  teamId: z.string().trim().max(64).optional(),
   q: z.string().trim().max(120).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(200).default(50),
@@ -44,6 +45,7 @@ async function listDeals(req: NextRequest) {
     ...(q.pipelineId ? { pipelineId: q.pipelineId } : {}),
     ...(q.status ? { status: q.status } : {}),
     ...(q.ownerId ? { ownerId: q.ownerId } : {}),
+    ...(q.teamId ? { teamId: q.teamId } : {}),
     ...(q.q ? { name: { contains: q.q } } : {}),
   };
   const [total, deals] = await Promise.all([
@@ -120,6 +122,8 @@ async function createDeal(req: NextRequest) {
       nextStep: body.nextStep,
       summary: body.notes,
       probability: stage.probability,
+      tags: body.tags ?? [],
+      teamId: body.teamId || null,
     },
     include: { stage: true },
   });
@@ -376,6 +380,8 @@ async function updateDeal(req: NextRequest, dealId: string) {
       ...(body.nextStep !== undefined ? { nextStep: body.nextStep } : {}),
       ...(body.notes !== undefined ? { summary: body.notes } : {}),
       ...(body.lostReason !== undefined ? { lostReason: body.lostReason } : {}),
+      ...(body.tags !== undefined ? { tags: body.tags } : {}),
+      ...(body.teamId !== undefined ? { teamId: body.teamId || null } : {}),
       ...stageUpdate,
     },
   });

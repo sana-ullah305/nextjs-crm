@@ -3,6 +3,7 @@ import { z } from "zod";
 import { apiHandler, ok } from "@/server/api";
 import { requireApiUserWith } from "@/server/rbac";
 import { db } from "@/server/db";
+import { format } from "date-fns";
 
 const reportQuerySchema = z.object({
   period: z.enum(["month", "quarter", "year"]).default("month"),
@@ -64,6 +65,10 @@ export const GET = apiHandler(async (req) => {
         assignedLeads: { where: { deletedAt: null }, select: { id: true, status: true } },
       },
     }),
+    db.deal.findMany({
+      where: { organizationId: orgId, deletedAt: null, status: "OPEN" },
+      include: { stage: { select: { id: true, name: true, probability: true } } },
+    }),
     db.leadSource.findMany({
       where: { organizationId: orgId },
       select: { id: true, name: true },
@@ -108,6 +113,58 @@ export const GET = apiHandler(async (req) => {
   const funnel = ["NEW", "CONTACTED", "QUALIFIED", "CONVERTED"].map((status) => ({
     status,
     count: leads.filter((l) => l.status === status).length,
+  }));
+
+  const openDeals = await db.deal.findMany({
+    where: { organizationId: orgId, deletedAt: null, status: "OPEN" },
+    include: { stage: { select: { id: true, name: true, probability: true } } },
+  });
+
+  // Forecasting: expected revenue by stage (probability-weighted)
+  const stageForecast = new Map<string, { name: string; probability: number; weightedValue: number; count: number }>();
+  for (const d of openDeals) {
+    const key = d.stage.id;
+    const prob = d.stage.probability / 100;
+    const weighted = d.value * prob;
+    if (stageForecast.has(key)) {
+      const cur = stageForecast.get(key)!;
+      cur.weightedValue += weighted;
+      cur.count += 1;
+    } else {
+      stageForecast.set(key, { name: d.stage.name, probability: d.stage.probability, weightedValue: weighted, count: 1 });
+    }
+  }
+  const forecastByStage = Array.from(stageForecast.values()).map((s) => ({
+    stage: s.name,
+    probability: s.probability,
+    weightedValue: Math.round(s.weightedValue * 100) / 100,
+    count: s.count,
+  })).sort((a, b) => b.weightedValue - a.weightedValue);
+
+  // Monthly trend: expected close dates of open deals
+  const monthlyForecast = new Map<string, { month: string; expectedRevenue: number; weightedRevenue: number; count: number }>();
+  const forecastMonths = q.period === "year" ? 12 : q.period === "quarter" ? 6 : 3;
+  for (let i = 0; i < forecastMonths; i++) {
+    const s = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const key = format(s, "yyyy-MM");
+    monthlyForecast.set(key, { month: format(s, "MMM yyyy"), expectedRevenue: 0, weightedRevenue: 0, count: 0 });
+  }
+  for (const d of openDeals) {
+    if (d.expectedCloseDate) {
+      const key = format(d.expectedCloseDate, "yyyy-MM");
+      if (monthlyForecast.has(key)) {
+        const cur = monthlyForecast.get(key)!;
+        cur.expectedRevenue += d.value;
+        cur.weightedRevenue += d.value * (d.stage.probability / 100);
+        cur.count += 1;
+      }
+    }
+  }
+  const monthlyTrend = Array.from(monthlyForecast.values()).map((m) => ({
+    month: m.month,
+    expectedRevenue: Math.round(m.expectedRevenue * 100) / 100,
+    weightedRevenue: Math.round(m.weightedRevenue * 100) / 100,
+    count: m.count,
   }));
 
   const sourceMap = new Map(sources.map((s) => [s.id, s.name]));
@@ -164,5 +221,5 @@ export const GET = apiHandler(async (req) => {
     });
   }
 
-  return ok({ summary, months, teamPerformance, funnel, acquisitionBySource });
+  return ok({ summary, months, teamPerformance, funnel, acquisitionBySource, forecastByStage, monthlyTrend });
 });
