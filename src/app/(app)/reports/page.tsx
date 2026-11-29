@@ -40,6 +40,13 @@ type ReportData = {
   acquisitionBySource: { source: string; leads: number; converted: number }[];
   forecastByStage: { stage: string; probability: number; weightedValue: number; count: number }[];
   monthlyTrend: { month: string; expectedRevenue: number; weightedRevenue: number; count: number }[];
+  forecastSummary: {
+    totalExpectedRevenue: number;
+    probabilityWeightedForecast: number;
+    dealsClosingThisMonth: number;
+    dealsClosingThisQuarter: number;
+    pipelineCoverageRatio: number;
+  };
 };
 
 export default function ReportsPage() {
@@ -74,6 +81,9 @@ export default function ReportsPage() {
           <p className="text-sm text-muted-foreground">Sales, conversion, and team performance</p>
         </div>
         <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => window.open(`/api/reports?period=${period}&format=xlsx`, "_blank")}>
+            <Download className="mr-2 h-4 w-4" /> Export XLSX
+          </Button>
           <div className="flex rounded-md border border-border" role="tablist" aria-label="Report period">
             {(["month", "quarter", "year"] as const).map((p) => (
               <button

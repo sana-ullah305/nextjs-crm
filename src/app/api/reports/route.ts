@@ -4,10 +4,18 @@ import { apiHandler, ok } from "@/server/api";
 import { requireApiUserWith } from "@/server/rbac";
 import { db } from "@/server/db";
 import { format } from "date-fns";
+import * as XLSX from "xlsx";
 
 const reportQuerySchema = z.object({
   period: z.enum(["month", "quarter", "year"]).default("month"),
-  format: z.enum(["json", "csv"]).default("json"),
+  format: z.enum(["json", "csv", "xlsx"]).default("json"),
+  salesperson: z.string().optional(),
+  team: z.string().optional(),
+  leadSource: z.string().optional(),
+  stage: z.string().optional(),
+  opportunityStatus: z.string().optional(),
+  from: z.string().optional(),
+  to: z.string().optional(),
 });
 
 type ReportRow = Record<string, string | number>;
@@ -38,7 +46,7 @@ export const GET = apiHandler(async (req) => {
   const orgId = user.organizationId;
   const start = periodStart(q.period);
 
-  const [wonDeals, lostDeals, leads, contacts, users, sources] = await Promise.all([
+  const [wonDeals, lostDeals, leads, contacts, users, openDealsRaw, sources] = await Promise.all([
     db.deal.findMany({
       where: { organizationId: orgId, deletedAt: null, status: "WON", wonAt: { gte: start } },
       select: { id: true, value: true, wonAt: true, ownerId: true, sourceId: true },
@@ -61,8 +69,9 @@ export const GET = apiHandler(async (req) => {
         id: true,
         name: true,
         avatarColor: true,
-        ownedDeals: { where: { deletedAt: null }, select: { id: true, status: true, value: true } },
-        assignedLeads: { where: { deletedAt: null }, select: { id: true, status: true } },
+        teamMemberships: { select: { teamId: true } },
+        ownedDeals: { where: { deletedAt: null }, select: { id: true, status: true, value: true, stageId: true, sourceId: true, ownerId: true } },
+        assignedLeads: { where: { deletedAt: null }, select: { id: true, status: true, sourceId: true } },
       },
     }),
     db.deal.findMany({
@@ -76,6 +85,60 @@ export const GET = apiHandler(async (req) => {
   ]);
 
   const now = new Date();
+  const fromDate = q.from ? new Date(q.from) : null;
+  const toDate = q.to ? new Date(q.to) : null;
+  const dateOk = (d: Date | null | undefined) => {
+    if (!d) return true;
+    if (fromDate && d < fromDate) return false;
+    if (toDate && d > toDate) return false;
+    return true;
+  };
+  const teamFilter = q.team;
+  const filteredUsers = teamFilter
+    ? users.filter((u: any) => (u.teamMemberships ?? []).some((t: any) => t.teamId === teamFilter))
+    : users;
+  const usersFiltered = filteredUsers.map((u: any) => ({
+    ...u,
+    ownedDeals: (u.ownedDeals ?? []).filter((d: any) => {
+      if (q.salesperson && d.ownerId !== q.salesperson) return false;
+      if (q.leadSource && d.sourceId !== q.leadSource) return false;
+      if (q.stage && d.stageId !== q.stage) return false;
+      if (q.opportunityStatus && d.status !== q.opportunityStatus) return false;
+      return true;
+    }),
+  }));
+  const wonFiltered = wonDeals.filter((d: any) => {
+    if (q.salesperson && d.ownerId !== q.salesperson) return false;
+    if (q.leadSource && d.sourceId !== q.leadSource) return false;
+    if (!dateOk(d.wonAt)) return false;
+    return true;
+  });
+  const lostFiltered = lostDeals.filter((d: any) => dateOk(d.lostAt));
+  const leadsFiltered = leads.filter((l: any) => {
+    if (q.leadSource && l.sourceId !== q.leadSource) return false;
+    if (!dateOk(l.createdAt)) return false;
+    return true;
+  });
+  const openFiltered = (openDealsRaw ?? []).filter((d: any) => {
+    if (q.salesperson && d.ownerId !== q.salesperson) return false;
+    if (q.leadSource && d.sourceId !== q.leadSource) return false;
+    if (q.stage && d.stageId !== q.stage) return false;
+    if (q.opportunityStatus && q.opportunityStatus !== "OPEN") return false;
+    return true;
+  });
+
+  const wonDealsF = wonFiltered;
+  const lostDealsF = lostFiltered;
+  const leadsF = leadsFiltered;
+  const usersF = usersFiltered;
+  const openDeals = openFiltered;
+
+  // alias
+  (wonDeals as any) = wonDealsF;
+  (lostDeals as any) = lostDealsF;
+  (leads as any) = leadsF;
+  (users as any) = usersF;
+
   const spanMonths = q.period === "year" ? 13 : q.period === "quarter" ? 4 : 2;
   const months: { month: string; revenue: number; dealsWon: number }[] = [];
   for (let i = spanMonths - 1; i >= 0; i--) {
@@ -115,10 +178,8 @@ export const GET = apiHandler(async (req) => {
     count: leads.filter((l) => l.status === status).length,
   }));
 
-  const openDeals = await db.deal.findMany({
-    where: { organizationId: orgId, deletedAt: null, status: "OPEN" },
-    include: { stage: { select: { id: true, name: true, probability: true } } },
-  });
+  // openDeals already computed above
+
 
   // Forecasting: expected revenue by stage (probability-weighted)
   const stageForecast = new Map<string, { name: string; probability: number; weightedValue: number; count: number }>();
@@ -198,6 +259,22 @@ export const GET = apiHandler(async (req) => {
     newContacts: contacts.length,
   };
 
+  if (q.format === "xlsx") {
+    const rows: ReportRow[] = [];
+    rows.push({ section: "SUMMARY", metric: "Revenue", value: summary.revenue });
+    rows.push({ section: "SUMMARY", metric: "Deals Won", value: summary.dealsWon });
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Report");
+    const buf = XLSX.write(wb, { type: "buffer", bookType: "xlsx" });
+    return new NextResponse(buf, {
+      headers: {
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "Content-Disposition": `attachment; filename="report-${q.period}-${Date.now()}.xlsx"`,
+      },
+    });
+  }
+
   if (q.format === "csv") {
     const rows: ReportRow[] = [];
     rows.push({ section: "SUMMARY", metric: "Revenue", value: summary.revenue });
@@ -221,5 +298,13 @@ export const GET = apiHandler(async (req) => {
     });
   }
 
-  return ok({ summary, months, teamPerformance, funnel, acquisitionBySource, forecastByStage, monthlyTrend });
+  const forecastSummary = {
+    totalExpectedRevenue: openDeals.reduce((s: number, d: any) => s + d.value, 0),
+    probabilityWeightedForecast: openDeals.reduce((s: number, d: any) => s + d.value * (d.stage.probability / 100), 0),
+    dealsClosingThisMonth: openDeals.filter((d: any) => d.expectedCloseDate && d.expectedCloseDate.getMonth() === now.getMonth() && d.expectedCloseDate.getFullYear() === now.getFullYear()).length,
+    dealsClosingThisQuarter: openDeals.filter((d: any) => d.expectedCloseDate && d.expectedCloseDate >= new Date(now.getFullYear(), now.getMonth(), 1) && d.expectedCloseDate <= new Date(now.getFullYear(), now.getMonth() + 3, 0)).length,
+    pipelineCoverageRatio: summary.revenue > 0 ? Math.round((openDeals.reduce((s: number, d: any) => s + d.value, 0) / summary.revenue) * 100) / 100 : 0,
+  };
+
+  return ok({ summary, months, teamPerformance, funnel, acquisitionBySource, forecastByStage, monthlyTrend, forecastSummary });
 });
