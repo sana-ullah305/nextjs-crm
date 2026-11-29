@@ -103,7 +103,8 @@ export const ModelName = {
   MeetingAttendee: 'MeetingAttendee',
   Call: 'Call',
   Webhook: 'Webhook',
-  AutomationRule: 'AutomationRule'
+  AutomationRule: 'AutomationRule',
+  Chatter: 'Chatter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -980,6 +981,20 @@ export const AutomationRuleScalarFieldEnum = {
 } as const
 
 export type AutomationRuleScalarFieldEnum = (typeof AutomationRuleScalarFieldEnum)[keyof typeof AutomationRuleScalarFieldEnum]
+
+
+export const ChatterScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  authorId: 'authorId',
+  content: 'content',
+  mentions: 'mentions',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatterScalarFieldEnum = (typeof ChatterScalarFieldEnum)[keyof typeof ChatterScalarFieldEnum]
 
 
 export const SortOrder = {

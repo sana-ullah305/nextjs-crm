@@ -249,6 +249,7 @@ export type OrganizationWhereInput = {
   roles?: Prisma.RoleListRelationFilter
   webhooks?: Prisma.WebhookListRelationFilter
   automationRules?: Prisma.AutomationRuleListRelationFilter
+  chatters?: Prisma.ChatterListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -296,6 +297,7 @@ export type OrganizationOrderByWithRelationInput = {
   roles?: Prisma.RoleOrderByRelationAggregateInput
   webhooks?: Prisma.WebhookOrderByRelationAggregateInput
   automationRules?: Prisma.AutomationRuleOrderByRelationAggregateInput
+  chatters?: Prisma.ChatterOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -346,6 +348,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   roles?: Prisma.RoleListRelationFilter
   webhooks?: Prisma.WebhookListRelationFilter
   automationRules?: Prisma.AutomationRuleListRelationFilter
+  chatters?: Prisma.ChatterListRelationFilter
 }, "id">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -423,6 +426,7 @@ export type OrganizationCreateInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -470,6 +474,7 @@ export type OrganizationUncheckedCreateInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -517,6 +522,7 @@ export type OrganizationUpdateInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -564,6 +570,7 @@ export type OrganizationUncheckedUpdateInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -1141,6 +1148,20 @@ export type OrganizationUpdateOneRequiredWithoutAutomationRulesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAutomationRulesInput, Prisma.OrganizationUpdateWithoutAutomationRulesInput>, Prisma.OrganizationUncheckedUpdateWithoutAutomationRulesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutChattersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutChattersInput, Prisma.OrganizationUncheckedCreateWithoutChattersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutChattersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutChattersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutChattersInput, Prisma.OrganizationUncheckedCreateWithoutChattersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutChattersInput
+  upsert?: Prisma.OrganizationUpsertWithoutChattersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutChattersInput, Prisma.OrganizationUpdateWithoutChattersInput>, Prisma.OrganizationUncheckedUpdateWithoutChattersInput>
+}
+
 export type OrganizationCreateWithoutTeamsInput = {
   id?: string
   name: string
@@ -1185,6 +1206,7 @@ export type OrganizationCreateWithoutTeamsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTeamsInput = {
@@ -1231,6 +1253,7 @@ export type OrganizationUncheckedCreateWithoutTeamsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTeamsInput = {
@@ -1293,6 +1316,7 @@ export type OrganizationUpdateWithoutTeamsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTeamsInput = {
@@ -1339,6 +1363,7 @@ export type OrganizationUncheckedUpdateWithoutTeamsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutUsersInput = {
@@ -1385,6 +1410,7 @@ export type OrganizationCreateWithoutUsersInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutUsersInput = {
@@ -1431,6 +1457,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutUsersInput = {
@@ -1493,6 +1520,7 @@ export type OrganizationUpdateWithoutUsersInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutUsersInput = {
@@ -1539,6 +1567,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCompaniesInput = {
@@ -1585,6 +1614,7 @@ export type OrganizationCreateWithoutCompaniesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCompaniesInput = {
@@ -1631,6 +1661,7 @@ export type OrganizationUncheckedCreateWithoutCompaniesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCompaniesInput = {
@@ -1693,6 +1724,7 @@ export type OrganizationUpdateWithoutCompaniesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCompaniesInput = {
@@ -1739,6 +1771,7 @@ export type OrganizationUncheckedUpdateWithoutCompaniesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutContactsInput = {
@@ -1785,6 +1818,7 @@ export type OrganizationCreateWithoutContactsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutContactsInput = {
@@ -1831,6 +1865,7 @@ export type OrganizationUncheckedCreateWithoutContactsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutContactsInput = {
@@ -1893,6 +1928,7 @@ export type OrganizationUpdateWithoutContactsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutContactsInput = {
@@ -1939,6 +1975,7 @@ export type OrganizationUncheckedUpdateWithoutContactsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutTagsInput = {
@@ -1985,6 +2022,7 @@ export type OrganizationCreateWithoutTagsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTagsInput = {
@@ -2031,6 +2069,7 @@ export type OrganizationUncheckedCreateWithoutTagsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTagsInput = {
@@ -2093,6 +2132,7 @@ export type OrganizationUpdateWithoutTagsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTagsInput = {
@@ -2139,6 +2179,7 @@ export type OrganizationUncheckedUpdateWithoutTagsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLeadSourcesInput = {
@@ -2185,6 +2226,7 @@ export type OrganizationCreateWithoutLeadSourcesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLeadSourcesInput = {
@@ -2231,6 +2273,7 @@ export type OrganizationUncheckedCreateWithoutLeadSourcesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLeadSourcesInput = {
@@ -2293,6 +2336,7 @@ export type OrganizationUpdateWithoutLeadSourcesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLeadSourcesInput = {
@@ -2339,6 +2383,7 @@ export type OrganizationUncheckedUpdateWithoutLeadSourcesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLeadsInput = {
@@ -2385,6 +2430,7 @@ export type OrganizationCreateWithoutLeadsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLeadsInput = {
@@ -2431,6 +2477,7 @@ export type OrganizationUncheckedCreateWithoutLeadsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLeadsInput = {
@@ -2493,6 +2540,7 @@ export type OrganizationUpdateWithoutLeadsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLeadsInput = {
@@ -2539,6 +2587,7 @@ export type OrganizationUncheckedUpdateWithoutLeadsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPipelinesInput = {
@@ -2585,6 +2634,7 @@ export type OrganizationCreateWithoutPipelinesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPipelinesInput = {
@@ -2631,6 +2681,7 @@ export type OrganizationUncheckedCreateWithoutPipelinesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPipelinesInput = {
@@ -2693,6 +2744,7 @@ export type OrganizationUpdateWithoutPipelinesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPipelinesInput = {
@@ -2739,6 +2791,7 @@ export type OrganizationUncheckedUpdateWithoutPipelinesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLostReasonsInput = {
@@ -2785,6 +2838,7 @@ export type OrganizationCreateWithoutLostReasonsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLostReasonsInput = {
@@ -2831,6 +2885,7 @@ export type OrganizationUncheckedCreateWithoutLostReasonsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLostReasonsInput = {
@@ -2893,6 +2948,7 @@ export type OrganizationUpdateWithoutLostReasonsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLostReasonsInput = {
@@ -2939,6 +2995,7 @@ export type OrganizationUncheckedUpdateWithoutLostReasonsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutDealsInput = {
@@ -2985,6 +3042,7 @@ export type OrganizationCreateWithoutDealsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutDealsInput = {
@@ -3031,6 +3089,7 @@ export type OrganizationUncheckedCreateWithoutDealsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutDealsInput = {
@@ -3093,6 +3152,7 @@ export type OrganizationUpdateWithoutDealsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutDealsInput = {
@@ -3139,6 +3199,7 @@ export type OrganizationUncheckedUpdateWithoutDealsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutTasksInput = {
@@ -3185,6 +3246,7 @@ export type OrganizationCreateWithoutTasksInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTasksInput = {
@@ -3231,6 +3293,7 @@ export type OrganizationUncheckedCreateWithoutTasksInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTasksInput = {
@@ -3293,6 +3356,7 @@ export type OrganizationUpdateWithoutTasksInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTasksInput = {
@@ -3339,6 +3403,7 @@ export type OrganizationUncheckedUpdateWithoutTasksInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutActivitiesInput = {
@@ -3385,6 +3450,7 @@ export type OrganizationCreateWithoutActivitiesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutActivitiesInput = {
@@ -3431,6 +3497,7 @@ export type OrganizationUncheckedCreateWithoutActivitiesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutActivitiesInput = {
@@ -3493,6 +3560,7 @@ export type OrganizationUpdateWithoutActivitiesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutActivitiesInput = {
@@ -3539,6 +3607,7 @@ export type OrganizationUncheckedUpdateWithoutActivitiesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNotesInput = {
@@ -3585,6 +3654,7 @@ export type OrganizationCreateWithoutNotesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNotesInput = {
@@ -3631,6 +3701,7 @@ export type OrganizationUncheckedCreateWithoutNotesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNotesInput = {
@@ -3693,6 +3764,7 @@ export type OrganizationUpdateWithoutNotesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNotesInput = {
@@ -3739,6 +3811,7 @@ export type OrganizationUncheckedUpdateWithoutNotesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAttachmentsInput = {
@@ -3785,6 +3858,7 @@ export type OrganizationCreateWithoutAttachmentsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAttachmentsInput = {
@@ -3831,6 +3905,7 @@ export type OrganizationUncheckedCreateWithoutAttachmentsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAttachmentsInput = {
@@ -3893,6 +3968,7 @@ export type OrganizationUpdateWithoutAttachmentsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAttachmentsInput = {
@@ -3939,6 +4015,7 @@ export type OrganizationUncheckedUpdateWithoutAttachmentsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNotificationsInput = {
@@ -3985,6 +4062,7 @@ export type OrganizationCreateWithoutNotificationsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNotificationsInput = {
@@ -4031,6 +4109,7 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNotificationsInput = {
@@ -4093,6 +4172,7 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
@@ -4139,6 +4219,7 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutEmailTemplatesInput = {
@@ -4185,6 +4266,7 @@ export type OrganizationCreateWithoutEmailTemplatesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutEmailTemplatesInput = {
@@ -4231,6 +4313,7 @@ export type OrganizationUncheckedCreateWithoutEmailTemplatesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutEmailTemplatesInput = {
@@ -4293,6 +4376,7 @@ export type OrganizationUpdateWithoutEmailTemplatesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutEmailTemplatesInput = {
@@ -4339,6 +4423,7 @@ export type OrganizationUncheckedUpdateWithoutEmailTemplatesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomFieldsInput = {
@@ -4385,6 +4470,7 @@ export type OrganizationCreateWithoutCustomFieldsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomFieldsInput = {
@@ -4431,6 +4517,7 @@ export type OrganizationUncheckedCreateWithoutCustomFieldsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomFieldsInput = {
@@ -4493,6 +4580,7 @@ export type OrganizationUpdateWithoutCustomFieldsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomFieldsInput = {
@@ -4539,6 +4627,7 @@ export type OrganizationUncheckedUpdateWithoutCustomFieldsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutEmailSettingsInput = {
@@ -4585,6 +4674,7 @@ export type OrganizationCreateWithoutEmailSettingsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutEmailSettingsInput = {
@@ -4631,6 +4721,7 @@ export type OrganizationUncheckedCreateWithoutEmailSettingsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutEmailSettingsInput = {
@@ -4693,6 +4784,7 @@ export type OrganizationUpdateWithoutEmailSettingsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutEmailSettingsInput = {
@@ -4739,6 +4831,7 @@ export type OrganizationUncheckedUpdateWithoutEmailSettingsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSentEmailsInput = {
@@ -4785,6 +4878,7 @@ export type OrganizationCreateWithoutSentEmailsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSentEmailsInput = {
@@ -4831,6 +4925,7 @@ export type OrganizationUncheckedCreateWithoutSentEmailsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSentEmailsInput = {
@@ -4893,6 +4988,7 @@ export type OrganizationUpdateWithoutSentEmailsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSentEmailsInput = {
@@ -4939,6 +5035,7 @@ export type OrganizationUncheckedUpdateWithoutSentEmailsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRemindersInput = {
@@ -4985,6 +5082,7 @@ export type OrganizationCreateWithoutRemindersInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRemindersInput = {
@@ -5031,6 +5129,7 @@ export type OrganizationUncheckedCreateWithoutRemindersInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRemindersInput = {
@@ -5093,6 +5192,7 @@ export type OrganizationUpdateWithoutRemindersInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRemindersInput = {
@@ -5139,6 +5239,7 @@ export type OrganizationUncheckedUpdateWithoutRemindersInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInboundEmailsInput = {
@@ -5185,6 +5286,7 @@ export type OrganizationCreateWithoutInboundEmailsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInboundEmailsInput = {
@@ -5231,6 +5333,7 @@ export type OrganizationUncheckedCreateWithoutInboundEmailsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInboundEmailsInput = {
@@ -5293,6 +5396,7 @@ export type OrganizationUpdateWithoutInboundEmailsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInboundEmailsInput = {
@@ -5339,6 +5443,7 @@ export type OrganizationUncheckedUpdateWithoutInboundEmailsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutApiKeysInput = {
@@ -5385,6 +5490,7 @@ export type OrganizationCreateWithoutApiKeysInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutApiKeysInput = {
@@ -5431,6 +5537,7 @@ export type OrganizationUncheckedCreateWithoutApiKeysInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutApiKeysInput = {
@@ -5493,6 +5600,7 @@ export type OrganizationUpdateWithoutApiKeysInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutApiKeysInput = {
@@ -5539,6 +5647,7 @@ export type OrganizationUncheckedUpdateWithoutApiKeysInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSequencesInput = {
@@ -5585,6 +5694,7 @@ export type OrganizationCreateWithoutSequencesInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSequencesInput = {
@@ -5631,6 +5741,7 @@ export type OrganizationUncheckedCreateWithoutSequencesInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSequencesInput = {
@@ -5693,6 +5804,7 @@ export type OrganizationUpdateWithoutSequencesInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSequencesInput = {
@@ -5739,6 +5851,7 @@ export type OrganizationUncheckedUpdateWithoutSequencesInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSequenceEnrollmentsInput = {
@@ -5785,6 +5898,7 @@ export type OrganizationCreateWithoutSequenceEnrollmentsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSequenceEnrollmentsInput = {
@@ -5831,6 +5945,7 @@ export type OrganizationUncheckedCreateWithoutSequenceEnrollmentsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSequenceEnrollmentsInput = {
@@ -5893,6 +6008,7 @@ export type OrganizationUpdateWithoutSequenceEnrollmentsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSequenceEnrollmentsInput = {
@@ -5939,6 +6055,7 @@ export type OrganizationUncheckedUpdateWithoutSequenceEnrollmentsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSequenceDeadLettersInput = {
@@ -5985,6 +6102,7 @@ export type OrganizationCreateWithoutSequenceDeadLettersInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSequenceDeadLettersInput = {
@@ -6031,6 +6149,7 @@ export type OrganizationUncheckedCreateWithoutSequenceDeadLettersInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSequenceDeadLettersInput = {
@@ -6093,6 +6212,7 @@ export type OrganizationUpdateWithoutSequenceDeadLettersInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSequenceDeadLettersInput = {
@@ -6139,6 +6259,7 @@ export type OrganizationUncheckedUpdateWithoutSequenceDeadLettersInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutRolesInput = {
@@ -6185,6 +6306,7 @@ export type OrganizationCreateWithoutRolesInput = {
   campaigns?: Prisma.CampaignCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRolesInput = {
@@ -6231,6 +6353,7 @@ export type OrganizationUncheckedCreateWithoutRolesInput = {
   campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRolesInput = {
@@ -6293,6 +6416,7 @@ export type OrganizationUpdateWithoutRolesInput = {
   campaigns?: Prisma.CampaignUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRolesInput = {
@@ -6339,6 +6463,7 @@ export type OrganizationUncheckedUpdateWithoutRolesInput = {
   campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutProductsInput = {
@@ -6385,6 +6510,7 @@ export type OrganizationCreateWithoutProductsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutProductsInput = {
@@ -6431,6 +6557,7 @@ export type OrganizationUncheckedCreateWithoutProductsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutProductsInput = {
@@ -6493,6 +6620,7 @@ export type OrganizationUpdateWithoutProductsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutProductsInput = {
@@ -6539,6 +6667,7 @@ export type OrganizationUncheckedUpdateWithoutProductsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPriceListsInput = {
@@ -6585,6 +6714,7 @@ export type OrganizationCreateWithoutPriceListsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPriceListsInput = {
@@ -6631,6 +6761,7 @@ export type OrganizationUncheckedCreateWithoutPriceListsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPriceListsInput = {
@@ -6693,6 +6824,7 @@ export type OrganizationUpdateWithoutPriceListsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPriceListsInput = {
@@ -6739,6 +6871,7 @@ export type OrganizationUncheckedUpdateWithoutPriceListsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutQuotationsInput = {
@@ -6785,6 +6918,7 @@ export type OrganizationCreateWithoutQuotationsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutQuotationsInput = {
@@ -6831,6 +6965,7 @@ export type OrganizationUncheckedCreateWithoutQuotationsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutQuotationsInput = {
@@ -6893,6 +7028,7 @@ export type OrganizationUpdateWithoutQuotationsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutQuotationsInput = {
@@ -6939,6 +7075,7 @@ export type OrganizationUncheckedUpdateWithoutQuotationsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSalesOrdersInput = {
@@ -6985,6 +7122,7 @@ export type OrganizationCreateWithoutSalesOrdersInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSalesOrdersInput = {
@@ -7031,6 +7169,7 @@ export type OrganizationUncheckedCreateWithoutSalesOrdersInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSalesOrdersInput = {
@@ -7093,6 +7232,7 @@ export type OrganizationUpdateWithoutSalesOrdersInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSalesOrdersInput = {
@@ -7139,6 +7279,7 @@ export type OrganizationUncheckedUpdateWithoutSalesOrdersInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCampaignsInput = {
@@ -7185,6 +7326,7 @@ export type OrganizationCreateWithoutCampaignsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCampaignsInput = {
@@ -7231,6 +7373,7 @@ export type OrganizationUncheckedCreateWithoutCampaignsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCampaignsInput = {
@@ -7293,6 +7436,7 @@ export type OrganizationUpdateWithoutCampaignsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCampaignsInput = {
@@ -7339,6 +7483,7 @@ export type OrganizationUncheckedUpdateWithoutCampaignsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMeetingsInput = {
@@ -7385,6 +7530,7 @@ export type OrganizationCreateWithoutMeetingsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMeetingsInput = {
@@ -7431,6 +7577,7 @@ export type OrganizationUncheckedCreateWithoutMeetingsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMeetingsInput = {
@@ -7493,6 +7640,7 @@ export type OrganizationUpdateWithoutMeetingsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMeetingsInput = {
@@ -7539,6 +7687,7 @@ export type OrganizationUncheckedUpdateWithoutMeetingsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCallsInput = {
@@ -7585,6 +7734,7 @@ export type OrganizationCreateWithoutCallsInput = {
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCallsInput = {
@@ -7631,6 +7781,7 @@ export type OrganizationUncheckedCreateWithoutCallsInput = {
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCallsInput = {
@@ -7693,6 +7844,7 @@ export type OrganizationUpdateWithoutCallsInput = {
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCallsInput = {
@@ -7739,6 +7891,7 @@ export type OrganizationUncheckedUpdateWithoutCallsInput = {
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutWebhooksInput = {
@@ -7785,6 +7938,7 @@ export type OrganizationCreateWithoutWebhooksInput = {
   campaigns?: Prisma.CampaignCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutWebhooksInput = {
@@ -7831,6 +7985,7 @@ export type OrganizationUncheckedCreateWithoutWebhooksInput = {
   campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutWebhooksInput = {
@@ -7893,6 +8048,7 @@ export type OrganizationUpdateWithoutWebhooksInput = {
   campaigns?: Prisma.CampaignUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutWebhooksInput = {
@@ -7939,6 +8095,7 @@ export type OrganizationUncheckedUpdateWithoutWebhooksInput = {
   campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAutomationRulesInput = {
@@ -7985,6 +8142,7 @@ export type OrganizationCreateWithoutAutomationRulesInput = {
   campaigns?: Prisma.CampaignCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAutomationRulesInput = {
@@ -8031,6 +8189,7 @@ export type OrganizationUncheckedCreateWithoutAutomationRulesInput = {
   campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutOrganizationInput
   roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
   webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
+  chatters?: Prisma.ChatterUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAutomationRulesInput = {
@@ -8093,6 +8252,7 @@ export type OrganizationUpdateWithoutAutomationRulesInput = {
   campaigns?: Prisma.CampaignUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAutomationRulesInput = {
@@ -8139,6 +8299,211 @@ export type OrganizationUncheckedUpdateWithoutAutomationRulesInput = {
   campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutOrganizationNestedInput
   roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
   webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
+  chatters?: Prisma.ChatterUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutChattersInput = {
+  id?: string
+  name: string
+  industry?: string
+  website?: string
+  phone?: string
+  address?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  currency?: string
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  companies?: Prisma.CompanyCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutOrganizationInput
+  leads?: Prisma.LeadCreateNestedManyWithoutOrganizationInput
+  pipelines?: Prisma.PipelineCreateNestedManyWithoutOrganizationInput
+  deals?: Prisma.DealCreateNestedManyWithoutOrganizationInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutOrganizationInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutOrganizationInput
+  notes?: Prisma.NoteCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  tags?: Prisma.TagCreateNestedManyWithoutOrganizationInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductCreateNestedManyWithoutOrganizationInput
+  leadSources?: Prisma.LeadSourceCreateNestedManyWithoutOrganizationInput
+  lostReasons?: Prisma.LostReasonCreateNestedManyWithoutOrganizationInput
+  emailTemplates?: Prisma.EmailTemplateCreateNestedManyWithoutOrganizationInput
+  customFields?: Prisma.CustomFieldCreateNestedManyWithoutOrganizationInput
+  emailSettings?: Prisma.EmailSettingsCreateNestedOneWithoutOrganizationInput
+  sentEmails?: Prisma.SentEmailCreateNestedManyWithoutOrganizationInput
+  inboundEmails?: Prisma.InboundEmailCreateNestedManyWithoutOrganizationInput
+  reminders?: Prisma.FollowUpReminderCreateNestedManyWithoutOrganizationInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutOrganizationInput
+  sequences?: Prisma.SequenceCreateNestedManyWithoutOrganizationInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentCreateNestedManyWithoutOrganizationInput
+  sequenceDeadLetters?: Prisma.SequenceDeadLetterCreateNestedManyWithoutOrganizationInput
+  priceLists?: Prisma.PriceListCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamCreateNestedManyWithoutOrganizationInput
+  meetings?: Prisma.MeetingCreateNestedManyWithoutOrganizationInput
+  calls?: Prisma.CallCreateNestedManyWithoutOrganizationInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleCreateNestedManyWithoutOrganizationInput
+  webhooks?: Prisma.WebhookCreateNestedManyWithoutOrganizationInput
+  automationRules?: Prisma.AutomationRuleCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutChattersInput = {
+  id?: string
+  name: string
+  industry?: string
+  website?: string
+  phone?: string
+  address?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  currency?: string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  companies?: Prisma.CompanyUncheckedCreateNestedManyWithoutOrganizationInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutOrganizationInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutOrganizationInput
+  pipelines?: Prisma.PipelineUncheckedCreateNestedManyWithoutOrganizationInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutOrganizationInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutOrganizationInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutOrganizationInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  tags?: Prisma.TagUncheckedCreateNestedManyWithoutOrganizationInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutOrganizationInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutOrganizationInput
+  leadSources?: Prisma.LeadSourceUncheckedCreateNestedManyWithoutOrganizationInput
+  lostReasons?: Prisma.LostReasonUncheckedCreateNestedManyWithoutOrganizationInput
+  emailTemplates?: Prisma.EmailTemplateUncheckedCreateNestedManyWithoutOrganizationInput
+  customFields?: Prisma.CustomFieldUncheckedCreateNestedManyWithoutOrganizationInput
+  emailSettings?: Prisma.EmailSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  sentEmails?: Prisma.SentEmailUncheckedCreateNestedManyWithoutOrganizationInput
+  inboundEmails?: Prisma.InboundEmailUncheckedCreateNestedManyWithoutOrganizationInput
+  reminders?: Prisma.FollowUpReminderUncheckedCreateNestedManyWithoutOrganizationInput
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  sequences?: Prisma.SequenceUncheckedCreateNestedManyWithoutOrganizationInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUncheckedCreateNestedManyWithoutOrganizationInput
+  sequenceDeadLetters?: Prisma.SequenceDeadLetterUncheckedCreateNestedManyWithoutOrganizationInput
+  priceLists?: Prisma.PriceListUncheckedCreateNestedManyWithoutOrganizationInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutOrganizationInput
+  meetings?: Prisma.MeetingUncheckedCreateNestedManyWithoutOrganizationInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutOrganizationInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutOrganizationInput
+  roles?: Prisma.RoleUncheckedCreateNestedManyWithoutOrganizationInput
+  webhooks?: Prisma.WebhookUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRules?: Prisma.AutomationRuleUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutChattersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutChattersInput, Prisma.OrganizationUncheckedCreateWithoutChattersInput>
+}
+
+export type OrganizationUpsertWithoutChattersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutChattersInput, Prisma.OrganizationUncheckedUpdateWithoutChattersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutChattersInput, Prisma.OrganizationUncheckedCreateWithoutChattersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutChattersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutChattersInput, Prisma.OrganizationUncheckedUpdateWithoutChattersInput>
+}
+
+export type OrganizationUpdateWithoutChattersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  companies?: Prisma.CompanyUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutOrganizationNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutOrganizationNestedInput
+  pipelines?: Prisma.PipelineUpdateManyWithoutOrganizationNestedInput
+  deals?: Prisma.DealUpdateManyWithoutOrganizationNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutOrganizationNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutOrganizationNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  tags?: Prisma.TagUpdateManyWithoutOrganizationNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUpdateManyWithoutOrganizationNestedInput
+  leadSources?: Prisma.LeadSourceUpdateManyWithoutOrganizationNestedInput
+  lostReasons?: Prisma.LostReasonUpdateManyWithoutOrganizationNestedInput
+  emailTemplates?: Prisma.EmailTemplateUpdateManyWithoutOrganizationNestedInput
+  customFields?: Prisma.CustomFieldUpdateManyWithoutOrganizationNestedInput
+  emailSettings?: Prisma.EmailSettingsUpdateOneWithoutOrganizationNestedInput
+  sentEmails?: Prisma.SentEmailUpdateManyWithoutOrganizationNestedInput
+  inboundEmails?: Prisma.InboundEmailUpdateManyWithoutOrganizationNestedInput
+  reminders?: Prisma.FollowUpReminderUpdateManyWithoutOrganizationNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.ApiKeyUpdateManyWithoutOrganizationNestedInput
+  sequences?: Prisma.SequenceUpdateManyWithoutOrganizationNestedInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUpdateManyWithoutOrganizationNestedInput
+  sequenceDeadLetters?: Prisma.SequenceDeadLetterUpdateManyWithoutOrganizationNestedInput
+  priceLists?: Prisma.PriceListUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutOrganizationNestedInput
+  meetings?: Prisma.MeetingUpdateManyWithoutOrganizationNestedInput
+  calls?: Prisma.CallUpdateManyWithoutOrganizationNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUpdateManyWithoutOrganizationNestedInput
+  webhooks?: Prisma.WebhookUpdateManyWithoutOrganizationNestedInput
+  automationRules?: Prisma.AutomationRuleUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutChattersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  companies?: Prisma.CompanyUncheckedUpdateManyWithoutOrganizationNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutOrganizationNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pipelines?: Prisma.PipelineUncheckedUpdateManyWithoutOrganizationNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutOrganizationNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutOrganizationNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  tags?: Prisma.TagUncheckedUpdateManyWithoutOrganizationNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutOrganizationNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutOrganizationNestedInput
+  leadSources?: Prisma.LeadSourceUncheckedUpdateManyWithoutOrganizationNestedInput
+  lostReasons?: Prisma.LostReasonUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailTemplates?: Prisma.EmailTemplateUncheckedUpdateManyWithoutOrganizationNestedInput
+  customFields?: Prisma.CustomFieldUncheckedUpdateManyWithoutOrganizationNestedInput
+  emailSettings?: Prisma.EmailSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  sentEmails?: Prisma.SentEmailUncheckedUpdateManyWithoutOrganizationNestedInput
+  inboundEmails?: Prisma.InboundEmailUncheckedUpdateManyWithoutOrganizationNestedInput
+  reminders?: Prisma.FollowUpReminderUncheckedUpdateManyWithoutOrganizationNestedInput
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  sequences?: Prisma.SequenceUncheckedUpdateManyWithoutOrganizationNestedInput
+  sequenceEnrollments?: Prisma.SequenceEnrollmentUncheckedUpdateManyWithoutOrganizationNestedInput
+  sequenceDeadLetters?: Prisma.SequenceDeadLetterUncheckedUpdateManyWithoutOrganizationNestedInput
+  priceLists?: Prisma.PriceListUncheckedUpdateManyWithoutOrganizationNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutOrganizationNestedInput
+  meetings?: Prisma.MeetingUncheckedUpdateManyWithoutOrganizationNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutOrganizationNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutOrganizationNestedInput
+  roles?: Prisma.RoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhooks?: Prisma.WebhookUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRules?: Prisma.AutomationRuleUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -8181,6 +8546,7 @@ export type OrganizationCountOutputType = {
   roles: number
   webhooks: number
   automationRules: number
+  chatters: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -8218,6 +8584,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   roles?: boolean | OrganizationCountOutputTypeCountRolesArgs
   webhooks?: boolean | OrganizationCountOutputTypeCountWebhooksArgs
   automationRules?: boolean | OrganizationCountOutputTypeCountAutomationRulesArgs
+  chatters?: boolean | OrganizationCountOutputTypeCountChattersArgs
 }
 
 /**
@@ -8468,6 +8835,13 @@ export type OrganizationCountOutputTypeCountAutomationRulesArgs<ExtArgs extends 
   where?: Prisma.AutomationRuleWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountChattersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatterWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -8514,6 +8888,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   roles?: boolean | Prisma.Organization$rolesArgs<ExtArgs>
   webhooks?: boolean | Prisma.Organization$webhooksArgs<ExtArgs>
   automationRules?: boolean | Prisma.Organization$automationRulesArgs<ExtArgs>
+  chatters?: boolean | Prisma.Organization$chattersArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -8590,6 +8965,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   roles?: boolean | Prisma.Organization$rolesArgs<ExtArgs>
   webhooks?: boolean | Prisma.Organization$webhooksArgs<ExtArgs>
   automationRules?: boolean | Prisma.Organization$automationRulesArgs<ExtArgs>
+  chatters?: boolean | Prisma.Organization$chattersArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -8633,6 +9009,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     roles: Prisma.$RolePayload<ExtArgs>[]
     webhooks: Prisma.$WebhookPayload<ExtArgs>[]
     automationRules: Prisma.$AutomationRulePayload<ExtArgs>[]
+    chatters: Prisma.$ChatterPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -9073,6 +9450,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   roles<T extends Prisma.Organization$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   webhooks<T extends Prisma.Organization$webhooksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$webhooksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WebhookPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   automationRules<T extends Prisma.Organization$automationRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$automationRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatters<T extends Prisma.Organization$chattersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$chattersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10336,6 +10714,30 @@ export type Organization$automationRulesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.AutomationRuleScalarFieldEnum | Prisma.AutomationRuleScalarFieldEnum[]
+}
+
+/**
+ * Organization.chatters
+ */
+export type Organization$chattersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Chatter
+   */
+  select?: Prisma.ChatterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Chatter
+   */
+  omit?: Prisma.ChatterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatterInclude<ExtArgs> | null
+  where?: Prisma.ChatterWhereInput
+  orderBy?: Prisma.ChatterOrderByWithRelationInput | Prisma.ChatterOrderByWithRelationInput[]
+  cursor?: Prisma.ChatterWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatterScalarFieldEnum | Prisma.ChatterScalarFieldEnum[]
 }
 
 /**

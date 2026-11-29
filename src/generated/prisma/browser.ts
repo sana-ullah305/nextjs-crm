@@ -282,3 +282,8 @@ export type Webhook = Prisma.WebhookModel
  * 
  */
 export type AutomationRule = Prisma.AutomationRuleModel
+/**
+ * Model Chatter
+ * 
+ */
+export type Chatter = Prisma.ChatterModel

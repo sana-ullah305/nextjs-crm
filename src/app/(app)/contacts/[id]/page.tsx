@@ -37,6 +37,7 @@ import { findDuplicateCandidatesClient, type DuplicateCandidate } from "@/lib/du
 import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { formatDate, formatDateTime, formatFileSize, timeAgo } from "@/lib/format";
+import { Chatter } from "@/components/chatter";
 
 type Contact = {
   id: string;
@@ -764,6 +765,7 @@ export default function ContactDetailPage() {
         onEnrolled={() => void load()}
       />
 
+      <Chatter entityType="CONTACT" entityId={contact.id} />
       <MergeDialog
         open={mergeOpen}
         onOpenChange={setMergeOpen}

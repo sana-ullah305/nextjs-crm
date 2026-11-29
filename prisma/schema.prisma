@@ -61,6 +61,7 @@ model Organization {
   roles               Role[]
   webhooks            Webhook[]
   automationRules     AutomationRule[]
+  chatters            Chatter[]
 }
 
 model Team {
@@ -136,6 +137,7 @@ model User {
   createdMeetings     Meeting[]            @relation("MeetingCreator")
   meetingAttendees    MeetingAttendee[]
   createdCalls        Call[]               @relation("CallCreator")
+  chatters            Chatter[]
 
   @@unique([organizationId, email])
   @@index([organizationId])
@@ -1219,4 +1221,21 @@ model AutomationRule {
   @@index([organizationId])
   @@index([organizationId, trigger])
   @@index([organizationId, active])
+}
+
+
+model Chatter {
+  id             String   @id @default(cuid())
+  organizationId String
+  entityType     String
+  entityId       String
+  authorId       String
+  content        String
+  mentions       String   @default("[]")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  author       User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, entityType, entityId, createdAt])
 }

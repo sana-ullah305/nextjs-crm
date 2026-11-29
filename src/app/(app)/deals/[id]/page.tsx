@@ -30,6 +30,7 @@ import {
 } from "@/lib/api-client";
 import { DealForm } from "@/components/deal-form";
 import { DealDetail } from "@/components/deal-detail";
+import { Chatter } from "@/components/chatter";
 
 export default function DealDetailPage() {
   const params = useParams<{ id: string }>();
@@ -304,6 +305,7 @@ export default function DealDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <Chatter entityType="DEAL" entityId={id} />
     </div>
   );
 }
