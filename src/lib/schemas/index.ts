@@ -26,6 +26,54 @@ export const MEETING_STATUSES = ["SCHEDULED", "COMPLETED", "CANCELLED"] as const
 export const MEETING_ATTENDEE_STATUSES = ["INVITED", "ACCEPTED", "DECLINED", "ATTENDED"] as const;
 export const CALL_DIRECTIONS = ["INBOUND", "OUTBOUND"] as const;
 
+// Automation rules
+export const AUTOMATION_TRIGGERS = [
+  "LEAD_CREATED",
+  "LEAD_ASSIGNED",
+  "LEAD_CONVERTED",
+  "DEAL_STAGE_CHANGED",
+  "ACTIVITY_COMPLETED",
+  "TASK_OVERDUE",
+] as const;
+export type AutomationTrigger = (typeof AUTOMATION_TRIGGERS)[number];
+
+export const AUTOMATION_ACTION_TYPES = [
+  "CREATE_NOTIFICATION",
+  "CREATE_TASK",
+  "ADD_TAG",
+  "UPDATE_LEAD_STATUS",
+  "SEND_EMAIL",
+] as const;
+
+export const AUTOMATION_CONDITION_OPERATORS = [
+  "equals",
+  "notEquals",
+  "contains",
+  "gt",
+  "gte",
+  "lt",
+  "lte",
+  "isSet",
+  "isNotSet",
+] as const;
+
+export const automationRuleCreateSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(120),
+  trigger: z.enum(AUTOMATION_TRIGGERS),
+  condition: z.object({
+    field: z.string().trim().min(1, "Field is required").max(100),
+    operator: z.enum(AUTOMATION_CONDITION_OPERATORS),
+    value: z.unknown(),
+  }),
+  action: z.object({
+    type: z.enum(AUTOMATION_ACTION_TYPES),
+    params: z.record(z.string(), z.unknown()).default({}),
+  }),
+  active: z.boolean().default(true),
+});
+
+export const automationRuleUpdateSchema = automationRuleCreateSchema.partial();
+
 const emptyToUndefined = (v: string | undefined) =>
   (v === "" || v === undefined ? undefined : v);
 

@@ -60,6 +60,7 @@ model Organization {
   campaigns           Campaign[]
   roles               Role[]
   webhooks            Webhook[]
+  automationRules     AutomationRule[]
 }
 
 model Team {
@@ -1197,4 +1198,25 @@ model Webhook {
 
   @@index([organizationId])
   @@index([organizationId, event])
+}
+
+// Automation rule: evaluates a condition against an event payload and runs an
+// action when the condition matches. Triggers are string values validated by
+// Zod (see src/lib/schemas) to keep the schema enum-free.
+model AutomationRule {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  trigger        String   // LEAD_CREATED | LEAD_ASSIGNED | LEAD_CONVERTED | DEAL_STAGE_CHANGED | ACTIVITY_COMPLETED | TASK_OVERDUE
+  condition      Json     // { field: string, operator: string, value: unknown }
+  action         Json     // { type: string, params: Record<string, unknown> }
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([organizationId, trigger])
+  @@index([organizationId, active])
 }
