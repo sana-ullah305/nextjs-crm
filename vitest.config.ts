@@ -19,10 +19,6 @@ export default defineConfig({
           pool: "vmThreads",
           isolate: false,
           include: ["src/server/**/*.test.ts"],
-          coverage: {
-            provider: "v8",
-            include: ["src/server/**"],
-          },
         },
       },
       {
@@ -31,10 +27,6 @@ export default defineConfig({
           name: "client",
           environment: "jsdom",
           include: ["src/components/**/*.test.tsx", "src/lib/**/*.test.ts"],
-          coverage: {
-            provider: "v8",
-            include: ["src/lib/**", "src/components/**"],
-          },
         },
       },
     ],

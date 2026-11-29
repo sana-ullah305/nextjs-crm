@@ -19,7 +19,7 @@ if (process.env.VITEST === "true" && (process.env.TEST_DB ?? "1") === "1") {
     );
   }
   process.env.DATABASE_URL = testUrl;
-  execSync("npx prisma db push --force-reset --skip-generate", {
+  execSync("npx prisma db push --force-reset", {
     env: { ...process.env },
     stdio: "ignore",
     cwd: path.resolve(),
