@@ -42,6 +42,7 @@ export type ContactMinAggregateOutputType = {
   status: string | null
   avatarColor: string | null
   summary: string | null
+  category: string | null
   lastContactedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -66,6 +67,7 @@ export type ContactMaxAggregateOutputType = {
   status: string | null
   avatarColor: string | null
   summary: string | null
+  category: string | null
   lastContactedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -90,6 +92,7 @@ export type ContactCountAggregateOutputType = {
   status: number
   avatarColor: number
   summary: number
+  category: number
   lastContactedAt: number
   createdAt: number
   updatedAt: number
@@ -116,6 +119,7 @@ export type ContactMinAggregateInputType = {
   status?: true
   avatarColor?: true
   summary?: true
+  category?: true
   lastContactedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -140,6 +144,7 @@ export type ContactMaxAggregateInputType = {
   status?: true
   avatarColor?: true
   summary?: true
+  category?: true
   lastContactedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +169,7 @@ export type ContactCountAggregateInputType = {
   status?: true
   avatarColor?: true
   summary?: true
+  category?: true
   lastContactedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -261,6 +267,7 @@ export type ContactGroupByOutputType = {
   status: string
   avatarColor: string
   summary: string
+  category: string
   lastContactedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -306,6 +313,7 @@ export type ContactWhereInput = {
   status?: Prisma.StringFilter<"Contact"> | string
   avatarColor?: Prisma.StringFilter<"Contact"> | string
   summary?: Prisma.StringFilter<"Contact"> | string
+  category?: Prisma.StringFilter<"Contact"> | string
   lastContactedAt?: Prisma.DateTimeNullableFilter<"Contact"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
@@ -346,6 +354,7 @@ export type ContactOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   avatarColor?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   lastContactedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -389,6 +398,7 @@ export type ContactWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"Contact"> | string
   avatarColor?: Prisma.StringFilter<"Contact"> | string
   summary?: Prisma.StringFilter<"Contact"> | string
+  category?: Prisma.StringFilter<"Contact"> | string
   lastContactedAt?: Prisma.DateTimeNullableFilter<"Contact"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
@@ -429,6 +439,7 @@ export type ContactOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   avatarColor?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   lastContactedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -459,6 +470,7 @@ export type ContactScalarWhereWithAggregatesInput = {
   status?: Prisma.StringWithAggregatesFilter<"Contact"> | string
   avatarColor?: Prisma.StringWithAggregatesFilter<"Contact"> | string
   summary?: Prisma.StringWithAggregatesFilter<"Contact"> | string
+  category?: Prisma.StringWithAggregatesFilter<"Contact"> | string
   lastContactedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Contact"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Contact"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Contact"> | Date | string
@@ -480,6 +492,7 @@ export type ContactCreateInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -520,6 +533,7 @@ export type ContactUncheckedCreateInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -554,6 +568,7 @@ export type ContactUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -594,6 +609,7 @@ export type ContactUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +647,7 @@ export type ContactCreateManyInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -652,6 +669,7 @@ export type ContactUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +694,7 @@ export type ContactUncheckedUpdateManyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -710,6 +729,7 @@ export type ContactCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   avatarColor?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   lastContactedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -734,6 +754,7 @@ export type ContactMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   avatarColor?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   lastContactedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -758,6 +779,7 @@ export type ContactMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   avatarColor?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   lastContactedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1140,6 +1162,7 @@ export type ContactCreateWithoutOrganizationInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1178,6 +1201,7 @@ export type ContactUncheckedCreateWithoutOrganizationInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1244,6 +1268,7 @@ export type ContactScalarWhereInput = {
   status?: Prisma.StringFilter<"Contact"> | string
   avatarColor?: Prisma.StringFilter<"Contact"> | string
   summary?: Prisma.StringFilter<"Contact"> | string
+  category?: Prisma.StringFilter<"Contact"> | string
   lastContactedAt?: Prisma.DateTimeNullableFilter<"Contact"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Contact"> | Date | string
@@ -1265,6 +1290,7 @@ export type ContactCreateWithoutOwnerInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1303,6 +1329,7 @@ export type ContactUncheckedCreateWithoutOwnerInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1363,6 +1390,7 @@ export type ContactCreateWithoutCompanyInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1401,6 +1429,7 @@ export type ContactUncheckedCreateWithoutCompanyInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1461,6 +1490,7 @@ export type ContactCreateWithoutTagsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1500,6 +1530,7 @@ export type ContactUncheckedCreateWithoutTagsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1554,6 +1585,7 @@ export type ContactCreateWithoutLeadsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1593,6 +1625,7 @@ export type ContactUncheckedCreateWithoutLeadsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1642,6 +1675,7 @@ export type ContactUpdateWithoutLeadsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1681,6 +1715,7 @@ export type ContactUncheckedUpdateWithoutLeadsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1714,6 +1749,7 @@ export type ContactCreateWithoutDealsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1753,6 +1789,7 @@ export type ContactUncheckedCreateWithoutDealsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1802,6 +1839,7 @@ export type ContactUpdateWithoutDealsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1841,6 +1879,7 @@ export type ContactUncheckedUpdateWithoutDealsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1874,6 +1913,7 @@ export type ContactCreateWithoutActivitiesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1913,6 +1953,7 @@ export type ContactUncheckedCreateWithoutActivitiesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1962,6 +2003,7 @@ export type ContactUpdateWithoutActivitiesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2001,6 +2043,7 @@ export type ContactUncheckedUpdateWithoutActivitiesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2034,6 +2077,7 @@ export type ContactCreateWithoutNotesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2073,6 +2117,7 @@ export type ContactUncheckedCreateWithoutNotesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2122,6 +2167,7 @@ export type ContactUpdateWithoutNotesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2161,6 +2207,7 @@ export type ContactUncheckedUpdateWithoutNotesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2194,6 +2241,7 @@ export type ContactCreateWithoutSentEmailsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2233,6 +2281,7 @@ export type ContactUncheckedCreateWithoutSentEmailsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2282,6 +2331,7 @@ export type ContactUpdateWithoutSentEmailsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2321,6 +2371,7 @@ export type ContactUncheckedUpdateWithoutSentEmailsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2354,6 +2405,7 @@ export type ContactCreateWithoutInboundEmailsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2393,6 +2445,7 @@ export type ContactUncheckedCreateWithoutInboundEmailsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2442,6 +2495,7 @@ export type ContactUpdateWithoutInboundEmailsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2481,6 +2535,7 @@ export type ContactUncheckedUpdateWithoutInboundEmailsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2514,6 +2569,7 @@ export type ContactCreateWithoutSequenceEnrollmentsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2553,6 +2609,7 @@ export type ContactUncheckedCreateWithoutSequenceEnrollmentsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2602,6 +2659,7 @@ export type ContactUpdateWithoutSequenceEnrollmentsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2641,6 +2699,7 @@ export type ContactUncheckedUpdateWithoutSequenceEnrollmentsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2674,6 +2733,7 @@ export type ContactCreateWithoutQuotationsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2713,6 +2773,7 @@ export type ContactUncheckedCreateWithoutQuotationsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2762,6 +2823,7 @@ export type ContactUpdateWithoutQuotationsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2801,6 +2863,7 @@ export type ContactUncheckedUpdateWithoutQuotationsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2834,6 +2897,7 @@ export type ContactCreateWithoutSalesOrdersInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2873,6 +2937,7 @@ export type ContactUncheckedCreateWithoutSalesOrdersInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2922,6 +2987,7 @@ export type ContactUpdateWithoutSalesOrdersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2961,6 +3027,7 @@ export type ContactUncheckedUpdateWithoutSalesOrdersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2994,6 +3061,7 @@ export type ContactCreateWithoutCampaignMembersInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3033,6 +3101,7 @@ export type ContactUncheckedCreateWithoutCampaignMembersInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3082,6 +3151,7 @@ export type ContactUpdateWithoutCampaignMembersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3121,6 +3191,7 @@ export type ContactUncheckedUpdateWithoutCampaignMembersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3154,6 +3225,7 @@ export type ContactCreateWithoutMeetingAttendeesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3193,6 +3265,7 @@ export type ContactUncheckedCreateWithoutMeetingAttendeesInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3242,6 +3315,7 @@ export type ContactUpdateWithoutMeetingAttendeesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3281,6 +3355,7 @@ export type ContactUncheckedUpdateWithoutMeetingAttendeesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3314,6 +3389,7 @@ export type ContactCreateWithoutCallsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3353,6 +3429,7 @@ export type ContactUncheckedCreateWithoutCallsInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3402,6 +3479,7 @@ export type ContactUpdateWithoutCallsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3441,6 +3519,7 @@ export type ContactUncheckedUpdateWithoutCallsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3476,6 +3555,7 @@ export type ContactCreateManyOrganizationInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3497,6 +3577,7 @@ export type ContactUpdateWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3535,6 +3616,7 @@ export type ContactUncheckedUpdateWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3571,6 +3653,7 @@ export type ContactUncheckedUpdateManyWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3594,6 +3677,7 @@ export type ContactCreateManyOwnerInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3615,6 +3699,7 @@ export type ContactUpdateWithoutOwnerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3653,6 +3738,7 @@ export type ContactUncheckedUpdateWithoutOwnerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3689,6 +3775,7 @@ export type ContactUncheckedUpdateManyWithoutOwnerInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3712,6 +3799,7 @@ export type ContactCreateManyCompanyInput = {
   status?: string
   avatarColor?: string
   summary?: string
+  category?: string
   lastContactedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3733,6 +3821,7 @@ export type ContactUpdateWithoutCompanyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3771,6 +3860,7 @@ export type ContactUncheckedUpdateWithoutCompanyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3807,6 +3897,7 @@ export type ContactUncheckedUpdateManyWithoutCompanyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3828,6 +3919,7 @@ export type ContactUpdateWithoutTagsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3867,6 +3959,7 @@ export type ContactUncheckedUpdateWithoutTagsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3903,6 +3996,7 @@ export type ContactUncheckedUpdateManyWithoutTagsInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   avatarColor?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   lastContactedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4066,6 +4160,7 @@ export type ContactSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   status?: boolean
   avatarColor?: boolean
   summary?: boolean
+  category?: boolean
   lastContactedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4107,6 +4202,7 @@ export type ContactSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   avatarColor?: boolean
   summary?: boolean
+  category?: boolean
   lastContactedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4134,6 +4230,7 @@ export type ContactSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   status?: boolean
   avatarColor?: boolean
   summary?: boolean
+  category?: boolean
   lastContactedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -4161,13 +4258,14 @@ export type ContactSelectScalar = {
   status?: boolean
   avatarColor?: boolean
   summary?: boolean
+  category?: boolean
   lastContactedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type ContactOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "companyId" | "firstName" | "lastName" | "email" | "phone" | "mobile" | "title" | "address" | "city" | "state" | "country" | "ownerId" | "status" | "avatarColor" | "summary" | "lastContactedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["contact"]>
+export type ContactOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "companyId" | "firstName" | "lastName" | "email" | "phone" | "mobile" | "title" | "address" | "city" | "state" | "country" | "ownerId" | "status" | "avatarColor" | "summary" | "category" | "lastContactedAt" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["contact"]>
 export type ContactInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   company?: boolean | Prisma.Contact$companyArgs<ExtArgs>
@@ -4236,6 +4334,7 @@ export type $ContactPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     status: string
     avatarColor: string
     summary: string
+    category: string
     lastContactedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -4696,6 +4795,7 @@ export interface ContactFieldRefs {
   readonly status: Prisma.FieldRef<"Contact", 'String'>
   readonly avatarColor: Prisma.FieldRef<"Contact", 'String'>
   readonly summary: Prisma.FieldRef<"Contact", 'String'>
+  readonly category: Prisma.FieldRef<"Contact", 'String'>
   readonly lastContactedAt: Prisma.FieldRef<"Contact", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Contact", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Contact", 'DateTime'>

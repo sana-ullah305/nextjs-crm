@@ -186,6 +186,7 @@ async function createContact(req: NextRequest) {
       city: body.city,
       state: body.state,
       country: body.country,
+      category: body.category ?? "",
       tags: { connect: tagIds.map((id) => ({ id })) },
     },
     include: { tags: true },

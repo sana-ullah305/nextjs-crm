@@ -325,7 +325,7 @@ export type NoteCreateInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
@@ -353,7 +353,7 @@ export type NoteUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
@@ -761,7 +761,7 @@ export type NoteCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
@@ -831,7 +831,7 @@ export type NoteCreateWithoutUserInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
@@ -934,7 +934,7 @@ export type NoteCreateWithoutContactInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
@@ -987,7 +987,7 @@ export type NoteCreateWithoutLeadInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
   user: Prisma.UserCreateNestedOneWithoutNotesInput
@@ -1039,7 +1039,7 @@ export type NoteCreateWithoutDealInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   task?: Prisma.TaskCreateNestedOneWithoutNotesInput
   user: Prisma.UserCreateNestedOneWithoutNotesInput
@@ -1091,7 +1091,7 @@ export type NoteCreateWithoutTaskInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNotesInput
   contact?: Prisma.ContactCreateNestedOneWithoutNotesInput
-  company?: Prisma.CompanyCreateNestedOneWithoutNotesInput
+  company?: Prisma.CompanyCreateNestedOneWithoutNoteListInput
   deal?: Prisma.DealCreateNestedOneWithoutNotesInput
   lead?: Prisma.LeadCreateNestedOneWithoutNotesInput
   user: Prisma.UserCreateNestedOneWithoutNotesInput
@@ -1155,7 +1155,7 @@ export type NoteUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
@@ -1208,7 +1208,7 @@ export type NoteUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
@@ -1311,7 +1311,7 @@ export type NoteUpdateWithoutContactInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
@@ -1364,7 +1364,7 @@ export type NoteUpdateWithoutLeadInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput
@@ -1416,7 +1416,7 @@ export type NoteUpdateWithoutDealInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   task?: Prisma.TaskUpdateOneWithoutNotesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput
@@ -1468,7 +1468,7 @@ export type NoteUpdateWithoutTaskInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNotesNestedInput
   contact?: Prisma.ContactUpdateOneWithoutNotesNestedInput
-  company?: Prisma.CompanyUpdateOneWithoutNotesNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutNoteListNestedInput
   deal?: Prisma.DealUpdateOneWithoutNotesNestedInput
   lead?: Prisma.LeadUpdateOneWithoutNotesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput

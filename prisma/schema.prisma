@@ -166,19 +166,24 @@ model Company {
   country        String    @default("")
   ownerId        String?
   summary        String    @default("")
+  notes          String    @default("")
+  category       String    @default("")
+  parentId       String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
   deletedAt      DateTime?
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   owner        User?        @relation("CompanyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  parent       Company?     @relation("CompanyHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Company[]    @relation("CompanyHierarchy")
   contacts     Contact[]
   leads        Lead[]
   deals        Deal[]
   quotations   Quotation[]   @relation("QuotationCompany")
   salesOrders  SalesOrder[]  @relation("SalesOrderCompany")
   activities   Activity[]
-  notes        Note[]
+  noteList    Note[]
 
   @@index([organizationId, deletedAt])
   @@index([organizationId, name])
@@ -202,6 +207,7 @@ model Contact {
   status          String    @default("ACTIVE") // LEAD | ACTIVE | CUSTOMER | INACTIVE | CHURNED
   avatarColor     String    @default("#6366f1")
   summary         String    @default("")
+  category        String    @default("")
   lastContactedAt DateTime?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt

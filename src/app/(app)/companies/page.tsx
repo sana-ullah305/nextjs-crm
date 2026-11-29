@@ -27,6 +27,9 @@ type Company = {
   city: string;
   state: string;
   country: string;
+  category: string;
+  notes: string;
+  parent: { id: string; name: string } | null;
   contactCount: number;
   dealCount: number;
   owner: { id: string; name: string; avatarColor: string } | null;
@@ -51,6 +54,7 @@ export default function CompaniesPage() {
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formErrors, setFormErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [parentOptions, setParentOptions] = useState<{ id: string; name: string }[]>([]);
 
   const pageSize = 20;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -87,6 +91,8 @@ export default function CompaniesPage() {
     setEditing(null);
     setFormValues({});
     setFormErrors({});
+    setParentOptions([]);
+    void loadParentOptions();
     setFormOpen(true);
   }
 
@@ -102,9 +108,24 @@ export default function CompaniesPage() {
       city: c.city,
       state: c.state,
       country: c.country,
+      category: c.category,
+      notes: c.notes,
+      parentId: c.parent?.id ?? "",
     });
     setFormErrors({});
+    void loadParentOptions(c.id);
     setFormOpen(true);
+  }
+
+  async function loadParentOptions(excludeId?: string) {
+    try {
+      const data = await api.get<{ companies: { id: string; name: string }[] }>(
+        `/api/companies?q=&page=1&pageSize=100`
+      );
+      setParentOptions(data.companies.filter((c) => c.id !== excludeId));
+    } catch {
+      setParentOptions([]);
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -163,6 +184,15 @@ export default function CompaniesPage() {
         label: "Account owner",
         type: "select",
         options: users.map((u) => ({ label: u.name, value: u.id })),
+      },
+      { name: "category", label: "Category", placeholder: "e.g. Customer, Vendor, Partner" },
+      { name: "notes", label: "Notes", type: "textarea" },
+      {
+        name: "parentId",
+        label: "Parent company",
+        type: "select",
+        placeholder: "None",
+        options: parentOptions.map((p) => ({ label: p.name, value: p.id })),
       },
     ],
     [users]
