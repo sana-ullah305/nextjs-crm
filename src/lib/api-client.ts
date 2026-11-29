@@ -161,6 +161,7 @@ export type SalesOrder = {
   contactId: string | null;
   companyId: string | null;
   status: string; // PENDING | CONFIRMED | COMPLETED | CANCELLED
+  invoiceStatus: string; // DRAFT | PENDING | PAID | OVERDUE
   orderDate: string;
   subtotal: number;
   tax: number;
@@ -213,6 +214,21 @@ export type Deal = {
     actualCloseDateSnapshot: string | null;
   }>;
   lineItems?: DealLineItem[];
+};
+
+export type Campaign = {
+  id: string;
+  organizationId: string;
+  name: string;
+  description: string | null;
+  status: string;
+  budget: number;
+  cost: number;
+  startDate: string | null;
+  endDate: string | null;
+  createdAt: string;
+  updatedAt: string;
+  _count?: { members: number };
 };
 
 export type LostReason = {
