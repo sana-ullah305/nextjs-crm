@@ -17,7 +17,7 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 | 6 QA & optimization | COMPLETE |
 | 7 Final delivery | COMPLETE |
 
-## Verification Gate (develop @ 4f9ccb4)
+## Verification Gate (develop @ ffa4905)
 
 | Check | Command | Result |
 |-------|---------|--------|
@@ -56,6 +56,7 @@ Supervisor: Crush (orchestrator). Implementation delegated to specialized subage
 | Webhook delivery logic & background worker | Integration | 4c2b0e4 |
 | Data backup & disaster recovery documentation | Documentation | 0ed8173 |
 | Full test suite fixes + CI pipeline (GitHub Actions) | QA Engineer + DevOps | 4f9ccb4 |
+| Reusable AttachmentsSection on all entity detail pages | Frontend | ffa4905 |
 
 ### ⏳ REMAINING GAPS
 None — all orchestration requirements fulfilled.
