@@ -46,7 +46,7 @@ export const GET = apiHandler(async (req) => {
   const orgId = user.organizationId;
   const start = periodStart(q.period);
 
-  const [wonDeals, lostDeals, leads, contacts, users, openDealsRaw, sources] = await Promise.all([
+  let [wonDeals, lostDeals, leads, contacts, users, openDealsRaw, sources] = await Promise.all([
     db.deal.findMany({
       where: { organizationId: orgId, deletedAt: null, status: "WON", wonAt: { gte: start } },
       select: { id: true, value: true, wonAt: true, ownerId: true, sourceId: true },
