@@ -287,3 +287,8 @@ export type AutomationRule = Prisma.AutomationRuleModel
  * 
  */
 export type Chatter = Prisma.ChatterModel
+/**
+ * Model SavedFilter
+ * 
+ */
+export type SavedFilter = Prisma.SavedFilterModel

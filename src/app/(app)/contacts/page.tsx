@@ -17,6 +17,7 @@ import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
 import { useConfirm } from "@/components/ui/confirm-dialog";
+import { SavedFilters } from "@/components/saved-filters";
 
 type ContactRow = {
   id: string;
@@ -67,6 +68,19 @@ export default function ContactsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
+
+  const currentFilters = useMemo(() => {
+    const filters: Record<string, unknown> = {};
+    if (q) filters.q = q;
+    if (status) filters.status = status;
+    return filters;
+  }, [q, status]);
+
+  function onLoadFilter(filters: Record<string, unknown>) {
+    if (filters.q !== undefined) setQ(filters.q as string);
+    if (filters.status !== undefined) setStatus(filters.status as string);
+    setPage(1);
+  }
 
 
   const pageSize = 20;
@@ -335,6 +349,11 @@ export default function ContactsPage() {
           <option value="INACTIVE">Inactive</option>
           <option value="CHURNED">Churned</option>
         </select>
+        <SavedFilters
+          entity="contacts"
+          currentFilters={currentFilters}
+          onLoadFilter={onLoadFilter}
+        />
       </div>
 
       <BulkActionBar

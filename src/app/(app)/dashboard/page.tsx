@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Bar,
@@ -22,7 +22,13 @@ import {
   TrendingUp,
   UserPlus,
   Users,
+  Settings,
+  Eye,
+  EyeOff,
+  ChevronDown,
+  Users as UsersIcon,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -30,7 +36,14 @@ import { api } from "@/lib/api-client";
 import { formatCompactCurrency, formatCurrency, relativeDue, timeAgo } from "@/lib/format";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/cn";
-
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 type DashboardData = {
   kpis: {
     totalContacts: number;
@@ -117,16 +130,68 @@ const ACTIVITY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   TASK_COMPLETED: CheckCircle2,
 };
 
+// Default widget visibility
+const DEFAULT_WIDGETS = {
+  pipelineOverview: true,
+  recentActivities: true,
+  upcomingMeetings: true,
+  salespersonPerformance: true,
+};
+
+function getStoredWidgets() {
+  if (typeof window === "undefined") return DEFAULT_WIDGETS;
+  try {
+    const stored = localStorage.getItem("dashboardWidgets");
+    return stored ? { ...DEFAULT_WIDGETS, ...JSON.parse(stored) } : DEFAULT_WIDGETS;
+  } catch {
+    return DEFAULT_WIDGETS;
+  }
+}
+
+function saveWidgets(widgets: typeof DEFAULT_WIDGETS) {
+  if (typeof window !== "undefined") {
+    localStorage.setItem("dashboardWidgets", JSON.stringify(widgets));
+  }
+}
+
 export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState("");
+  const [teamId, setTeamId] = useState<string>("");
+  const [teams, setTeams] = useState<{ id: string; name: string }[]>([]);
+  const [widgets, setWidgets] = useState<typeof DEFAULT_WIDGETS>(DEFAULT_WIDGETS);
 
+  // Load teams
   useEffect(() => {
     api
-      .get<DashboardData>("/api/dashboard")
+      .get<{ teams: { id: string; name: string }[] }>("/api/settings/teams")
+      .then((d) => setTeams(d.teams))
+      .catch(() => undefined);
+  }, []);
+
+  // Load widgets from localStorage
+  useEffect(() => {
+    setWidgets(getStoredWidgets());
+  }, []);
+
+  const loadDashboard = useCallback(async () => {
+    const params = new URLSearchParams();
+    if (teamId) params.set("teamId", teamId);
+    api
+      .get<DashboardData>(`/api/dashboard?${params.toString()}`)
       .then(setData)
       .catch((e) => setError(e.message));
-  }, []);
+  }, [teamId]);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  const toggleWidget = (key: keyof typeof DEFAULT_WIDGETS) => {
+    const newWidgets = { ...widgets, [key]: !widgets[key] };
+    setWidgets(newWidgets);
+    saveWidgets(newWidgets);
+  };
 
   if (error) {
     return <EmptyState icon={TrendingUp} title="Failed to load dashboard" description={error} />;
@@ -145,9 +210,83 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground">Revenue pulse for the last 30 days</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Dashboard</h1>
+          <p className="text-sm text-muted-foreground">Revenue pulse for the last 30 days</p>
+        </div>
+        <div className="flex items-center gap-2">
+          {teams.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-1">
+                  <UsersIcon className="h-4 w-4" />
+                  {teamId ? teams.find(t => t.id === teamId)?.name : "All teams"}
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Filter by team</DropdownMenuLabel>
+                <DropdownMenuItem
+                  onClick={() => setTeamId("")}
+                  className={!teamId ? "bg-accent" : ""}
+                >
+                  All teams
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                {teams.map((t) => (
+                  <DropdownMenuItem
+                    key={t.id}
+                    onClick={() => setTeamId(t.id)}
+                    className={teamId === t.id ? "bg-accent" : ""}
+                  >
+                    {t.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-1">
+                <Settings className="h-4 w-4" />
+                Widgets
+                <ChevronDown className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Dashboard widgets</DropdownMenuLabel>
+              <DropdownMenuItem
+                onClick={() => toggleWidget("pipelineOverview")}
+                className="flex items-center justify-between"
+              >
+                <span>Pipeline overview</span>
+                {widgets.pipelineOverview ? <Eye className="h-4 w-4 text-primary" /> : <EyeOff className="h-4 w-4 text-muted-foreground" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => toggleWidget("recentActivities")}
+                className="flex items-center justify-between"
+              >
+                <span>Recent activities</span>
+                {widgets.recentActivities ? <Eye className="h-4 w-4 text-primary" /> : <EyeOff className="h-4 w-4 text-muted-foreground" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => toggleWidget("upcomingMeetings")}
+                className="flex items-center justify-between"
+              >
+                <span>Upcoming meetings</span>
+                {widgets.upcomingMeetings ? <Eye className="h-4 w-4 text-primary" /> : <EyeOff className="h-4 w-4 text-muted-foreground" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => toggleWidget("salespersonPerformance")}
+                className="flex items-center justify-between"
+              >
+                <span>Salesperson performance</span>
+                {widgets.salespersonPerformance ? <Eye className="h-4 w-4 text-primary" /> : <EyeOff className="h-4 w-4 text-muted-foreground" />}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -161,6 +300,7 @@ export default function DashboardPage() {
         <KpiCard icon={CalendarClock} label="Avg Deal Size" value={kpis.wonDeals30dCount > 0 ? formatCurrency(kpis.revenue30d / kpis.wonDeals30dCount) : "—"} />
       </div>
 
+      {widgets.pipelineOverview && (
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
@@ -227,7 +367,9 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+    )}
 
+    {widgets.recentActivities && (
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -260,39 +402,46 @@ export default function DashboardPage() {
             )}
           </CardContent>
         </Card>
+      </div>
+    )}
 
-        <div className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                Upcoming tasks
-                <Link href="/tasks" className="text-xs font-normal text-primary hover:underline">
-                  View all
-                </Link>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {data.upcomingTasks.length === 0 ? (
-                <p className="py-4 text-center text-sm text-muted-foreground">Nothing due. Enjoy the calm.</p>
-              ) : (
-                data.upcomingTasks.map((t) => {
-                  const overdue = t.dueAt && new Date(t.dueAt) < new Date();
-                  return (
-                    <div key={t.id} className="flex items-start gap-2.5 rounded-md border border-border p-2.5">
-                      <Avatar name={t.assignedUser?.name ?? "Unassigned"} color={t.assignedUser?.avatarColor} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{t.title}</p>
-                        <p className={cn("text-xs", overdue ? "font-semibold text-destructive" : "text-muted-foreground")}>
-                          {t.dueAt ? relativeDue(t.dueAt) : "No due date"}
-                        </p>
+    {(widgets.upcomingMeetings || widgets.salespersonPerformance) && (
+      <div className="grid gap-4 lg:grid-cols-3">
+        {widgets.upcomingMeetings && (
+          <div className="space-y-4 lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                  Upcoming tasks
+                  <Link href="/tasks" className="text-xs font-normal text-primary hover:underline">
+                    View all
+                  </Link>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {data.upcomingTasks.length === 0 ? (
+                  <p className="py-4 text-center text-sm text-muted-foreground">Nothing due. Enjoy the calm.</p>
+                ) : (
+                  data.upcomingTasks.map((t) => {
+                    const overdue = t.dueAt && new Date(t.dueAt) < new Date();
+                    return (
+                      <div key={t.id} className="flex items-start gap-2.5 rounded-md border border-border p-2.5">
+                        <Avatar name={t.assignedUser?.name ?? "Unassigned"} color={t.assignedUser?.avatarColor} size="sm" />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium">{t.title}</p>
+                          <p className={cn("text-xs", overdue ? "font-semibold text-destructive" : "text-muted-foreground")}>
+                            {t.dueAt ? relativeDue(t.dueAt) : "No due date"}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })
-              )}
-            </CardContent>
-          </Card>
-
+                    );
+                  })
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+        {widgets.salespersonPerformance && (
           <Card>
             <CardHeader>
               <CardTitle>Top performers</CardTitle>
@@ -315,8 +464,9 @@ export default function DashboardPage() {
               )}
             </CardContent>
           </Card>
-        </div>
+        )}
       </div>
-    </div>
+    )}
+  </div>
   );
 }

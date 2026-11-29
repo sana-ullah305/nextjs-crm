@@ -104,7 +104,8 @@ export const ModelName = {
   Call: 'Call',
   Webhook: 'Webhook',
   AutomationRule: 'AutomationRule',
-  Chatter: 'Chatter'
+  Chatter: 'Chatter',
+  SavedFilter: 'SavedFilter'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -995,6 +996,20 @@ export const ChatterScalarFieldEnum = {
 } as const
 
 export type ChatterScalarFieldEnum = (typeof ChatterScalarFieldEnum)[keyof typeof ChatterScalarFieldEnum]
+
+
+export const SavedFilterScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  name: 'name',
+  entity: 'entity',
+  filters: 'filters',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SavedFilterScalarFieldEnum = (typeof SavedFilterScalarFieldEnum)[keyof typeof SavedFilterScalarFieldEnum]
 
 
 export const SortOrder = {
