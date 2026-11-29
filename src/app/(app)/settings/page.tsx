@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check } from "lucide-react";
+import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check, Zap } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -114,7 +114,7 @@ function ToggleRow({
   );
 }
 
-const TABS = ["organization", "email", "users", "pipelines", "tags", "sources", "templates", "fields", "sequences", "apikeys", "notifications", "audit"] as const;
+const TABS = ["organization", "email", "users", "pipelines", "tags", "sources", "templates", "fields", "sequences", "apikeys", "notifications", "audit", "automation"] as const;
 type Tab = (typeof TABS)[number];
 
 const TAB_META: Record<Tab, { label: string; icon: React.ComponentType<{ className?: string }> }> = {
@@ -130,6 +130,7 @@ const TAB_META: Record<Tab, { label: string; icon: React.ComponentType<{ classNa
   apikeys: { label: "API keys", icon: KeyRound },
   notifications: { label: "Notifications", icon: Bell },
   audit: { label: "Audit log", icon: ScrollText },
+  automation: { label: "Automation", icon: Zap },
 };
 
 export default function SettingsPage() {
@@ -709,6 +710,196 @@ export default function SettingsPage() {
   useEffect(() => {
     if (tab === "audit") void loadAudit().catch(() => undefined);
   }, [tab, loadAudit]);
+
+  // Automation rules
+  type AutomationRuleRow = {
+    id: string;
+    name: string;
+    trigger: string;
+    condition: { field: string; operator: string; value: unknown };
+    action: { type: string; params: Record<string, unknown> };
+    active: boolean;
+    createdAt: string;
+  };
+  type RuleFormValues = {
+    name: string;
+    trigger: string;
+    condition: { field: string; operator: string; value: string };
+    action: { type: string; params: Record<string, string> };
+    active: boolean;
+  };
+
+  const TRIGGER_LABELS: Record<string, string> = {
+    LEAD_CREATED: "Lead created",
+    LEAD_ASSIGNED: "Lead assigned",
+    LEAD_CONVERTED: "Lead converted",
+    DEAL_STAGE_CHANGED: "Deal stage changed",
+    ACTIVITY_COMPLETED: "Activity completed",
+    TASK_OVERDUE: "Task overdue",
+  };
+
+  const ACTION_LABELS: Record<string, string> = {
+    CREATE_NOTIFICATION: "Create notification",
+    CREATE_TASK: "Create task",
+    ADD_TAG: "Add tag to contact",
+    UPDATE_LEAD_STATUS: "Update lead status",
+    SEND_EMAIL: "Send email",
+  };
+
+  const TRIGGER_FIELDS: Record<string, { label: string; value: string }[]> = {
+    LEAD_CREATED: [
+      { label: "Status", value: "lead.status" },
+      { label: "Score", value: "lead.score" },
+      { label: "Estimated value", value: "lead.estimatedValue" },
+      { label: "Email", value: "lead.email" },
+    ],
+    LEAD_ASSIGNED: [
+      { label: "Status", value: "lead.status" },
+      { label: "Assigned user", value: "lead.assignedUserId" },
+    ],
+    LEAD_CONVERTED: [
+      { label: "Status", value: "lead.status" },
+      { label: "Email", value: "lead.email" },
+    ],
+    DEAL_STAGE_CHANGED: [
+      { label: "Stage", value: "deal.stageId" },
+      { label: "Status", value: "deal.status" },
+      { label: "Value", value: "deal.value" },
+      { label: "Probability", value: "deal.probability" },
+    ],
+    ACTIVITY_COMPLETED: [
+      { label: "Status", value: "task.status" },
+      { label: "Type", value: "task.type" },
+      { label: "Priority", value: "task.priority" },
+    ],
+    TASK_OVERDUE: [
+      { label: "Status", value: "task.status" },
+      { label: "Priority", value: "task.priority" },
+    ],
+  };
+
+  const CONDITION_OPERATORS: { label: string; value: string; numeric: boolean }[] = [
+    { label: "equals", value: "equals", numeric: false },
+    { label: "not equals", value: "notEquals", numeric: false },
+    { label: "contains", value: "contains", numeric: false },
+    { label: "greater than", value: "gt", numeric: true },
+    { label: "greater than or equal", value: "gte", numeric: true },
+    { label: "less than", value: "lt", numeric: true },
+    { label: "less than or equal", value: "lte", numeric: true },
+    { label: "is set", value: "isSet", numeric: false },
+    { label: "is not set", value: "isNotSet", numeric: false },
+  ];
+
+  const ACTION_PARAMS: Record<string, { key: string; label: string; type: string }[]> = {
+    CREATE_NOTIFICATION: [
+      { key: "title", label: "Title", type: "text" },
+      { key: "body", label: "Body", type: "text" },
+      { key: "type", label: "Type", type: "text" },
+    ],
+    CREATE_TASK: [
+      { key: "title", label: "Task title", type: "text" },
+      { key: "description", label: "Description", type: "text" },
+      { key: "dueInHours", label: "Due in (hours)", type: "number" },
+    ],
+    ADD_TAG: [{ key: "tagName", label: "Tag name", type: "text" }, { key: "contactId", label: "Contact id", type: "text" }],
+    UPDATE_LEAD_STATUS: [{ key: "status", label: "Lead status", type: "text" }],
+    SEND_EMAIL: [
+      { key: "to", label: "To", type: "email" },
+      { key: "subject", label: "Subject", type: "text" },
+      { key: "body", label: "Body", type: "text" },
+    ],
+  };
+
+  function defaultRuleValues(): RuleFormValues {
+    return {
+      name: "",
+      trigger: "LEAD_CREATED",
+      condition: { field: "", operator: "equals", value: "" },
+      action: { type: "CREATE_NOTIFICATION", params: {} },
+      active: true,
+    };
+  }
+
+  const [rules, setRules] = useState<AutomationRuleRow[]>([]);
+  const [ruleFormOpen, setRuleFormOpen] = useState(false);
+  const [editingRule, setEditingRule] = useState<AutomationRuleRow | null>(null);
+  const [ruleValues, setRuleValues] = useState<RuleFormValues>(defaultRuleValues());
+  const [ruleErrors, setRuleErrors] = useState<FieldErrors>({});
+  const [ruleSubmitting, setRuleSubmitting] = useState(false);
+
+  const loadRules = useCallback(async () => {
+    const d = await api.get<{ rules: AutomationRuleRow[] }>("/api/settings/automation");
+    setRules(d.rules);
+  }, []);
+  useEffect(() => {
+    if (tab === "automation") void loadRules().catch(() => undefined);
+  }, [tab, loadRules]);
+
+  function saveRule(e: React.FormEvent) {
+    e.preventDefault();
+    setRuleErrors({});
+    const payload = {
+      name: ruleValues.name,
+      trigger: ruleValues.trigger,
+      condition: {
+        field: ruleValues.condition.field,
+        operator: ruleValues.condition.operator,
+        value: CONDITION_OPERATORS.find((o) => o.value === ruleValues.condition.operator)?.numeric
+          ? Number(ruleValues.condition.value)
+          : ruleValues.condition.value,
+      },
+      action: {
+        type: ruleValues.action.type,
+        params: ruleValues.action.params,
+      },
+      active: ruleValues.active,
+    };
+    setRuleSubmitting(true);
+    const promise = editingRule
+      ? api.patch(`/api/settings/automation/${editingRule.id}`, payload)
+      : api.post("/api/settings/automation", payload);
+    promise
+      .then(() => {
+        setRuleFormOpen(false);
+        setEditingRule(null);
+        setRuleValues(defaultRuleValues());
+        return loadRules();
+      })
+      .then(() => toastSuccess({ description: "Rule saved" }))
+      .catch((e) => {
+        setRuleErrors(validationDetails(e));
+        toastError({ description: e instanceof ApiError ? e.message : "Save failed" });
+      })
+      .finally(() => setRuleSubmitting(false));
+  }
+
+  async function toggleRule(rule: AutomationRuleRow) {
+    try {
+      await api.patch(`/api/settings/automation/${rule.id}`, { active: !rule.active });
+      await loadRules();
+      toastSuccess({ description: `${rule.active ? "Deactivated" : "Activated"} rule` });
+    } catch (e) {
+      toastError({ description: e instanceof ApiError ? e.message : "Update failed" });
+    }
+  }
+
+  async function deleteRule(id: string) {
+    confirm({
+      title: "Delete automation rule",
+      description: "Delete this rule? It will stop evaluating immediately.",
+      variant: "destructive",
+      confirmText: "Delete",
+      onConfirm: async () => {
+        try {
+          await api.delete(`/api/settings/automation/${id}`);
+          await loadRules();
+          toastSuccess({ description: "Rule deleted" });
+        } catch (e) {
+          toastError({ description: e instanceof ApiError ? e.message : "Delete failed" });
+        }
+      },
+    });
+  }
 
   const isAdmin = me?.role === "ADMIN";
   const canManage = isAdmin || me?.role === "MANAGER";
@@ -1673,6 +1864,298 @@ export default function SettingsPage() {
             </form>
           </Card>
         </div>
+      )}
+      {tab === "automation" && (
+        <Card>
+          <CardHeader className="flex-row items-center justify-between">
+            <div>
+              <CardTitle>Automation rules</CardTitle>
+              <CardDescription>
+                Rules run automatically when a trigger event matches their
+                condition. Changes apply to the current organization only.
+              </CardDescription>
+            </div>
+            {isAdmin && (
+              <Button size="sm" onClick={() => setRuleFormOpen(true)}>
+                <Plus className="h-4 w-4" /> Add rule
+              </Button>
+            )}
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {ruleFormOpen && (
+              <form onSubmit={saveRule} className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-name">Rule name</Label>
+                    <Input
+                      id="rule-name"
+                      required
+                      value={ruleValues.name}
+                      onChange={(e) => setRuleValues((v) => ({ ...v, name: e.target.value }))}
+                    />
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-trigger">Trigger</Label>
+                    <select
+                      id="rule-trigger"
+                      required
+                      value={ruleValues.trigger}
+                      onChange={(e) => {
+                        const trigger = e.target.value;
+                        setRuleValues((v) => ({
+                          ...v,
+                          trigger,
+                          condition: {
+                            ...v.condition,
+                            field: TRIGGER_FIELDS[trigger]?.[0]?.value ?? "",
+                          },
+                          action: { ...v.action, params: {} },
+                        }));
+                      }}
+                    >
+                      {Object.entries(TRIGGER_LABELS).map(([key, label]) => (
+                        <option key={key} value={key}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-condition-field">Condition field</Label>
+                    <select
+                      id="rule-condition-field"
+                      required
+                      value={ruleValues.condition.field}
+                      onChange={(e) =>
+                        setRuleValues((v) => ({
+                          ...v,
+                          condition: { ...v.condition, field: e.target.value },
+                        }))
+                      }
+                    >
+                      {TRIGGER_FIELDS[ruleValues.trigger].map((f) => (
+                        <option key={f.value} value={f.value}>
+                          {f.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-condition-operator">Operator</Label>
+                    <select
+                      id="rule-condition-operator"
+                      required
+                      value={ruleValues.condition.operator}
+                      onChange={(e) =>
+                        setRuleValues((v) => ({
+                          ...v,
+                          condition: { ...v.condition, operator: e.target.value },
+                        }))
+                      }
+                    >
+                      {CONDITION_OPERATORS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-condition-value">Value</Label>
+                    {CONDITION_OPERATORS.find((o) => o.value === ruleValues.condition.operator)?.numeric ? (
+                      <Input
+                        id="rule-condition-value"
+                        type="number"
+                        value={ruleValues.condition.value}
+                        onChange={(e) =>
+                          setRuleValues((v) => ({
+                            ...v,
+                            condition: { ...v.condition, value: e.target.value },
+                          }))
+                        }
+                      />
+                    ) : (
+                      <>
+                        <Input
+                          id="rule-condition-value"
+                          type="text"
+                          value={ruleValues.condition.value}
+                          onChange={(e) =>
+                            setRuleValues((v) => ({
+                              ...v,
+                              condition: { ...v.condition, value: e.target.value },
+                            }))
+                        }
+                        />
+                        {ruleValues.condition.operator === "isSet" || ruleValues.condition.operator === "isNotSet" ? (
+                          <p className="text-xs text-muted-foreground">
+                            Value not required for "{ruleValues.condition.operator}".
+                          </p>
+                        ) : null}
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="rule-action-type">Action</Label>
+                    <select
+                      id="rule-action-type"
+                      required
+                      value={ruleValues.action.type}
+                      onChange={(e) =>
+                        setRuleValues((v) => ({
+                          ...v,
+                          action: { type: e.target.value, params: {} },
+                        }))
+                      }
+                    >
+                      {Object.entries(ACTION_LABELS).map(([key, label]) => (
+                        <option key={key} value={key}>{label}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid gap-1.5 sm:col-span-2">
+                    <Label>Action parameters</Label>
+                    <div className="space-y-2">
+                      {ACTION_PARAMS[ruleValues.action.type].map((p) => (
+                        <div key={p.key} className="grid gap-1.5">
+                          <Label htmlFor={`rule-action-param-${p.key}`}>{p.label}</Label>
+                          <Input
+                            id={`rule-action-param-${p.key}`}
+                            type={p.type}
+                            value={ruleValues.action.params[p.key] ?? ""}
+                            onChange={(e) =>
+                              setRuleValues((v) => ({
+                                ...v,
+                                action: {
+                                  ...v.action,
+                                  params: { ...v.action.params, [p.key]: e.target.value },
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="grid gap-1.5 items-end">
+                  <Label className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      checked={ruleValues.active}
+                      onChange={(e) =>
+                        setRuleValues((v) => ({ ...v, active: e.target.checked }))
+                      }
+                      className="rounded-md border border-input bg-input hover:bg-accent focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary"
+                    />
+                    Active
+                  </Label>
+                  {Object.keys(ruleErrors).length > 0 && (
+                    <p className="text-xs text-destructive" role="alert">
+                      {Object.values(ruleErrors)[0]}
+                    </p>
+                  )}
+                  <div className="flex justify-end gap-2 pt-2">
+                    <Button type="button" variant="outline" onClick={() => setRuleFormOpen(false)}>
+                      Cancel
+                    </Button>
+                    <Button type="submit" disabled={ruleSubmitting}>
+                      {ruleSubmitting ? "Saving…" : "Save rule"}
+                    </Button>
+                  </div>
+                </div>
+              </form>
+            )}
+            {!ruleFormOpen && (
+              <>
+                <div className="flex items-center gap-4 border-b pb-2">
+                  <h2 className="text-sm font-medium">Rules</h2>
+                  <span className="ml-auto text-xs text-muted-foreground">
+                    {rules.length} rule{rules.length !== 1 ? "s" : ""}
+                  </span>
+                </div>
+                {rules.length === 0 ? (
+                  <div className="text-center py-4 text-sm text-muted-foreground">
+                    No automation rules yet. Add a rule to automate actions when
+                    trigger events occur.
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {rules.map((rule) => {
+                      const fields = TRIGGER_FIELDS[rule.trigger];
+                      const field = fields.find((f) => f.value === rule.condition.field);
+                      return (
+                        <div
+                          key={rule.id}
+                          className="flex flex-wrap items-center gap-3 rounded-md border border-border p-3"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-medium">{rule.name}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {TRIGGER_LABELS[rule.trigger]} ·{" "}
+                              {field ? field.label : rule.condition.field}{" "}
+                              {rule.condition.operator} ·{" "}
+                              {ACTION_LABELS[rule.action.type]}
+                            </p>
+                          </div>
+                          <Badge variant={rule.active ? "success" : "secondary"}>
+                            {rule.active ? "Active" : "Paused"}
+                          </Badge>
+                          {isAdmin && (
+                            <>
+                              <Button
+                                variant={rule.active ? "outline" : "default"}
+                                size="sm"
+                                onClick={() => void toggleRule(rule)}
+                              >
+                                {rule.active ? "Pause" : "Activate"}
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  setEditingRule(rule);
+                                  setRuleValues({
+                                    name: rule.name,
+                                    trigger: rule.trigger,
+                                    condition: {
+                                      field: rule.condition.field,
+                                      operator: rule.condition.operator,
+                                      value: String(rule.condition.value ?? ""),
+                                    },
+                                    action: {
+                                      type: rule.action.type,
+                                      params: Object.fromEntries(
+                                        Object.entries(rule.action.params ?? {}).map(
+                                          ([k, v]) => [k, String(v ?? "")],
+                                        ),
+                                      ),
+                                    },
+                                    active: rule.active,
+                                  });
+                                  setRuleFormOpen(true);
+                                }}
+                              >
+                                Edit
+                              </Button>
+                              <Button variant="destructive" size="sm" onClick={() => void deleteRule(rule.id)}>
+                                Delete
+                              </Button>
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
+          </CardContent>
+        </Card>
       )}
     </div>
   );

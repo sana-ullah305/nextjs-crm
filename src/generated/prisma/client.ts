@@ -301,3 +301,8 @@ export type Call = Prisma.CallModel
  * 
  */
 export type Webhook = Prisma.WebhookModel
+/**
+ * Model AutomationRule
+ * 
+ */
+export type AutomationRule = Prisma.AutomationRuleModel

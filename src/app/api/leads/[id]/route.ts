@@ -6,6 +6,7 @@ import { leadCreateSchema, leadUpdateSchema, leadConvertSchema, leadImportSchema
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { scoreLead } from "@/lib/lead-score";
+import { executeAutomationRules } from "@/server/automation";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -221,6 +222,23 @@ async function createLead(req: NextRequest) {
     entityId: lead.id,
     ipAddress: clientIp(req),
   });
+  await executeAutomationRules({
+    organizationId: user.organizationId,
+    userId: user.id,
+    trigger: "LEAD_CREATED",
+    entities: {
+      lead: {
+        id: lead.id,
+        status: lead.status,
+        assignedUserId: lead.assignedUserId,
+        ownerId: lead.ownerId,
+        email: lead.email,
+        score: lead.score,
+        estimatedValue: lead.estimatedValue,
+        companyName: lead.companyName,
+      },
+    },
+  }).catch((err) => console.error("Automation LEAD_CREATED failed:", err));
   return ok(lead, { status: 201 });
 }
 
@@ -404,6 +422,17 @@ async function convertLead(req: NextRequest, leadId: string) {
     return { lead: updated, contact, deal };
   });
 
+  await executeAutomationRules({
+    organizationId: user.organizationId,
+    userId: user.id,
+    trigger: "LEAD_CONVERTED",
+    entities: {
+      lead: result.lead,
+      contact: result.contact,
+      deal: result.deal ?? null,
+    },
+  }).catch((err) => console.error("Automation LEAD_CONVERTED failed:", err));
+
   return ok(result);
 }
 
@@ -440,6 +469,9 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     estimatedValue: nextValue,
     followUpAt: nextFollowUp,
   });
+  const previousAssigned = lead.assignedUserId ?? null;
+  const nextAssigned =
+    body.assignedUserId !== undefined ? body.assignedUserId || null : previousAssigned;
   const updated = await db.lead.update({
     where: { id },
     data: {
@@ -456,7 +488,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
         : {}),
       ...(body.followUpAt !== undefined ? { followUpAt: nextFollowUp } : {}),
       ...(body.notes !== undefined ? { summary: body.notes } : {}),
-      ...(body.assignedUserId !== undefined ? { assignedUserId: body.assignedUserId || null } : {}),
+      ...(body.assignedUserId !== undefined ? { assignedUserId: nextAssigned } : {}),
       score: rating,
     },
   });
@@ -468,6 +500,26 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     entityId: id,
     ipAddress: clientIp(req),
   });
+  if (nextAssigned !== previousAssigned) {
+    await executeAutomationRules({
+      organizationId: user.organizationId,
+      userId: user.id,
+      trigger: "LEAD_ASSIGNED",
+      entities: {
+        lead: {
+          id: updated.id,
+          status: updated.status,
+          assignedUserId: nextAssigned,
+          ownerId: updated.ownerId,
+          email: updated.email,
+          score: updated.score,
+          estimatedValue: updated.estimatedValue,
+          companyName: updated.companyName,
+        },
+      },
+      previous: { assignedUserId: previousAssigned },
+    }).catch((err) => console.error("Automation LEAD_ASSIGNED failed:", err));
+  }
   return ok(updated);
 });
 

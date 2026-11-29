@@ -5,6 +5,7 @@ import { requireApiUserWith, hasPermission, recordScope } from "@/server/rbac";
 import { taskCreateSchema, taskUpdateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
+import { executeAutomationRules } from "@/server/automation";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -205,6 +206,21 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
         userId: user.id,
       },
     });
+    await executeAutomationRules({
+      organizationId: user.organizationId,
+      userId: user.id,
+      trigger: "ACTIVITY_COMPLETED",
+      entities: {
+        task: {
+          id: updated.id,
+          title: updated.title,
+          status: updated.status,
+          type: updated.type,
+          priority: updated.priority,
+          dueAt: updated.dueAt,
+        },
+      },
+    }).catch((err) => console.error("Automation ACTIVITY_COMPLETED failed:", err));
     // Recurring tasks: when a task with recurInterval is completed, spawn the
     // next occurrence by shifting dueAt (and reminderAt) forward by the
     // interval. Stops once the next due date would pass recurUntil.

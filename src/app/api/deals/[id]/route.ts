@@ -5,6 +5,7 @@ import { requireApiUserWith, hasPermission } from "@/server/rbac";
 import { dealCreateSchema, dealUpdateSchema, stageMoveSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
+import { executeAutomationRules } from "@/server/automation";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -255,6 +256,23 @@ async function moveDeal(req: NextRequest, dealId: string) {
         userId: user.id,
       },
     });
+
+    await executeAutomationRules({
+      organizationId: user.organizationId,
+      userId: user.id,
+      trigger: "DEAL_STAGE_CHANGED",
+      entities: {
+        deal: {
+          id: updated.id,
+          name: updated.name,
+          stageId: stage.id,
+          status: updated.status,
+          value: updated.value,
+          probability: updated.probability,
+        },
+      },
+      previous: { stageId: deal.stageId },
+    }).catch((err) => console.error("Automation DEAL_STAGE_CHANGED failed:", err));
   }
 
   await writeAudit({
@@ -391,6 +409,25 @@ async function updateDeal(req: NextRequest, dealId: string) {
   }
   if (activityData) {
     await db.activity.create({ data: activityData as any });
+  }
+  const stageChanged = body.stageId !== undefined && body.stageId !== deal.stageId;
+  if (stageChanged) {
+    await executeAutomationRules({
+      organizationId: user.organizationId,
+      userId: user.id,
+      trigger: "DEAL_STAGE_CHANGED",
+      entities: {
+        deal: {
+          id: updated.id,
+          name: updated.name,
+          stageId: updated.stageId,
+          status: updated.status,
+          value: updated.value,
+          probability: updated.probability,
+        },
+      },
+      previous: { stageId: deal.stageId },
+    }).catch((err) => console.error("Automation DEAL_STAGE_CHANGED failed:", err));
   }
 
   await writeAudit({
