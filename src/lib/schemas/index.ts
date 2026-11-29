@@ -228,6 +228,8 @@ export const taskCreateSchema = z.object({
   priority: z.enum(TASK_PRIORITIES).default("MEDIUM"),
   dueAt: z.string().trim().optional().transform(emptyToUndefined),
   reminderAt: z.string().trim().optional().transform(emptyToUndefined),
+  recurInterval: z.enum(["daily", "weekly", "monthly"]).optional().transform(emptyToUndefined),
+  recurUntil: z.string().trim().optional().transform(emptyToUndefined),
   relatedType: z.enum(["contact", "company", "lead", "deal"]).optional().transform(emptyToUndefined),
   relatedId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   assignedUserId: z.string().trim().max(64).optional().transform(emptyToUndefined),
@@ -240,6 +242,7 @@ export const taskUpdateSchema = taskCreateSchema.partial().extend({
 
 export const activityCreateSchema = z.object({
   type: z.enum(ACTIVITY_TYPES),
+  customType: z.string().trim().max(60).optional().transform(emptyToUndefined),
   title: z.string().trim().min(1).max(200),
   description: z.string().max(5000).optional().default(""),
   contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
@@ -395,6 +398,7 @@ export const contactImportSchema = z.object({
 
 export const QUOTATION_STATUSES = ["DRAFT", "SENT", "ACCEPTED", "REJECTED", "EXPIRED"] as const;
 export const SALES_ORDER_STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED"] as const;
+export const INVOICE_STATUSES = ["DRAFT", "PENDING", "PAID", "OVERDUE"] as const;
 
 export const quotationLineItemCreateSchema = z.object({
   productId: z.string().trim().max(64).optional().transform(emptyToUndefined),
@@ -448,6 +452,7 @@ export const salesOrderCreateSchema = z.object({
   contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   status: z.enum(SALES_ORDER_STATUSES).default("PENDING"),
+  invoiceStatus: z.enum(INVOICE_STATUSES).default("DRAFT"),
   orderDate: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).default(0),
   tax: z.coerce.number().min(0).max(100_000_000).default(0),
@@ -464,6 +469,7 @@ export const salesOrderUpdateSchema = z.object({
   contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   status: z.enum(SALES_ORDER_STATUSES).optional(),
+  invoiceStatus: z.enum(INVOICE_STATUSES).optional(),
   orderDate: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).optional(),
   tax: z.coerce.number().min(0).max(100_000_000).optional(),

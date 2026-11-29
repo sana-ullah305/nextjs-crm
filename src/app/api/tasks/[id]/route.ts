@@ -20,6 +20,20 @@ function parseDate(v: string | undefined | null): Date | null {
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
+// Shift a date forward by a recurring interval ("daily" | "weekly" |
+// "monthly"). Unknown intervals return the date unchanged.
+function shiftDate(from: Date, interval: string): Date {
+  const next = new Date(from.getTime());
+  if (interval === "daily") {
+    next.setDate(next.getDate() + 1);
+  } else if (interval === "weekly") {
+    next.setDate(next.getDate() + 7);
+  } else if (interval === "monthly") {
+    next.setMonth(next.getMonth() + 1);
+  }
+  return next;
+}
+
 const listQuerySchema = z.object({
   status: z.string().trim().max(20).optional(),
   assignedUserId: z.string().trim().max(64).optional(),
@@ -89,6 +103,8 @@ export const POST = apiHandler<Ctx>(async (req, _ctx) => {
       priority: body.priority,
       dueAt: parseDate(body.dueAt),
       reminderAt: parseDate(body.reminderAt),
+      recurInterval: body.recurInterval ?? null,
+      recurUntil: parseDate(body.recurUntil),
       relatedType: body.relatedType || null,
       relatedId: body.relatedId || null,
       createdById: user.id,
@@ -130,7 +146,21 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
   const user = await requireApiUserWith("tasks:update");
   const task = await db.task.findFirst({
     where: { id, organizationId: user.organizationId },
-    select: { id: true, assignedUserId: true, createdById: true },
+    select: {
+      id: true,
+      assignedUserId: true,
+      createdById: true,
+      title: true,
+      description: true,
+      type: true,
+      priority: true,
+      dueAt: true,
+      reminderAt: true,
+      recurInterval: true,
+      recurUntil: true,
+      relatedType: true,
+      relatedId: true,
+    },
   });
   if (!task) throw new ApiNotFoundError("Task not found");
   const canUpdate =
@@ -154,6 +184,8 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
       ...(body.status && !completing ? { completedAt: null } : {}),
       ...(body.dueAt !== undefined ? { dueAt: parseDate(body.dueAt) } : {}),
       ...(body.reminderAt !== undefined ? { reminderAt: parseDate(body.reminderAt) } : {}),
+      ...(body.recurInterval !== undefined ? { recurInterval: body.recurInterval || null } : {}),
+      ...(body.recurUntil !== undefined ? { recurUntil: parseDate(body.recurUntil) } : {}),
       ...(body.relatedType !== undefined ? { relatedType: body.relatedType || null } : {}),
       ...(body.relatedId !== undefined ? { relatedId: body.relatedId || null } : {}),
       ...(body.assignedUserId !== undefined ? { assignedUserId: body.assignedUserId || null } : {}),
@@ -173,6 +205,34 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
         userId: user.id,
       },
     });
+    // Recurring tasks: when a task with recurInterval is completed, spawn the
+    // next occurrence by shifting dueAt (and reminderAt) forward by the
+    // interval. Stops once the next due date would pass recurUntil.
+    const interval = updated.recurInterval;
+    const baseDue = updated.dueAt ?? new Date();
+    if (interval) {
+      const nextDue = shiftDate(baseDue, interval);
+      const until = updated.recurUntil;
+      if (!until || nextDue <= until) {
+        await db.task.create({
+          data: {
+            organizationId: user.organizationId,
+            title: updated.title,
+            description: updated.description,
+            type: updated.type,
+            priority: updated.priority,
+            dueAt: nextDue,
+            reminderAt: updated.reminderAt ? shiftDate(updated.reminderAt, interval) : null,
+            recurInterval: interval,
+            recurUntil: until,
+            relatedType: updated.relatedType,
+            relatedId: updated.relatedId,
+            createdById: user.id,
+            assignedUserId: updated.assignedUserId,
+          },
+        });
+      }
+    }
   }
   await writeAudit({
     organizationId: user.organizationId,

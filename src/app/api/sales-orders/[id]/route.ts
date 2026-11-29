@@ -79,6 +79,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
   if (body.contactId !== undefined) updateData.contactId = body.contactId || null;
   if (body.companyId !== undefined) updateData.companyId = body.companyId || null;
   if (body.status !== undefined) updateData.status = body.status;
+  if (body.invoiceStatus !== undefined) updateData.invoiceStatus = body.invoiceStatus;
   if (body.orderDate !== undefined) updateData.orderDate = parseDate(body.orderDate);
   if (body.subtotal !== undefined) updateData.subtotal = body.subtotal;
   if (body.tax !== undefined) updateData.tax = body.tax;

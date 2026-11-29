@@ -101,7 +101,8 @@ export const ModelName = {
   UserRole: 'UserRole',
   Meeting: 'Meeting',
   MeetingAttendee: 'MeetingAttendee',
-  Call: 'Call'
+  Call: 'Call',
+  Webhook: 'Webhook'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -387,6 +388,8 @@ export const TaskScalarFieldEnum = {
   dueAt: 'dueAt',
   reminderAt: 'reminderAt',
   completedAt: 'completedAt',
+  recurInterval: 'recurInterval',
+  recurUntil: 'recurUntil',
   relatedType: 'relatedType',
   relatedId: 'relatedId',
   createdById: 'createdById',
@@ -402,6 +405,7 @@ export const ActivityScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
   type: 'type',
+  customType: 'customType',
   title: 'title',
   description: 'description',
   contactId: 'contactId',
@@ -802,6 +806,7 @@ export const SalesOrderScalarFieldEnum = {
   contactId: 'contactId',
   companyId: 'companyId',
   status: 'status',
+  invoiceStatus: 'invoiceStatus',
   orderDate: 'orderDate',
   subtotal: 'subtotal',
   tax: 'tax',
@@ -940,6 +945,19 @@ export const CallScalarFieldEnum = {
 } as const
 
 export type CallScalarFieldEnum = (typeof CallScalarFieldEnum)[keyof typeof CallScalarFieldEnum]
+
+
+export const WebhookScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  url: 'url',
+  event: 'event',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WebhookScalarFieldEnum = (typeof WebhookScalarFieldEnum)[keyof typeof WebhookScalarFieldEnum]
 
 
 export const SortOrder = {

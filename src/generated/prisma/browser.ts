@@ -272,3 +272,8 @@ export type MeetingAttendee = Prisma.MeetingAttendeeModel
  * 
  */
 export type Call = Prisma.CallModel
+/**
+ * Model Webhook
+ * 
+ */
+export type Webhook = Prisma.WebhookModel

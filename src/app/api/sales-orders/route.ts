@@ -22,6 +22,7 @@ function parseDate(v: string | undefined | null): Date | null {
 
 const listQuerySchema = z.object({
   status: z.string().trim().max(20).optional(),
+  invoiceStatus: z.string().trim().max(20).optional(),
   quotationId: z.string().trim().max(64).optional(),
   dealId: z.string().trim().max(64).optional(),
   contactId: z.string().trim().max(64).optional(),
@@ -42,6 +43,7 @@ async function listSalesOrders(req: NextRequest) {
   const where = {
     organizationId: user.organizationId,
     ...(q.status ? { status: q.status } : {}),
+    ...(q.invoiceStatus ? { invoiceStatus: q.invoiceStatus } : {}),
     ...(q.quotationId ? { quotationId: q.quotationId } : {}),
     ...(q.dealId ? { dealId: q.dealId } : {}),
     ...(q.contactId ? { contactId: q.contactId } : {}),
@@ -128,6 +130,7 @@ async function createSalesOrder(req: NextRequest) {
       contactId: body.contactId || null,
       companyId: body.companyId || null,
       status: body.status,
+      invoiceStatus: body.invoiceStatus,
       orderDate: parseDate(body.orderDate) ?? new Date(),
       subtotal: body.subtotal,
       tax: body.tax,
