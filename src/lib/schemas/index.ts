@@ -90,6 +90,7 @@ export const contactCreateSchema = z.object({
   state: optionalTrimmed,
   country: optionalTrimmed,
   tags: z.array(z.string().trim().min(1).max(60)).max(20).default([]),
+  category: optionalTrimmed,
 });
 
 export const contactUpdateSchema = contactCreateSchema.partial();
@@ -112,6 +113,9 @@ export const companyCreateSchema = z.object({
   country: optionalTrimmed,
   ownerId: z.string().trim().max(64).optional().transform(emptyToUndefined),
   summary: z.string().max(5000).optional(),
+  category: optionalTrimmed,
+  notes: z.string().max(5000).optional(),
+  parentId: z.string().trim().max(64).optional().transform(emptyToUndefined),
 });
 
 export const companyUpdateSchema = companyCreateSchema.partial();

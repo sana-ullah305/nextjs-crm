@@ -209,6 +209,9 @@ export const CompanyScalarFieldEnum = {
   country: 'country',
   ownerId: 'ownerId',
   summary: 'summary',
+  notes: 'notes',
+  category: 'category',
+  parentId: 'parentId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -235,6 +238,7 @@ export const ContactScalarFieldEnum = {
   status: 'status',
   avatarColor: 'avatarColor',
   summary: 'summary',
+  category: 'category',
   lastContactedAt: 'lastContactedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',

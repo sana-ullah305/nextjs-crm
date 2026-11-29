@@ -39,6 +39,9 @@ export type CompanyMinAggregateOutputType = {
   country: string | null
   ownerId: string | null
   summary: string | null
+  notes: string | null
+  category: string | null
+  parentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -59,6 +62,9 @@ export type CompanyMaxAggregateOutputType = {
   country: string | null
   ownerId: string | null
   summary: string | null
+  notes: string | null
+  category: string | null
+  parentId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -79,6 +85,9 @@ export type CompanyCountAggregateOutputType = {
   country: number
   ownerId: number
   summary: number
+  notes: number
+  category: number
+  parentId: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -101,6 +110,9 @@ export type CompanyMinAggregateInputType = {
   country?: true
   ownerId?: true
   summary?: true
+  notes?: true
+  category?: true
+  parentId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -121,6 +133,9 @@ export type CompanyMaxAggregateInputType = {
   country?: true
   ownerId?: true
   summary?: true
+  notes?: true
+  category?: true
+  parentId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -141,6 +156,9 @@ export type CompanyCountAggregateInputType = {
   country?: true
   ownerId?: true
   summary?: true
+  notes?: true
+  category?: true
+  parentId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -234,6 +252,9 @@ export type CompanyGroupByOutputType = {
   country: string
   ownerId: string | null
   summary: string
+  notes: string
+  category: string
+  parentId: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -275,18 +296,23 @@ export type CompanyWhereInput = {
   country?: Prisma.StringFilter<"Company"> | string
   ownerId?: Prisma.StringNullableFilter<"Company"> | string | null
   summary?: Prisma.StringFilter<"Company"> | string
+  notes?: Prisma.StringFilter<"Company"> | string
+  category?: Prisma.StringFilter<"Company"> | string
+  parentId?: Prisma.StringNullableFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  parent?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
+  children?: Prisma.CompanyListRelationFilter
   contacts?: Prisma.ContactListRelationFilter
   leads?: Prisma.LeadListRelationFilter
   deals?: Prisma.DealListRelationFilter
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
-  notes?: Prisma.NoteListRelationFilter
+  noteList?: Prisma.NoteListRelationFilter
 }
 
 export type CompanyOrderByWithRelationInput = {
@@ -304,18 +330,23 @@ export type CompanyOrderByWithRelationInput = {
   country?: Prisma.SortOrder
   ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   owner?: Prisma.UserOrderByWithRelationInput
+  parent?: Prisma.CompanyOrderByWithRelationInput
+  children?: Prisma.CompanyOrderByRelationAggregateInput
   contacts?: Prisma.ContactOrderByRelationAggregateInput
   leads?: Prisma.LeadOrderByRelationAggregateInput
   deals?: Prisma.DealOrderByRelationAggregateInput
   quotations?: Prisma.QuotationOrderByRelationAggregateInput
   salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
-  notes?: Prisma.NoteOrderByRelationAggregateInput
+  noteList?: Prisma.NoteOrderByRelationAggregateInput
 }
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -336,18 +367,23 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   country?: Prisma.StringFilter<"Company"> | string
   ownerId?: Prisma.StringNullableFilter<"Company"> | string | null
   summary?: Prisma.StringFilter<"Company"> | string
+  notes?: Prisma.StringFilter<"Company"> | string
+  category?: Prisma.StringFilter<"Company"> | string
+  parentId?: Prisma.StringNullableFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  parent?: Prisma.XOR<Prisma.CompanyNullableScalarRelationFilter, Prisma.CompanyWhereInput> | null
+  children?: Prisma.CompanyListRelationFilter
   contacts?: Prisma.ContactListRelationFilter
   leads?: Prisma.LeadListRelationFilter
   deals?: Prisma.DealListRelationFilter
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
-  notes?: Prisma.NoteListRelationFilter
+  noteList?: Prisma.NoteListRelationFilter
 }, "id">
 
 export type CompanyOrderByWithAggregationInput = {
@@ -365,6 +401,9 @@ export type CompanyOrderByWithAggregationInput = {
   country?: Prisma.SortOrder
   ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  parentId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -391,6 +430,9 @@ export type CompanyScalarWhereWithAggregatesInput = {
   country?: Prisma.StringWithAggregatesFilter<"Company"> | string
   ownerId?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   summary?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  notes?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  category?: Prisma.StringWithAggregatesFilter<"Company"> | string
+  parentId?: Prisma.StringNullableWithAggregatesFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Company"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Company"> | Date | string | null
@@ -409,18 +451,22 @@ export type CompanyCreateInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateInput = {
@@ -438,16 +484,20 @@ export type CompanyUncheckedCreateInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUpdateInput = {
@@ -463,18 +513,22 @@ export type CompanyUpdateInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateInput = {
@@ -492,16 +546,20 @@ export type CompanyUncheckedUpdateInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyInput = {
@@ -519,6 +577,9 @@ export type CompanyCreateManyInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -537,6 +598,8 @@ export type CompanyUpdateManyMutationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -557,6 +620,9 @@ export type CompanyUncheckedUpdateManyInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -570,6 +636,11 @@ export type CompanyListRelationFilter = {
 
 export type CompanyOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CompanyNullableScalarRelationFilter = {
+  is?: Prisma.CompanyWhereInput | null
+  isNot?: Prisma.CompanyWhereInput | null
 }
 
 export type CompanyCountOrderByAggregateInput = {
@@ -587,6 +658,9 @@ export type CompanyCountOrderByAggregateInput = {
   country?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -607,6 +681,9 @@ export type CompanyMaxOrderByAggregateInput = {
   country?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -627,14 +704,12 @@ export type CompanyMinOrderByAggregateInput = {
   country?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  parentId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
-}
-
-export type CompanyNullableScalarRelationFilter = {
-  is?: Prisma.CompanyWhereInput | null
-  isNot?: Prisma.CompanyWhereInput | null
 }
 
 export type CompanyCreateNestedManyWithoutOrganizationInput = {
@@ -721,8 +796,66 @@ export type CompanyUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.CompanyScalarWhereInput | Prisma.CompanyScalarWhereInput[]
 }
 
+export type CompanyCreateNestedOneWithoutChildrenInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutChildrenInput, Prisma.CompanyUncheckedCreateWithoutChildrenInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutChildrenInput
+  connect?: Prisma.CompanyWhereUniqueInput
+}
+
+export type CompanyCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput> | Prisma.CompanyCreateWithoutParentInput[] | Prisma.CompanyUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutParentInput | Prisma.CompanyCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.CompanyCreateManyParentInputEnvelope
+  connect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+}
+
+export type CompanyUncheckedCreateNestedManyWithoutParentInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput> | Prisma.CompanyCreateWithoutParentInput[] | Prisma.CompanyUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutParentInput | Prisma.CompanyCreateOrConnectWithoutParentInput[]
+  createMany?: Prisma.CompanyCreateManyParentInputEnvelope
+  connect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+}
+
+export type CompanyUpdateOneWithoutChildrenNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutChildrenInput, Prisma.CompanyUncheckedCreateWithoutChildrenInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutChildrenInput
+  upsert?: Prisma.CompanyUpsertWithoutChildrenInput
+  disconnect?: Prisma.CompanyWhereInput | boolean
+  delete?: Prisma.CompanyWhereInput | boolean
+  connect?: Prisma.CompanyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutChildrenInput, Prisma.CompanyUpdateWithoutChildrenInput>, Prisma.CompanyUncheckedUpdateWithoutChildrenInput>
+}
+
+export type CompanyUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput> | Prisma.CompanyCreateWithoutParentInput[] | Prisma.CompanyUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutParentInput | Prisma.CompanyCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.CompanyUpsertWithWhereUniqueWithoutParentInput | Prisma.CompanyUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.CompanyCreateManyParentInputEnvelope
+  set?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  disconnect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  delete?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  connect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  update?: Prisma.CompanyUpdateWithWhereUniqueWithoutParentInput | Prisma.CompanyUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.CompanyUpdateManyWithWhereWithoutParentInput | Prisma.CompanyUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.CompanyScalarWhereInput | Prisma.CompanyScalarWhereInput[]
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type CompanyUncheckedUpdateManyWithoutParentNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput> | Prisma.CompanyCreateWithoutParentInput[] | Prisma.CompanyUncheckedCreateWithoutParentInput[]
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutParentInput | Prisma.CompanyCreateOrConnectWithoutParentInput[]
+  upsert?: Prisma.CompanyUpsertWithWhereUniqueWithoutParentInput | Prisma.CompanyUpsertWithWhereUniqueWithoutParentInput[]
+  createMany?: Prisma.CompanyCreateManyParentInputEnvelope
+  set?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  disconnect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  delete?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  connect?: Prisma.CompanyWhereUniqueInput | Prisma.CompanyWhereUniqueInput[]
+  update?: Prisma.CompanyUpdateWithWhereUniqueWithoutParentInput | Prisma.CompanyUpdateWithWhereUniqueWithoutParentInput[]
+  updateMany?: Prisma.CompanyUpdateManyWithWhereWithoutParentInput | Prisma.CompanyUpdateManyWithWhereWithoutParentInput[]
+  deleteMany?: Prisma.CompanyScalarWhereInput | Prisma.CompanyScalarWhereInput[]
 }
 
 export type CompanyCreateNestedOneWithoutContactsInput = {
@@ -789,20 +922,20 @@ export type CompanyUpdateOneWithoutActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutActivitiesInput, Prisma.CompanyUpdateWithoutActivitiesInput>, Prisma.CompanyUncheckedUpdateWithoutActivitiesInput>
 }
 
-export type CompanyCreateNestedOneWithoutNotesInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNotesInput, Prisma.CompanyUncheckedCreateWithoutNotesInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNotesInput
+export type CompanyCreateNestedOneWithoutNoteListInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNoteListInput, Prisma.CompanyUncheckedCreateWithoutNoteListInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNoteListInput
   connect?: Prisma.CompanyWhereUniqueInput
 }
 
-export type CompanyUpdateOneWithoutNotesNestedInput = {
-  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNotesInput, Prisma.CompanyUncheckedCreateWithoutNotesInput>
-  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNotesInput
-  upsert?: Prisma.CompanyUpsertWithoutNotesInput
+export type CompanyUpdateOneWithoutNoteListNestedInput = {
+  create?: Prisma.XOR<Prisma.CompanyCreateWithoutNoteListInput, Prisma.CompanyUncheckedCreateWithoutNoteListInput>
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutNoteListInput
+  upsert?: Prisma.CompanyUpsertWithoutNoteListInput
   disconnect?: Prisma.CompanyWhereInput | boolean
   delete?: Prisma.CompanyWhereInput | boolean
   connect?: Prisma.CompanyWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutNotesInput, Prisma.CompanyUpdateWithoutNotesInput>, Prisma.CompanyUncheckedUpdateWithoutNotesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CompanyUpdateToOneWithWhereWithoutNoteListInput, Prisma.CompanyUpdateWithoutNoteListInput>, Prisma.CompanyUncheckedUpdateWithoutNoteListInput>
 }
 
 export type CompanyCreateNestedOneWithoutQuotationsInput = {
@@ -850,17 +983,21 @@ export type CompanyCreateWithoutOrganizationInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOrganizationInput = {
@@ -877,16 +1014,20 @@ export type CompanyUncheckedCreateWithoutOrganizationInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOrganizationInput = {
@@ -933,6 +1074,9 @@ export type CompanyScalarWhereInput = {
   country?: Prisma.StringFilter<"Company"> | string
   ownerId?: Prisma.StringNullableFilter<"Company"> | string | null
   summary?: Prisma.StringFilter<"Company"> | string
+  notes?: Prisma.StringFilter<"Company"> | string
+  category?: Prisma.StringFilter<"Company"> | string
+  parentId?: Prisma.StringNullableFilter<"Company"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Company"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
@@ -951,17 +1095,21 @@ export type CompanyCreateWithoutOwnerInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutOwnerInput = {
@@ -978,16 +1126,20 @@ export type CompanyUncheckedCreateWithoutOwnerInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutOwnerInput = {
@@ -1016,6 +1168,228 @@ export type CompanyUpdateManyWithWhereWithoutOwnerInput = {
   data: Prisma.XOR<Prisma.CompanyUpdateManyMutationInput, Prisma.CompanyUncheckedUpdateManyWithoutOwnerInput>
 }
 
+export type CompanyCreateWithoutChildrenInput = {
+  id?: string
+  name: string
+  domain?: string
+  industry?: string
+  size?: string
+  phone?: string
+  website?: string
+  address?: string
+  city?: string
+  state?: string
+  country?: string
+  summary?: string
+  notes?: string
+  category?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
+  deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutChildrenInput = {
+  id?: string
+  organizationId: string
+  name: string
+  domain?: string
+  industry?: string
+  size?: string
+  phone?: string
+  website?: string
+  address?: string
+  city?: string
+  state?: string
+  country?: string
+  ownerId?: string | null
+  summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutChildrenInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutChildrenInput, Prisma.CompanyUncheckedCreateWithoutChildrenInput>
+}
+
+export type CompanyCreateWithoutParentInput = {
+  id?: string
+  name: string
+  domain?: string
+  industry?: string
+  size?: string
+  phone?: string
+  website?: string
+  address?: string
+  city?: string
+  state?: string
+  country?: string
+  summary?: string
+  notes?: string
+  category?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
+  contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
+  leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
+  deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyUncheckedCreateWithoutParentInput = {
+  id?: string
+  organizationId: string
+  name: string
+  domain?: string
+  industry?: string
+  size?: string
+  phone?: string
+  website?: string
+  address?: string
+  city?: string
+  state?: string
+  country?: string
+  ownerId?: string | null
+  summary?: string
+  notes?: string
+  category?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
+  contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
+  leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
+  deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+}
+
+export type CompanyCreateOrConnectWithoutParentInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput>
+}
+
+export type CompanyCreateManyParentInputEnvelope = {
+  data: Prisma.CompanyCreateManyParentInput | Prisma.CompanyCreateManyParentInput[]
+  skipDuplicates?: boolean
+}
+
+export type CompanyUpsertWithoutChildrenInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutChildrenInput, Prisma.CompanyUncheckedUpdateWithoutChildrenInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutChildrenInput, Prisma.CompanyUncheckedCreateWithoutChildrenInput>
+  where?: Prisma.CompanyWhereInput
+}
+
+export type CompanyUpdateToOneWithWhereWithoutChildrenInput = {
+  where?: Prisma.CompanyWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutChildrenInput, Prisma.CompanyUncheckedUpdateWithoutChildrenInput>
+}
+
+export type CompanyUpdateWithoutChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
+  owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
+  deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutChildrenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUpsertWithWhereUniqueWithoutParentInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutParentInput, Prisma.CompanyUncheckedUpdateWithoutParentInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutParentInput, Prisma.CompanyUncheckedCreateWithoutParentInput>
+}
+
+export type CompanyUpdateWithWhereUniqueWithoutParentInput = {
+  where: Prisma.CompanyWhereUniqueInput
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutParentInput, Prisma.CompanyUncheckedUpdateWithoutParentInput>
+}
+
+export type CompanyUpdateManyWithWhereWithoutParentInput = {
+  where: Prisma.CompanyScalarWhereInput
+  data: Prisma.XOR<Prisma.CompanyUpdateManyMutationInput, Prisma.CompanyUncheckedUpdateManyWithoutParentInput>
+}
+
 export type CompanyCreateWithoutContactsInput = {
   id?: string
   name: string
@@ -1029,17 +1403,21 @@ export type CompanyCreateWithoutContactsInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutContactsInput = {
@@ -1057,15 +1435,19 @@ export type CompanyUncheckedCreateWithoutContactsInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutContactsInput = {
@@ -1097,17 +1479,21 @@ export type CompanyUpdateWithoutContactsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutContactsInput = {
@@ -1125,15 +1511,19 @@ export type CompanyUncheckedUpdateWithoutContactsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutLeadsInput = {
@@ -1149,17 +1539,21 @@ export type CompanyCreateWithoutLeadsInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutLeadsInput = {
@@ -1177,15 +1571,19 @@ export type CompanyUncheckedCreateWithoutLeadsInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutLeadsInput = {
@@ -1217,17 +1615,21 @@ export type CompanyUpdateWithoutLeadsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutLeadsInput = {
@@ -1245,15 +1647,19 @@ export type CompanyUncheckedUpdateWithoutLeadsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutDealsInput = {
@@ -1269,17 +1675,21 @@ export type CompanyCreateWithoutDealsInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutDealsInput = {
@@ -1297,15 +1707,19 @@ export type CompanyUncheckedCreateWithoutDealsInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutDealsInput = {
@@ -1337,17 +1751,21 @@ export type CompanyUpdateWithoutDealsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutDealsInput = {
@@ -1365,15 +1783,19 @@ export type CompanyUncheckedUpdateWithoutDealsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutActivitiesInput = {
@@ -1389,17 +1811,21 @@ export type CompanyCreateWithoutActivitiesInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutActivitiesInput = {
@@ -1417,15 +1843,19 @@ export type CompanyUncheckedCreateWithoutActivitiesInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutActivitiesInput = {
@@ -1457,17 +1887,21 @@ export type CompanyUpdateWithoutActivitiesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutActivitiesInput = {
@@ -1485,18 +1919,22 @@ export type CompanyUncheckedUpdateWithoutActivitiesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
-export type CompanyCreateWithoutNotesInput = {
+export type CompanyCreateWithoutNoteListInput = {
   id?: string
   name: string
   domain?: string
@@ -1509,11 +1947,15 @@ export type CompanyCreateWithoutNotesInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
@@ -1522,7 +1964,7 @@ export type CompanyCreateWithoutNotesInput = {
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
 }
 
-export type CompanyUncheckedCreateWithoutNotesInput = {
+export type CompanyUncheckedCreateWithoutNoteListInput = {
   id?: string
   organizationId: string
   name: string
@@ -1537,9 +1979,13 @@ export type CompanyUncheckedCreateWithoutNotesInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
@@ -1548,23 +1994,23 @@ export type CompanyUncheckedCreateWithoutNotesInput = {
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
 }
 
-export type CompanyCreateOrConnectWithoutNotesInput = {
+export type CompanyCreateOrConnectWithoutNoteListInput = {
   where: Prisma.CompanyWhereUniqueInput
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutNotesInput, Prisma.CompanyUncheckedCreateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNoteListInput, Prisma.CompanyUncheckedCreateWithoutNoteListInput>
 }
 
-export type CompanyUpsertWithoutNotesInput = {
-  update: Prisma.XOR<Prisma.CompanyUpdateWithoutNotesInput, Prisma.CompanyUncheckedUpdateWithoutNotesInput>
-  create: Prisma.XOR<Prisma.CompanyCreateWithoutNotesInput, Prisma.CompanyUncheckedCreateWithoutNotesInput>
+export type CompanyUpsertWithoutNoteListInput = {
+  update: Prisma.XOR<Prisma.CompanyUpdateWithoutNoteListInput, Prisma.CompanyUncheckedUpdateWithoutNoteListInput>
+  create: Prisma.XOR<Prisma.CompanyCreateWithoutNoteListInput, Prisma.CompanyUncheckedCreateWithoutNoteListInput>
   where?: Prisma.CompanyWhereInput
 }
 
-export type CompanyUpdateToOneWithWhereWithoutNotesInput = {
+export type CompanyUpdateToOneWithWhereWithoutNoteListInput = {
   where?: Prisma.CompanyWhereInput
-  data: Prisma.XOR<Prisma.CompanyUpdateWithoutNotesInput, Prisma.CompanyUncheckedUpdateWithoutNotesInput>
+  data: Prisma.XOR<Prisma.CompanyUpdateWithoutNoteListInput, Prisma.CompanyUncheckedUpdateWithoutNoteListInput>
 }
 
-export type CompanyUpdateWithoutNotesInput = {
+export type CompanyUpdateWithoutNoteListInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   domain?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1577,11 +2023,15 @@ export type CompanyUpdateWithoutNotesInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
@@ -1590,7 +2040,7 @@ export type CompanyUpdateWithoutNotesInput = {
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
 }
 
-export type CompanyUncheckedUpdateWithoutNotesInput = {
+export type CompanyUncheckedUpdateWithoutNoteListInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1605,9 +2055,13 @@ export type CompanyUncheckedUpdateWithoutNotesInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
@@ -1629,17 +2083,21 @@ export type CompanyCreateWithoutQuotationsInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutQuotationsInput = {
@@ -1657,15 +2115,19 @@ export type CompanyUncheckedCreateWithoutQuotationsInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutQuotationsInput = {
@@ -1697,17 +2159,21 @@ export type CompanyUpdateWithoutQuotationsInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutQuotationsInput = {
@@ -1725,15 +2191,19 @@ export type CompanyUncheckedUpdateWithoutQuotationsInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateWithoutSalesOrdersInput = {
@@ -1749,17 +2219,21 @@ export type CompanyCreateWithoutSalesOrdersInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   organization: Prisma.OrganizationCreateNestedOneWithoutCompaniesInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedCompaniesInput
+  parent?: Prisma.CompanyCreateNestedOneWithoutChildrenInput
+  children?: Prisma.CompanyCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyUncheckedCreateWithoutSalesOrdersInput = {
@@ -1777,15 +2251,19 @@ export type CompanyUncheckedCreateWithoutSalesOrdersInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
+  children?: Prisma.CompanyUncheckedCreateNestedManyWithoutParentInput
   contacts?: Prisma.ContactUncheckedCreateNestedManyWithoutCompanyInput
   leads?: Prisma.LeadUncheckedCreateNestedManyWithoutCompanyInput
   deals?: Prisma.DealUncheckedCreateNestedManyWithoutCompanyInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCompanyInput
   activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutCompanyInput
-  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
+  noteList?: Prisma.NoteUncheckedCreateNestedManyWithoutCompanyInput
 }
 
 export type CompanyCreateOrConnectWithoutSalesOrdersInput = {
@@ -1817,17 +2295,21 @@ export type CompanyUpdateWithoutSalesOrdersInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutSalesOrdersInput = {
@@ -1845,15 +2327,19 @@ export type CompanyUncheckedUpdateWithoutSalesOrdersInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyCreateManyOrganizationInput = {
@@ -1870,6 +2356,9 @@ export type CompanyCreateManyOrganizationInput = {
   country?: string
   ownerId?: string | null
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1888,17 +2377,21 @@ export type CompanyUpdateWithoutOrganizationInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOrganizationInput = {
@@ -1915,16 +2408,20 @@ export type CompanyUncheckedUpdateWithoutOrganizationInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1941,6 +2438,9 @@ export type CompanyUncheckedUpdateManyWithoutOrganizationInput = {
   country?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1960,6 +2460,9 @@ export type CompanyCreateManyOwnerInput = {
   state?: string
   country?: string
   summary?: string
+  notes?: string
+  category?: string
+  parentId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1978,17 +2481,21 @@ export type CompanyUpdateWithoutOwnerInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
+  parent?: Prisma.CompanyUpdateOneWithoutChildrenNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateWithoutOwnerInput = {
@@ -2005,16 +2512,20 @@ export type CompanyUncheckedUpdateWithoutOwnerInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
   contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
   leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
   deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
   activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
-  notes?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
 }
 
 export type CompanyUncheckedUpdateManyWithoutOwnerInput = {
@@ -2031,6 +2542,113 @@ export type CompanyUncheckedUpdateManyWithoutOwnerInput = {
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  parentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CompanyCreateManyParentInput = {
+  id?: string
+  organizationId: string
+  name: string
+  domain?: string
+  industry?: string
+  size?: string
+  phone?: string
+  website?: string
+  address?: string
+  city?: string
+  state?: string
+  country?: string
+  ownerId?: string | null
+  summary?: string
+  notes?: string
+  category?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type CompanyUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutCompaniesNestedInput
+  owner?: Prisma.UserUpdateOneWithoutOwnedCompaniesNestedInput
+  children?: Prisma.CompanyUpdateManyWithoutParentNestedInput
+  contacts?: Prisma.ContactUpdateManyWithoutCompanyNestedInput
+  leads?: Prisma.LeadUpdateManyWithoutCompanyNestedInput
+  deals?: Prisma.DealUpdateManyWithoutCompanyNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCompanyNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  children?: Prisma.CompanyUncheckedUpdateManyWithoutParentNestedInput
+  contacts?: Prisma.ContactUncheckedUpdateManyWithoutCompanyNestedInput
+  leads?: Prisma.LeadUncheckedUpdateManyWithoutCompanyNestedInput
+  deals?: Prisma.DealUncheckedUpdateManyWithoutCompanyNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCompanyNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCompanyNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutCompanyNestedInput
+  noteList?: Prisma.NoteUncheckedUpdateManyWithoutCompanyNestedInput
+}
+
+export type CompanyUncheckedUpdateManyWithoutParentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  domain?: Prisma.StringFieldUpdateOperationsInput | string
+  industry?: Prisma.StringFieldUpdateOperationsInput | string
+  size?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2042,23 +2660,25 @@ export type CompanyUncheckedUpdateManyWithoutOwnerInput = {
  */
 
 export type CompanyCountOutputType = {
+  children: number
   contacts: number
   leads: number
   deals: number
   quotations: number
   salesOrders: number
   activities: number
-  notes: number
+  noteList: number
 }
 
 export type CompanyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  children?: boolean | CompanyCountOutputTypeCountChildrenArgs
   contacts?: boolean | CompanyCountOutputTypeCountContactsArgs
   leads?: boolean | CompanyCountOutputTypeCountLeadsArgs
   deals?: boolean | CompanyCountOutputTypeCountDealsArgs
   quotations?: boolean | CompanyCountOutputTypeCountQuotationsArgs
   salesOrders?: boolean | CompanyCountOutputTypeCountSalesOrdersArgs
   activities?: boolean | CompanyCountOutputTypeCountActivitiesArgs
-  notes?: boolean | CompanyCountOutputTypeCountNotesArgs
+  noteList?: boolean | CompanyCountOutputTypeCountNoteListArgs
 }
 
 /**
@@ -2069,6 +2689,13 @@ export type CompanyCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the CompanyCountOutputType
    */
   select?: Prisma.CompanyCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountChildrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CompanyWhereInput
 }
 
 /**
@@ -2116,7 +2743,7 @@ export type CompanyCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Ty
 /**
  * CompanyCountOutputType without action
  */
-export type CompanyCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type CompanyCountOutputTypeCountNoteListArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NoteWhereInput
 }
 
@@ -2136,18 +2763,23 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   country?: boolean
   ownerId?: boolean
   summary?: boolean
+  notes?: boolean
+  category?: boolean
+  parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
+  children?: boolean | Prisma.Company$childrenArgs<ExtArgs>
   contacts?: boolean | Prisma.Company$contactsArgs<ExtArgs>
   leads?: boolean | Prisma.Company$leadsArgs<ExtArgs>
   deals?: boolean | Prisma.Company$dealsArgs<ExtArgs>
   quotations?: boolean | Prisma.Company$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Company$salesOrdersArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
-  notes?: boolean | Prisma.Company$notesArgs<ExtArgs>
+  noteList?: boolean | Prisma.Company$noteListArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
@@ -2166,11 +2798,15 @@ export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   country?: boolean
   ownerId?: boolean
   summary?: boolean
+  notes?: boolean
+  category?: boolean
+  parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
 export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2188,11 +2824,15 @@ export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   country?: boolean
   ownerId?: boolean
   summary?: boolean
+  notes?: boolean
+  category?: boolean
+  parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
 }, ExtArgs["result"]["company"]>
 
 export type CompanySelectScalar = {
@@ -2210,31 +2850,38 @@ export type CompanySelectScalar = {
   country?: boolean
   ownerId?: boolean
   summary?: boolean
+  notes?: boolean
+  category?: boolean
+  parentId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "domain" | "industry" | "size" | "phone" | "website" | "address" | "city" | "state" | "country" | "ownerId" | "summary" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "domain" | "industry" | "size" | "phone" | "website" | "address" | "city" | "state" | "country" | "ownerId" | "summary" | "notes" | "category" | "parentId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
+  children?: boolean | Prisma.Company$childrenArgs<ExtArgs>
   contacts?: boolean | Prisma.Company$contactsArgs<ExtArgs>
   leads?: boolean | Prisma.Company$leadsArgs<ExtArgs>
   deals?: boolean | Prisma.Company$dealsArgs<ExtArgs>
   quotations?: boolean | Prisma.Company$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Company$salesOrdersArgs<ExtArgs>
   activities?: boolean | Prisma.Company$activitiesArgs<ExtArgs>
-  notes?: boolean | Prisma.Company$notesArgs<ExtArgs>
+  noteList?: boolean | Prisma.Company$noteListArgs<ExtArgs>
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CompanyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
 }
 export type CompanyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   owner?: boolean | Prisma.Company$ownerArgs<ExtArgs>
+  parent?: boolean | Prisma.Company$parentArgs<ExtArgs>
 }
 
 export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2242,13 +2889,15 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     owner: Prisma.$UserPayload<ExtArgs> | null
+    parent: Prisma.$CompanyPayload<ExtArgs> | null
+    children: Prisma.$CompanyPayload<ExtArgs>[]
     contacts: Prisma.$ContactPayload<ExtArgs>[]
     leads: Prisma.$LeadPayload<ExtArgs>[]
     deals: Prisma.$DealPayload<ExtArgs>[]
     quotations: Prisma.$QuotationPayload<ExtArgs>[]
     salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
-    notes: Prisma.$NotePayload<ExtArgs>[]
+    noteList: Prisma.$NotePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2265,6 +2914,9 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     country: string
     ownerId: string | null
     summary: string
+    notes: string
+    category: string
+    parentId: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -2664,13 +3316,15 @@ export interface Prisma__CompanyClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   owner<T extends Prisma.Company$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  parent<T extends Prisma.Company$parentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$parentArgs<ExtArgs>>): Prisma.Prisma__CompanyClient<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  children<T extends Prisma.Company$childrenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contacts<T extends Prisma.Company$contactsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leads<T extends Prisma.Company$leadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$leadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deals<T extends Prisma.Company$dealsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$dealsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DealPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quotations<T extends Prisma.Company$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrders<T extends Prisma.Company$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Company$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  notes<T extends Prisma.Company$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  noteList<T extends Prisma.Company$noteListArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Company$noteListArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2714,6 +3368,9 @@ export interface CompanyFieldRefs {
   readonly country: Prisma.FieldRef<"Company", 'String'>
   readonly ownerId: Prisma.FieldRef<"Company", 'String'>
   readonly summary: Prisma.FieldRef<"Company", 'String'>
+  readonly notes: Prisma.FieldRef<"Company", 'String'>
+  readonly category: Prisma.FieldRef<"Company", 'String'>
+  readonly parentId: Prisma.FieldRef<"Company", 'String'>
   readonly createdAt: Prisma.FieldRef<"Company", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Company", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Company", 'DateTime'>
@@ -3137,6 +3794,49 @@ export type Company$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
+ * Company.parent
+ */
+export type Company$parentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude<ExtArgs> | null
+  where?: Prisma.CompanyWhereInput
+}
+
+/**
+ * Company.children
+ */
+export type Company$childrenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Company
+   */
+  select?: Prisma.CompanySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Company
+   */
+  omit?: Prisma.CompanyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CompanyInclude<ExtArgs> | null
+  where?: Prisma.CompanyWhereInput
+  orderBy?: Prisma.CompanyOrderByWithRelationInput | Prisma.CompanyOrderByWithRelationInput[]
+  cursor?: Prisma.CompanyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CompanyScalarFieldEnum | Prisma.CompanyScalarFieldEnum[]
+}
+
+/**
  * Company.contacts
  */
 export type Company$contactsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3281,9 +3981,9 @@ export type Company$activitiesArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Company.notes
+ * Company.noteList
  */
-export type Company$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Company$noteListArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Note
    */

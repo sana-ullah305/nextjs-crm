@@ -75,6 +75,7 @@ async function getCompany(id: string) {
     where: { ...recordScope(user, "company", "read"), id, deletedAt: null },
     include: {
       owner: { select: { id: true, name: true, avatarColor: true } },
+      parent: { select: { id: true, name: true } },
       contacts: {
         where: { deletedAt: null },
         select: { id: true, firstName: true, lastName: true, email: true, title: true, avatarColor: true },
@@ -109,6 +110,9 @@ export const POST = apiHandler<Ctx>(async (req, _ctx) => {
       country: body.country,
       ownerId: body.ownerId || user.id,
       summary: body.summary ?? "",
+      category: body.category ?? "",
+      notes: body.notes ?? "",
+      parentId: body.parentId || null,
     },
   });
   await writeAudit({
@@ -147,6 +151,9 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     data: {
       ...rest,
       ...(ownerId !== undefined ? { ownerId: ownerId || null } : {}),
+      ...(body.category !== undefined ? { category: body.category } : {}),
+      ...(body.notes !== undefined ? { notes: body.notes } : {}),
+      ...(body.parentId !== undefined ? { parentId: body.parentId || null } : {}),
     },
   });
   await writeAudit({
