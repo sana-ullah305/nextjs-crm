@@ -13,6 +13,11 @@ import {
   Settings,
   Sparkles,
   Users,
+  Package,
+  Tag,
+  FileText,
+  ShoppingCart,
+  Megaphone,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -22,6 +27,11 @@ const NAV_ITEMS = [
   { href: "/leads", label: "Leads", icon: Sparkles, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/pipeline", label: "Pipeline", icon: KanbanSquare, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/tasks", label: "Tasks", icon: CheckSquare, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/products", label: "Products", icon: Package, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/pricelists", label: "Price Lists", icon: Tag, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/quotations", label: "Quotations", icon: FileText, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/sales-orders", label: "Sales Orders", icon: ShoppingCart, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
+  { href: "/campaigns", label: "Campaigns", icon: Megaphone, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
   { href: "/reports", label: "Reports", icon: FileBarChart, roles: ["ADMIN", "MANAGER"] },
   { href: "/settings", label: "Settings", icon: Settings, roles: ["ADMIN", "MANAGER", "SALES_REP"] },
 ] as const;
