@@ -7,6 +7,7 @@ import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { scoreLead } from "@/lib/lead-score";
 import { executeAutomationRules } from "@/server/automation";
+import { dispatchEvent } from "@/server/webhooks";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -222,6 +223,17 @@ async function createLead(req: NextRequest) {
     entityId: lead.id,
     ipAddress: clientIp(req),
   });
+  await dispatchEvent(user.organizationId, "lead_created", {
+    organizationId: user.organizationId,
+    lead: {
+      id: lead.id,
+      firstName: lead.firstName,
+      lastName: lead.lastName,
+      status: lead.status,
+      assignedUserId: lead.assignedUserId,
+      ownerId: lead.ownerId,
+    },
+  }).catch((err) => console.error("Webhook lead_created failed:", err));
   await executeAutomationRules({
     organizationId: user.organizationId,
     userId: user.id,
@@ -433,6 +445,13 @@ async function convertLead(req: NextRequest, leadId: string) {
     },
   }).catch((err) => console.error("Automation LEAD_CONVERTED failed:", err));
 
+  await dispatchEvent(user.organizationId, "lead_converted", {
+    organizationId: user.organizationId,
+    lead: result.lead,
+    contact: result.contact,
+    deal: result.deal ?? null,
+  }).catch((err) => console.error("Webhook lead_converted failed:", err));
+
   return ok(result);
 }
 
@@ -519,6 +538,15 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
       },
       previous: { assignedUserId: previousAssigned },
     }).catch((err) => console.error("Automation LEAD_ASSIGNED failed:", err));
+    await dispatchEvent(user.organizationId, "lead_assigned", {
+      organizationId: user.organizationId,
+      lead: {
+        id: updated.id,
+        assignedUserId: nextAssigned,
+        ownerId: updated.ownerId,
+        status: updated.status,
+      },
+    }).catch((err) => console.error("Webhook lead_assigned failed:", err));
   }
   return ok(updated);
 });

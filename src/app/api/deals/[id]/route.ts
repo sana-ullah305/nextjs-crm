@@ -6,6 +6,7 @@ import { dealCreateSchema, dealUpdateSchema, stageMoveSchema } from "@/lib/schem
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { executeAutomationRules } from "@/server/automation";
+import { dispatchEvent } from "@/server/webhooks";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -273,6 +274,18 @@ async function moveDeal(req: NextRequest, dealId: string) {
       },
       previous: { stageId: deal.stageId },
     }).catch((err) => console.error("Automation DEAL_STAGE_CHANGED failed:", err));
+    await dispatchEvent(user.organizationId, "deal_stage_changed", {
+      organizationId: user.organizationId,
+      deal: {
+        id: updated.id,
+        name: updated.name,
+        stageId: stage.id,
+        status: updated.status,
+        fromStageId: deal.stageId,
+        value: updated.value,
+        probability: updated.probability,
+      },
+    }).catch((err) => console.error("Webhook deal_stage_changed failed:", err));
   }
 
   await writeAudit({
@@ -428,6 +441,18 @@ async function updateDeal(req: NextRequest, dealId: string) {
       },
       previous: { stageId: deal.stageId },
     }).catch((err) => console.error("Automation DEAL_STAGE_CHANGED failed:", err));
+    await dispatchEvent(user.organizationId, "deal_stage_changed", {
+      organizationId: user.organizationId,
+      deal: {
+        id: updated.id,
+        name: updated.name,
+        stageId: updated.stageId,
+        status: updated.status,
+        fromStageId: deal.stageId,
+        value: updated.value,
+        probability: updated.probability,
+      },
+    }).catch((err) => console.error("Webhook deal_stage_changed failed:", err));
   }
 
   await writeAudit({
