@@ -38,6 +38,7 @@ export type ActivityMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
   type: string | null
+  customType: string | null
   title: string | null
   description: string | null
   contactId: string | null
@@ -55,6 +56,7 @@ export type ActivityMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
   type: string | null
+  customType: string | null
   title: string | null
   description: string | null
   contactId: string | null
@@ -72,6 +74,7 @@ export type ActivityCountAggregateOutputType = {
   id: number
   organizationId: number
   type: number
+  customType: number
   title: number
   description: number
   contactId: number
@@ -99,6 +102,7 @@ export type ActivityMinAggregateInputType = {
   id?: true
   organizationId?: true
   type?: true
+  customType?: true
   title?: true
   description?: true
   contactId?: true
@@ -116,6 +120,7 @@ export type ActivityMaxAggregateInputType = {
   id?: true
   organizationId?: true
   type?: true
+  customType?: true
   title?: true
   description?: true
   contactId?: true
@@ -133,6 +138,7 @@ export type ActivityCountAggregateInputType = {
   id?: true
   organizationId?: true
   type?: true
+  customType?: true
   title?: true
   description?: true
   contactId?: true
@@ -237,6 +243,7 @@ export type ActivityGroupByOutputType = {
   id: string
   organizationId: string
   type: string
+  customType: string | null
   title: string
   description: string
   contactId: string | null
@@ -277,6 +284,7 @@ export type ActivityWhereInput = {
   id?: Prisma.StringFilter<"Activity"> | string
   organizationId?: Prisma.StringFilter<"Activity"> | string
   type?: Prisma.StringFilter<"Activity"> | string
+  customType?: Prisma.StringNullableFilter<"Activity"> | string | null
   title?: Prisma.StringFilter<"Activity"> | string
   description?: Prisma.StringFilter<"Activity"> | string
   contactId?: Prisma.StringNullableFilter<"Activity"> | string | null
@@ -301,6 +309,7 @@ export type ActivityOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  customType?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   contactId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +337,7 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ActivityWhereInput | Prisma.ActivityWhereInput[]
   organizationId?: Prisma.StringFilter<"Activity"> | string
   type?: Prisma.StringFilter<"Activity"> | string
+  customType?: Prisma.StringNullableFilter<"Activity"> | string | null
   title?: Prisma.StringFilter<"Activity"> | string
   description?: Prisma.StringFilter<"Activity"> | string
   contactId?: Prisma.StringNullableFilter<"Activity"> | string | null
@@ -352,6 +362,7 @@ export type ActivityOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  customType?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   contactId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -377,6 +388,7 @@ export type ActivityScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   type?: Prisma.StringWithAggregatesFilter<"Activity"> | string
+  customType?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
   title?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   description?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   contactId?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
@@ -393,6 +405,7 @@ export type ActivityScalarWhereWithAggregatesInput = {
 export type ActivityCreateInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -411,6 +424,7 @@ export type ActivityUncheckedCreateInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -427,6 +441,7 @@ export type ActivityUncheckedCreateInput = {
 export type ActivityUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -445,6 +460,7 @@ export type ActivityUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -462,6 +478,7 @@ export type ActivityCreateManyInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -478,6 +495,7 @@ export type ActivityCreateManyInput = {
 export type ActivityUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -489,6 +507,7 @@ export type ActivityUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -516,6 +535,7 @@ export type ActivityCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  customType?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
@@ -537,6 +557,7 @@ export type ActivityMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  customType?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
@@ -554,6 +575,7 @@ export type ActivityMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   type?: Prisma.SortOrder
+  customType?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   contactId?: Prisma.SortOrder
@@ -876,6 +898,7 @@ export type NullableIntFieldUpdateOperationsInput = {
 export type ActivityCreateWithoutOrganizationInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -892,6 +915,7 @@ export type ActivityCreateWithoutOrganizationInput = {
 export type ActivityUncheckedCreateWithoutOrganizationInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -938,6 +962,7 @@ export type ActivityScalarWhereInput = {
   id?: Prisma.StringFilter<"Activity"> | string
   organizationId?: Prisma.StringFilter<"Activity"> | string
   type?: Prisma.StringFilter<"Activity"> | string
+  customType?: Prisma.StringNullableFilter<"Activity"> | string | null
   title?: Prisma.StringFilter<"Activity"> | string
   description?: Prisma.StringFilter<"Activity"> | string
   contactId?: Prisma.StringNullableFilter<"Activity"> | string | null
@@ -954,6 +979,7 @@ export type ActivityScalarWhereInput = {
 export type ActivityCreateWithoutUserInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -971,6 +997,7 @@ export type ActivityUncheckedCreateWithoutUserInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1012,6 +1039,7 @@ export type ActivityUpdateManyWithWhereWithoutUserInput = {
 export type ActivityCreateWithoutCompanyInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -1029,6 +1057,7 @@ export type ActivityUncheckedCreateWithoutCompanyInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1070,6 +1099,7 @@ export type ActivityUpdateManyWithWhereWithoutCompanyInput = {
 export type ActivityCreateWithoutContactInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -1087,6 +1117,7 @@ export type ActivityUncheckedCreateWithoutContactInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   companyId?: string | null
@@ -1128,6 +1159,7 @@ export type ActivityUpdateManyWithWhereWithoutContactInput = {
 export type ActivityCreateWithoutLeadInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -1145,6 +1177,7 @@ export type ActivityUncheckedCreateWithoutLeadInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1186,6 +1219,7 @@ export type ActivityUpdateManyWithWhereWithoutLeadInput = {
 export type ActivityCreateWithoutDealInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -1203,6 +1237,7 @@ export type ActivityUncheckedCreateWithoutDealInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1244,6 +1279,7 @@ export type ActivityUpdateManyWithWhereWithoutDealInput = {
 export type ActivityCreateWithoutTaskInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   durationMinutes?: number | null
@@ -1261,6 +1297,7 @@ export type ActivityUncheckedCreateWithoutTaskInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1302,6 +1339,7 @@ export type ActivityUpdateManyWithWhereWithoutTaskInput = {
 export type ActivityCreateManyOrganizationInput = {
   id?: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1318,6 +1356,7 @@ export type ActivityCreateManyOrganizationInput = {
 export type ActivityUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1334,6 +1373,7 @@ export type ActivityUpdateWithoutOrganizationInput = {
 export type ActivityUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1350,6 +1390,7 @@ export type ActivityUncheckedUpdateWithoutOrganizationInput = {
 export type ActivityUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1367,6 +1408,7 @@ export type ActivityCreateManyUserInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1382,6 +1424,7 @@ export type ActivityCreateManyUserInput = {
 export type ActivityUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1399,6 +1442,7 @@ export type ActivityUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1415,6 +1459,7 @@ export type ActivityUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1431,6 +1476,7 @@ export type ActivityCreateManyCompanyInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1446,6 +1492,7 @@ export type ActivityCreateManyCompanyInput = {
 export type ActivityUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1463,6 +1510,7 @@ export type ActivityUncheckedUpdateWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1479,6 +1527,7 @@ export type ActivityUncheckedUpdateManyWithoutCompanyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1495,6 +1544,7 @@ export type ActivityCreateManyContactInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   companyId?: string | null
@@ -1510,6 +1560,7 @@ export type ActivityCreateManyContactInput = {
 export type ActivityUpdateWithoutContactInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1527,6 +1578,7 @@ export type ActivityUncheckedUpdateWithoutContactInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1543,6 +1595,7 @@ export type ActivityUncheckedUpdateManyWithoutContactInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1559,6 +1612,7 @@ export type ActivityCreateManyLeadInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1574,6 +1628,7 @@ export type ActivityCreateManyLeadInput = {
 export type ActivityUpdateWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1591,6 +1646,7 @@ export type ActivityUncheckedUpdateWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1607,6 +1663,7 @@ export type ActivityUncheckedUpdateManyWithoutLeadInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1623,6 +1680,7 @@ export type ActivityCreateManyDealInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1638,6 +1696,7 @@ export type ActivityCreateManyDealInput = {
 export type ActivityUpdateWithoutDealInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1655,6 +1714,7 @@ export type ActivityUncheckedUpdateWithoutDealInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1671,6 +1731,7 @@ export type ActivityUncheckedUpdateManyWithoutDealInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1687,6 +1748,7 @@ export type ActivityCreateManyTaskInput = {
   id?: string
   organizationId: string
   type: string
+  customType?: string | null
   title: string
   description?: string
   contactId?: string | null
@@ -1702,6 +1764,7 @@ export type ActivityCreateManyTaskInput = {
 export type ActivityUpdateWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1719,6 +1782,7 @@ export type ActivityUncheckedUpdateWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1735,6 +1799,7 @@ export type ActivityUncheckedUpdateManyWithoutTaskInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  customType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1753,6 +1818,7 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   organizationId?: boolean
   type?: boolean
+  customType?: boolean
   title?: boolean
   description?: boolean
   contactId?: boolean
@@ -1777,6 +1843,7 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   organizationId?: boolean
   type?: boolean
+  customType?: boolean
   title?: boolean
   description?: boolean
   contactId?: boolean
@@ -1801,6 +1868,7 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   organizationId?: boolean
   type?: boolean
+  customType?: boolean
   title?: boolean
   description?: boolean
   contactId?: boolean
@@ -1825,6 +1893,7 @@ export type ActivitySelectScalar = {
   id?: boolean
   organizationId?: boolean
   type?: boolean
+  customType?: boolean
   title?: boolean
   description?: boolean
   contactId?: boolean
@@ -1838,7 +1907,7 @@ export type ActivitySelectScalar = {
   createdAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "type" | "title" | "description" | "contactId" | "companyId" | "dealId" | "leadId" | "taskId" | "userId" | "durationMinutes" | "occurredAt" | "createdAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "type" | "customType" | "title" | "description" | "contactId" | "companyId" | "dealId" | "leadId" | "taskId" | "userId" | "durationMinutes" | "occurredAt" | "createdAt", ExtArgs["result"]["activity"]>
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.Activity$contactArgs<ExtArgs>
@@ -1882,6 +1951,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: string
     organizationId: string
     type: string
+    customType: string | null
     title: string
     description: string
     contactId: string | null
@@ -2326,6 +2396,7 @@ export interface ActivityFieldRefs {
   readonly id: Prisma.FieldRef<"Activity", 'String'>
   readonly organizationId: Prisma.FieldRef<"Activity", 'String'>
   readonly type: Prisma.FieldRef<"Activity", 'String'>
+  readonly customType: Prisma.FieldRef<"Activity", 'String'>
   readonly title: Prisma.FieldRef<"Activity", 'String'>
   readonly description: Prisma.FieldRef<"Activity", 'String'>
   readonly contactId: Prisma.FieldRef<"Activity", 'String'>

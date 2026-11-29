@@ -70,6 +70,7 @@ async function logActivity(req: NextRequest) {
     data: {
       organizationId: user.organizationId,
       type: body.type,
+      customType: body.customType ?? null,
       title: body.title,
       description: body.description ?? "",
       contactId: body.contactId || null,

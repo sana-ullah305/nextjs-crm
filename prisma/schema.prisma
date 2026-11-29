@@ -59,6 +59,7 @@ model Organization {
   currency            String               @default("USD")
   campaigns           Campaign[]
   roles               Role[]
+  webhooks            Webhook[]
 }
 
 model Team {
@@ -434,6 +435,8 @@ model Task {
   dueAt          DateTime?
   reminderAt     DateTime?
   completedAt    DateTime?
+  recurInterval  String? // daily | weekly | monthly — when set, completing creates the next occurrence
+  recurUntil     DateTime? // stop recurring after this date
   relatedType    String? // contact | company | lead | deal
   relatedId      String?
   createdById    String
@@ -458,6 +461,7 @@ model Activity {
   id              String   @id @default(cuid())
   organizationId  String
   type            String // CALL | EMAIL | MEETING | NOTE | CREATED | UPDATED | STAGE_CHANGE | DEAL_WON | DEAL_LOST | CONVERTED | TASK_COMPLETED | LOGIN
+  customType      String? // user-defined activity type label (e.g. "Webinar", "Demo")
   title           String
   description     String   @default("")
   contactId       String?
@@ -978,6 +982,7 @@ model SalesOrder {
   contactId    String?
   companyId    String?
   status       String   @default("PENDING") // PENDING | CONFIRMED | COMPLETED | CANCELLED
+  invoiceStatus String  @default("DRAFT") // DRAFT | PENDING | PAID | OVERDUE
   orderDate    DateTime @default(now())
   subtotal     Float    @default(0)
   tax          Float    @default(0)
@@ -1164,4 +1169,22 @@ model Call {
   @@index([organizationId])
   @@index([contactId])
   @@index([calledAt])
+}
+
+// Webhook configuration. Delivery is NOT implemented yet — rows are stored
+// only so the settings UI/API can manage subscriptions; nothing is POSTed to
+// the target URL.
+model Webhook {
+  id             String   @id @default(cuid())
+  organizationId String
+  url            String
+  event          String // e.g. "lead.created", "deal.won", "task.completed"
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([organizationId, event])
 }
