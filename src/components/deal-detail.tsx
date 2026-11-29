@@ -24,6 +24,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { api, dealApi, dealLineItemApi, productApi, priceListApi, ApiError } from "@/lib/api-client";
+import { AttachmentsSection } from "@/components/attachments-section";
 import { formatCompactCurrency, formatDate, formatDateTime, timeAgo } from "@/lib/format";
 import type { ActivityItem, Deal, DealLineItem, EmailItem, PriceList, Product, TaskItem } from "@/lib/api-client";
 
@@ -859,6 +860,8 @@ export function DealDetail({
           )}
         </CardContent>
       </Card>
+
+      <AttachmentsSection entityType="DEAL" entityId={deal.id} />
     </div>
   );
 }

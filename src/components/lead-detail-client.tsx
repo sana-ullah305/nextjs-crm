@@ -37,6 +37,7 @@ import { MergeDialog } from "@/components/merge-dialog";
 import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatCurrency, formatDate, formatDateTime, timeAgo } from "@/lib/format";
 import { Chatter } from "@/components/chatter";
+import { AttachmentsSection } from "@/components/attachments-section";
 
 export type LeadDetailData = {
   id: string;
@@ -943,6 +944,8 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
       />
 
       <Chatter entityType="LEAD" entityId={leadData.id} />
+
+      <AttachmentsSection entityType="LEAD" entityId={leadData.id} />
 
       <MergeDialog
         open={mergeOpen}
