@@ -59,6 +59,7 @@ export type DealMinAggregateOutputType = {
   lostReason: string | null
   nextStep: string | null
   summary: string | null
+  teamId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -87,6 +88,7 @@ export type DealMaxAggregateOutputType = {
   lostReason: string | null
   nextStep: string | null
   summary: string | null
+  teamId: string | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -115,6 +117,8 @@ export type DealCountAggregateOutputType = {
   lostReason: number
   nextStep: number
   summary: number
+  tags: number
+  teamId: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -155,6 +159,7 @@ export type DealMinAggregateInputType = {
   lostReason?: true
   nextStep?: true
   summary?: true
+  teamId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -183,6 +188,7 @@ export type DealMaxAggregateInputType = {
   lostReason?: true
   nextStep?: true
   summary?: true
+  teamId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -211,6 +217,8 @@ export type DealCountAggregateInputType = {
   lostReason?: true
   nextStep?: true
   summary?: true
+  tags?: true
+  teamId?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -326,6 +334,8 @@ export type DealGroupByOutputType = {
   lostReason: string
   nextStep: string
   summary: string
+  tags: string[]
+  teamId: string | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
@@ -377,6 +387,8 @@ export type DealWhereInput = {
   lostReason?: Prisma.StringFilter<"Deal"> | string
   nextStep?: Prisma.StringFilter<"Deal"> | string
   summary?: Prisma.StringFilter<"Deal"> | string
+  tags?: Prisma.StringNullableListFilter<"Deal">
+  teamId?: Prisma.StringNullableFilter<"Deal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Deal"> | Date | string | null
@@ -388,6 +400,7 @@ export type DealWhereInput = {
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   source?: Prisma.XOR<Prisma.LeadSourceNullableScalarRelationFilter, Prisma.LeadSourceWhereInput> | null
   lostReasonRef?: Prisma.XOR<Prisma.LostReasonNullableScalarRelationFilter, Prisma.LostReasonWhereInput> | null
+  team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null
   stageHistory?: Prisma.StageHistoryListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   notes?: Prisma.NoteListRelationFilter
@@ -423,6 +436,8 @@ export type DealOrderByWithRelationInput = {
   lostReason?: Prisma.SortOrder
   nextStep?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -434,6 +449,7 @@ export type DealOrderByWithRelationInput = {
   owner?: Prisma.UserOrderByWithRelationInput
   source?: Prisma.LeadSourceOrderByWithRelationInput
   lostReasonRef?: Prisma.LostReasonOrderByWithRelationInput
+  team?: Prisma.TeamOrderByWithRelationInput
   stageHistory?: Prisma.StageHistoryOrderByRelationAggregateInput
   activities?: Prisma.ActivityOrderByRelationAggregateInput
   notes?: Prisma.NoteOrderByRelationAggregateInput
@@ -472,6 +488,8 @@ export type DealWhereUniqueInput = Prisma.AtLeast<{
   lostReason?: Prisma.StringFilter<"Deal"> | string
   nextStep?: Prisma.StringFilter<"Deal"> | string
   summary?: Prisma.StringFilter<"Deal"> | string
+  tags?: Prisma.StringNullableListFilter<"Deal">
+  teamId?: Prisma.StringNullableFilter<"Deal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Deal"> | Date | string | null
@@ -483,6 +501,7 @@ export type DealWhereUniqueInput = Prisma.AtLeast<{
   owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   source?: Prisma.XOR<Prisma.LeadSourceNullableScalarRelationFilter, Prisma.LeadSourceWhereInput> | null
   lostReasonRef?: Prisma.XOR<Prisma.LostReasonNullableScalarRelationFilter, Prisma.LostReasonWhereInput> | null
+  team?: Prisma.XOR<Prisma.TeamNullableScalarRelationFilter, Prisma.TeamWhereInput> | null
   stageHistory?: Prisma.StageHistoryListRelationFilter
   activities?: Prisma.ActivityListRelationFilter
   notes?: Prisma.NoteListRelationFilter
@@ -518,6 +537,8 @@ export type DealOrderByWithAggregationInput = {
   lostReason?: Prisma.SortOrder
   nextStep?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  teamId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -554,6 +575,8 @@ export type DealScalarWhereWithAggregatesInput = {
   lostReason?: Prisma.StringWithAggregatesFilter<"Deal"> | string
   nextStep?: Prisma.StringWithAggregatesFilter<"Deal"> | string
   summary?: Prisma.StringWithAggregatesFilter<"Deal"> | string
+  tags?: Prisma.StringNullableListFilter<"Deal">
+  teamId?: Prisma.StringNullableWithAggregatesFilter<"Deal"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Deal"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Deal"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Deal"> | Date | string | null
@@ -573,6 +596,7 @@ export type DealCreateInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -584,6 +608,7 @@ export type DealCreateInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -619,6 +644,8 @@ export type DealUncheckedCreateInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -647,6 +674,7 @@ export type DealUpdateInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -658,6 +686,7 @@ export type DealUpdateInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -693,6 +722,8 @@ export type DealUncheckedUpdateInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -730,6 +761,8 @@ export type DealCreateManyInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -749,6 +782,7 @@ export type DealUpdateManyMutationInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -777,6 +811,8 @@ export type DealUncheckedUpdateManyInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -795,6 +831,14 @@ export type DealOrderByRelationAggregateInput = {
 export type DealScalarRelationFilter = {
   is?: Prisma.DealWhereInput
   isNot?: Prisma.DealWhereInput
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type DealCountOrderByAggregateInput = {
@@ -820,6 +864,8 @@ export type DealCountOrderByAggregateInput = {
   lostReason?: Prisma.SortOrder
   nextStep?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -853,6 +899,7 @@ export type DealMaxOrderByAggregateInput = {
   lostReason?: Prisma.SortOrder
   nextStep?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -881,6 +928,7 @@ export type DealMinOrderByAggregateInput = {
   lostReason?: Prisma.SortOrder
   nextStep?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -935,6 +983,48 @@ export type DealUncheckedUpdateManyWithoutOrganizationNestedInput = {
   connect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
   update?: Prisma.DealUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.DealUpdateWithWhereUniqueWithoutOrganizationInput[]
   updateMany?: Prisma.DealUpdateManyWithWhereWithoutOrganizationInput | Prisma.DealUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.DealScalarWhereInput | Prisma.DealScalarWhereInput[]
+}
+
+export type DealCreateNestedManyWithoutTeamInput = {
+  create?: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput> | Prisma.DealCreateWithoutTeamInput[] | Prisma.DealUncheckedCreateWithoutTeamInput[]
+  connectOrCreate?: Prisma.DealCreateOrConnectWithoutTeamInput | Prisma.DealCreateOrConnectWithoutTeamInput[]
+  createMany?: Prisma.DealCreateManyTeamInputEnvelope
+  connect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+}
+
+export type DealUncheckedCreateNestedManyWithoutTeamInput = {
+  create?: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput> | Prisma.DealCreateWithoutTeamInput[] | Prisma.DealUncheckedCreateWithoutTeamInput[]
+  connectOrCreate?: Prisma.DealCreateOrConnectWithoutTeamInput | Prisma.DealCreateOrConnectWithoutTeamInput[]
+  createMany?: Prisma.DealCreateManyTeamInputEnvelope
+  connect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+}
+
+export type DealUpdateManyWithoutTeamNestedInput = {
+  create?: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput> | Prisma.DealCreateWithoutTeamInput[] | Prisma.DealUncheckedCreateWithoutTeamInput[]
+  connectOrCreate?: Prisma.DealCreateOrConnectWithoutTeamInput | Prisma.DealCreateOrConnectWithoutTeamInput[]
+  upsert?: Prisma.DealUpsertWithWhereUniqueWithoutTeamInput | Prisma.DealUpsertWithWhereUniqueWithoutTeamInput[]
+  createMany?: Prisma.DealCreateManyTeamInputEnvelope
+  set?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  disconnect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  delete?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  connect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  update?: Prisma.DealUpdateWithWhereUniqueWithoutTeamInput | Prisma.DealUpdateWithWhereUniqueWithoutTeamInput[]
+  updateMany?: Prisma.DealUpdateManyWithWhereWithoutTeamInput | Prisma.DealUpdateManyWithWhereWithoutTeamInput[]
+  deleteMany?: Prisma.DealScalarWhereInput | Prisma.DealScalarWhereInput[]
+}
+
+export type DealUncheckedUpdateManyWithoutTeamNestedInput = {
+  create?: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput> | Prisma.DealCreateWithoutTeamInput[] | Prisma.DealUncheckedCreateWithoutTeamInput[]
+  connectOrCreate?: Prisma.DealCreateOrConnectWithoutTeamInput | Prisma.DealCreateOrConnectWithoutTeamInput[]
+  upsert?: Prisma.DealUpsertWithWhereUniqueWithoutTeamInput | Prisma.DealUpsertWithWhereUniqueWithoutTeamInput[]
+  createMany?: Prisma.DealCreateManyTeamInputEnvelope
+  set?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  disconnect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  delete?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  connect?: Prisma.DealWhereUniqueInput | Prisma.DealWhereUniqueInput[]
+  update?: Prisma.DealUpdateWithWhereUniqueWithoutTeamInput | Prisma.DealUpdateWithWhereUniqueWithoutTeamInput[]
+  updateMany?: Prisma.DealUpdateManyWithWhereWithoutTeamInput | Prisma.DealUpdateManyWithWhereWithoutTeamInput[]
   deleteMany?: Prisma.DealScalarWhereInput | Prisma.DealScalarWhereInput[]
 }
 
@@ -1288,6 +1378,15 @@ export type DealUncheckedUpdateManyWithoutLostReasonRefNestedInput = {
   deleteMany?: Prisma.DealScalarWhereInput | Prisma.DealScalarWhereInput[]
 }
 
+export type DealCreatetagsInput = {
+  set: string[]
+}
+
+export type DealUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 export type DealCreateNestedOneWithoutActivitiesInput = {
   create?: Prisma.XOR<Prisma.DealCreateWithoutActivitiesInput, Prisma.DealUncheckedCreateWithoutActivitiesInput>
   connectOrCreate?: Prisma.DealCreateOrConnectWithoutActivitiesInput
@@ -1428,6 +1527,7 @@ export type DealCreateWithoutOrganizationInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1438,6 +1538,7 @@ export type DealCreateWithoutOrganizationInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1472,6 +1573,8 @@ export type DealUncheckedCreateWithoutOrganizationInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1538,9 +1641,113 @@ export type DealScalarWhereInput = {
   lostReason?: Prisma.StringFilter<"Deal"> | string
   nextStep?: Prisma.StringFilter<"Deal"> | string
   summary?: Prisma.StringFilter<"Deal"> | string
+  tags?: Prisma.StringNullableListFilter<"Deal">
+  teamId?: Prisma.StringNullableFilter<"Deal"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Deal"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Deal"> | Date | string | null
+}
+
+export type DealCreateWithoutTeamInput = {
+  id?: string
+  name: string
+  value?: number
+  currency?: string
+  status?: string
+  probability?: number
+  expectedCloseDate?: Date | string | null
+  actualCloseDate?: Date | string | null
+  wonAt?: Date | string | null
+  lostAt?: Date | string | null
+  lostReason?: string
+  nextStep?: string
+  summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutDealsInput
+  contact?: Prisma.ContactCreateNestedOneWithoutDealsInput
+  company?: Prisma.CompanyCreateNestedOneWithoutDealsInput
+  stage: Prisma.StageCreateNestedOneWithoutDealsInput
+  pipeline: Prisma.PipelineCreateNestedOneWithoutDealsInput
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
+  source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
+  lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
+  activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
+  notes?: Prisma.NoteCreateNestedManyWithoutDealInput
+  lead?: Prisma.LeadCreateNestedOneWithoutDealsInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutDealInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutDealInput
+  sentEmails?: Prisma.SentEmailCreateNestedManyWithoutDealInput
+  lineItems?: Prisma.DealLineItemCreateNestedManyWithoutDealInput
+  campaignMembers?: Prisma.CampaignMemberCreateNestedManyWithoutDealInput
+  calls?: Prisma.CallCreateNestedManyWithoutDealInput
+}
+
+export type DealUncheckedCreateWithoutTeamInput = {
+  id?: string
+  organizationId: string
+  name: string
+  contactId?: string | null
+  companyId?: string | null
+  leadId?: string | null
+  stageId: string
+  pipelineId: string
+  ownerId?: string | null
+  sourceId?: string | null
+  lostReasonId?: string | null
+  value?: number
+  currency?: string
+  status?: string
+  probability?: number
+  expectedCloseDate?: Date | string | null
+  actualCloseDate?: Date | string | null
+  wonAt?: Date | string | null
+  lostAt?: Date | string | null
+  lostReason?: string
+  nextStep?: string
+  summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  stageHistory?: Prisma.StageHistoryUncheckedCreateNestedManyWithoutDealInput
+  activities?: Prisma.ActivityUncheckedCreateNestedManyWithoutDealInput
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutDealInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutDealInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutDealInput
+  sentEmails?: Prisma.SentEmailUncheckedCreateNestedManyWithoutDealInput
+  lineItems?: Prisma.DealLineItemUncheckedCreateNestedManyWithoutDealInput
+  campaignMembers?: Prisma.CampaignMemberUncheckedCreateNestedManyWithoutDealInput
+  calls?: Prisma.CallUncheckedCreateNestedManyWithoutDealInput
+}
+
+export type DealCreateOrConnectWithoutTeamInput = {
+  where: Prisma.DealWhereUniqueInput
+  create: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput>
+}
+
+export type DealCreateManyTeamInputEnvelope = {
+  data: Prisma.DealCreateManyTeamInput | Prisma.DealCreateManyTeamInput[]
+  skipDuplicates?: boolean
+}
+
+export type DealUpsertWithWhereUniqueWithoutTeamInput = {
+  where: Prisma.DealWhereUniqueInput
+  update: Prisma.XOR<Prisma.DealUpdateWithoutTeamInput, Prisma.DealUncheckedUpdateWithoutTeamInput>
+  create: Prisma.XOR<Prisma.DealCreateWithoutTeamInput, Prisma.DealUncheckedCreateWithoutTeamInput>
+}
+
+export type DealUpdateWithWhereUniqueWithoutTeamInput = {
+  where: Prisma.DealWhereUniqueInput
+  data: Prisma.XOR<Prisma.DealUpdateWithoutTeamInput, Prisma.DealUncheckedUpdateWithoutTeamInput>
+}
+
+export type DealUpdateManyWithWhereWithoutTeamInput = {
+  where: Prisma.DealScalarWhereInput
+  data: Prisma.XOR<Prisma.DealUpdateManyMutationInput, Prisma.DealUncheckedUpdateManyWithoutTeamInput>
 }
 
 export type DealCreateWithoutOwnerInput = {
@@ -1557,6 +1764,7 @@ export type DealCreateWithoutOwnerInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1567,6 +1775,7 @@ export type DealCreateWithoutOwnerInput = {
   pipeline: Prisma.PipelineCreateNestedOneWithoutDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1601,6 +1810,8 @@ export type DealUncheckedCreateWithoutOwnerInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1655,6 +1866,7 @@ export type DealCreateWithoutCompanyInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1665,6 +1877,7 @@ export type DealCreateWithoutCompanyInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1699,6 +1912,8 @@ export type DealUncheckedCreateWithoutCompanyInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1753,6 +1968,7 @@ export type DealCreateWithoutContactInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1763,6 +1979,7 @@ export type DealCreateWithoutContactInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1797,6 +2014,8 @@ export type DealUncheckedCreateWithoutContactInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1851,6 +2070,7 @@ export type DealCreateWithoutSourceInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1861,6 +2081,7 @@ export type DealCreateWithoutSourceInput = {
   pipeline: Prisma.PipelineCreateNestedOneWithoutDealsInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1895,6 +2116,8 @@ export type DealUncheckedCreateWithoutSourceInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1949,6 +2172,7 @@ export type DealCreateWithoutLeadInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -1960,6 +2184,7 @@ export type DealCreateWithoutLeadInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -1993,6 +2218,8 @@ export type DealUncheckedCreateWithoutLeadInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2047,6 +2274,7 @@ export type DealCreateWithoutPipelineInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2057,6 +2285,7 @@ export type DealCreateWithoutPipelineInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -2091,6 +2320,8 @@ export type DealUncheckedCreateWithoutPipelineInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2145,6 +2376,7 @@ export type DealCreateWithoutStageInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2155,6 +2387,7 @@ export type DealCreateWithoutStageInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -2189,6 +2422,8 @@ export type DealUncheckedCreateWithoutStageInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2243,6 +2478,7 @@ export type DealCreateWithoutStageHistoryInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2254,6 +2490,7 @@ export type DealCreateWithoutStageHistoryInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
   lead?: Prisma.LeadCreateNestedOneWithoutDealsInput
@@ -2288,6 +2525,8 @@ export type DealUncheckedCreateWithoutStageHistoryInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2331,6 +2570,7 @@ export type DealUpdateWithoutStageHistoryInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2342,6 +2582,7 @@ export type DealUpdateWithoutStageHistoryInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
   lead?: Prisma.LeadUpdateOneWithoutDealsNestedInput
@@ -2376,6 +2617,8 @@ export type DealUncheckedUpdateWithoutStageHistoryInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2403,6 +2646,7 @@ export type DealCreateWithoutLostReasonRefInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2413,6 +2657,7 @@ export type DealCreateWithoutLostReasonRefInput = {
   pipeline: Prisma.PipelineCreateNestedOneWithoutDealsInput
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -2447,6 +2692,8 @@ export type DealUncheckedCreateWithoutLostReasonRefInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2501,6 +2748,7 @@ export type DealCreateWithoutActivitiesInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2512,6 +2760,7 @@ export type DealCreateWithoutActivitiesInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
   lead?: Prisma.LeadCreateNestedOneWithoutDealsInput
@@ -2546,6 +2795,8 @@ export type DealUncheckedCreateWithoutActivitiesInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2589,6 +2840,7 @@ export type DealUpdateWithoutActivitiesInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2600,6 +2852,7 @@ export type DealUpdateWithoutActivitiesInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
   lead?: Prisma.LeadUpdateOneWithoutDealsNestedInput
@@ -2634,6 +2887,8 @@ export type DealUncheckedUpdateWithoutActivitiesInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2661,6 +2916,7 @@ export type DealCreateWithoutNotesInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2672,6 +2928,7 @@ export type DealCreateWithoutNotesInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   lead?: Prisma.LeadCreateNestedOneWithoutDealsInput
@@ -2706,6 +2963,8 @@ export type DealUncheckedCreateWithoutNotesInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2749,6 +3008,7 @@ export type DealUpdateWithoutNotesInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2760,6 +3020,7 @@ export type DealUpdateWithoutNotesInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   lead?: Prisma.LeadUpdateOneWithoutDealsNestedInput
@@ -2794,6 +3055,8 @@ export type DealUncheckedUpdateWithoutNotesInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2821,6 +3084,7 @@ export type DealCreateWithoutSentEmailsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2832,6 +3096,7 @@ export type DealCreateWithoutSentEmailsInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -2866,6 +3131,8 @@ export type DealUncheckedCreateWithoutSentEmailsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2909,6 +3176,7 @@ export type DealUpdateWithoutSentEmailsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2920,6 +3188,7 @@ export type DealUpdateWithoutSentEmailsInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -2954,6 +3223,8 @@ export type DealUncheckedUpdateWithoutSentEmailsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2981,6 +3252,7 @@ export type DealCreateWithoutLineItemsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -2992,6 +3264,7 @@ export type DealCreateWithoutLineItemsInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -3026,6 +3299,8 @@ export type DealUncheckedCreateWithoutLineItemsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3069,6 +3344,7 @@ export type DealUpdateWithoutLineItemsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3080,6 +3356,7 @@ export type DealUpdateWithoutLineItemsInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3114,6 +3391,8 @@ export type DealUncheckedUpdateWithoutLineItemsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3141,6 +3420,7 @@ export type DealCreateWithoutQuotationsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3152,6 +3432,7 @@ export type DealCreateWithoutQuotationsInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -3186,6 +3467,8 @@ export type DealUncheckedCreateWithoutQuotationsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3229,6 +3512,7 @@ export type DealUpdateWithoutQuotationsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3240,6 +3524,7 @@ export type DealUpdateWithoutQuotationsInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3274,6 +3559,8 @@ export type DealUncheckedUpdateWithoutQuotationsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3301,6 +3588,7 @@ export type DealCreateWithoutSalesOrdersInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3312,6 +3600,7 @@ export type DealCreateWithoutSalesOrdersInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -3346,6 +3635,8 @@ export type DealUncheckedCreateWithoutSalesOrdersInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3389,6 +3680,7 @@ export type DealUpdateWithoutSalesOrdersInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3400,6 +3692,7 @@ export type DealUpdateWithoutSalesOrdersInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3434,6 +3727,8 @@ export type DealUncheckedUpdateWithoutSalesOrdersInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3461,6 +3756,7 @@ export type DealCreateWithoutCampaignMembersInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3472,6 +3768,7 @@ export type DealCreateWithoutCampaignMembersInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -3506,6 +3803,8 @@ export type DealUncheckedCreateWithoutCampaignMembersInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3549,6 +3848,7 @@ export type DealUpdateWithoutCampaignMembersInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3560,6 +3860,7 @@ export type DealUpdateWithoutCampaignMembersInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3594,6 +3895,8 @@ export type DealUncheckedUpdateWithoutCampaignMembersInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3621,6 +3924,7 @@ export type DealCreateWithoutCallsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3632,6 +3936,7 @@ export type DealCreateWithoutCallsInput = {
   owner?: Prisma.UserCreateNestedOneWithoutOwnedDealsInput
   source?: Prisma.LeadSourceCreateNestedOneWithoutDealsInput
   lostReasonRef?: Prisma.LostReasonCreateNestedOneWithoutDealsInput
+  team?: Prisma.TeamCreateNestedOneWithoutDealsInput
   stageHistory?: Prisma.StageHistoryCreateNestedManyWithoutDealInput
   activities?: Prisma.ActivityCreateNestedManyWithoutDealInput
   notes?: Prisma.NoteCreateNestedManyWithoutDealInput
@@ -3666,6 +3971,8 @@ export type DealUncheckedCreateWithoutCallsInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3709,6 +4016,7 @@ export type DealUpdateWithoutCallsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3720,6 +4028,7 @@ export type DealUpdateWithoutCallsInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3754,6 +4063,8 @@ export type DealUncheckedUpdateWithoutCallsInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3789,6 +4100,8 @@ export type DealCreateManyOrganizationInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3808,6 +4121,7 @@ export type DealUpdateWithoutOrganizationInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3818,6 +4132,7 @@ export type DealUpdateWithoutOrganizationInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3852,6 +4167,8 @@ export type DealUncheckedUpdateWithoutOrganizationInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3888,6 +4205,142 @@ export type DealUncheckedUpdateManyWithoutOrganizationInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type DealCreateManyTeamInput = {
+  id?: string
+  organizationId: string
+  name: string
+  contactId?: string | null
+  companyId?: string | null
+  leadId?: string | null
+  stageId: string
+  pipelineId: string
+  ownerId?: string | null
+  sourceId?: string | null
+  lostReasonId?: string | null
+  value?: number
+  currency?: string
+  status?: string
+  probability?: number
+  expectedCloseDate?: Date | string | null
+  actualCloseDate?: Date | string | null
+  wonAt?: Date | string | null
+  lostAt?: Date | string | null
+  lostReason?: string
+  nextStep?: string
+  summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+}
+
+export type DealUpdateWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  value?: Prisma.FloatFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  probability?: Prisma.IntFieldUpdateOperationsInput | number
+  expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostReason?: Prisma.StringFieldUpdateOperationsInput | string
+  nextStep?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutDealsNestedInput
+  contact?: Prisma.ContactUpdateOneWithoutDealsNestedInput
+  company?: Prisma.CompanyUpdateOneWithoutDealsNestedInput
+  stage?: Prisma.StageUpdateOneRequiredWithoutDealsNestedInput
+  pipeline?: Prisma.PipelineUpdateOneRequiredWithoutDealsNestedInput
+  owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
+  source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
+  lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
+  activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
+  notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
+  lead?: Prisma.LeadUpdateOneWithoutDealsNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutDealNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutDealNestedInput
+  sentEmails?: Prisma.SentEmailUpdateManyWithoutDealNestedInput
+  lineItems?: Prisma.DealLineItemUpdateManyWithoutDealNestedInput
+  campaignMembers?: Prisma.CampaignMemberUpdateManyWithoutDealNestedInput
+  calls?: Prisma.CallUpdateManyWithoutDealNestedInput
+}
+
+export type DealUncheckedUpdateWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.StringFieldUpdateOperationsInput | string
+  pipelineId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.FloatFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  probability?: Prisma.IntFieldUpdateOperationsInput | number
+  expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostReason?: Prisma.StringFieldUpdateOperationsInput | string
+  nextStep?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  stageHistory?: Prisma.StageHistoryUncheckedUpdateManyWithoutDealNestedInput
+  activities?: Prisma.ActivityUncheckedUpdateManyWithoutDealNestedInput
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutDealNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutDealNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutDealNestedInput
+  sentEmails?: Prisma.SentEmailUncheckedUpdateManyWithoutDealNestedInput
+  lineItems?: Prisma.DealLineItemUncheckedUpdateManyWithoutDealNestedInput
+  campaignMembers?: Prisma.CampaignMemberUncheckedUpdateManyWithoutDealNestedInput
+  calls?: Prisma.CallUncheckedUpdateManyWithoutDealNestedInput
+}
+
+export type DealUncheckedUpdateManyWithoutTeamInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contactId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  companyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageId?: Prisma.StringFieldUpdateOperationsInput | string
+  pipelineId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lostReasonId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  value?: Prisma.FloatFieldUpdateOperationsInput | number
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  probability?: Prisma.IntFieldUpdateOperationsInput | number
+  expectedCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualCloseDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  wonAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lostReason?: Prisma.StringFieldUpdateOperationsInput | string
+  nextStep?: Prisma.StringFieldUpdateOperationsInput | string
+  summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3915,6 +4368,8 @@ export type DealCreateManyOwnerInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -3934,6 +4389,7 @@ export type DealUpdateWithoutOwnerInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3944,6 +4400,7 @@ export type DealUpdateWithoutOwnerInput = {
   pipeline?: Prisma.PipelineUpdateOneRequiredWithoutDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -3978,6 +4435,8 @@ export type DealUncheckedUpdateWithoutOwnerInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4014,6 +4473,8 @@ export type DealUncheckedUpdateManyWithoutOwnerInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4041,6 +4502,8 @@ export type DealCreateManyCompanyInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4060,6 +4523,7 @@ export type DealUpdateWithoutCompanyInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4070,6 +4534,7 @@ export type DealUpdateWithoutCompanyInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4104,6 +4569,8 @@ export type DealUncheckedUpdateWithoutCompanyInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4140,6 +4607,8 @@ export type DealUncheckedUpdateManyWithoutCompanyInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4167,6 +4636,8 @@ export type DealCreateManyContactInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4186,6 +4657,7 @@ export type DealUpdateWithoutContactInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4196,6 +4668,7 @@ export type DealUpdateWithoutContactInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4230,6 +4703,8 @@ export type DealUncheckedUpdateWithoutContactInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4266,6 +4741,8 @@ export type DealUncheckedUpdateManyWithoutContactInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4293,6 +4770,8 @@ export type DealCreateManySourceInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4312,6 +4791,7 @@ export type DealUpdateWithoutSourceInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4322,6 +4802,7 @@ export type DealUpdateWithoutSourceInput = {
   pipeline?: Prisma.PipelineUpdateOneRequiredWithoutDealsNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4356,6 +4837,8 @@ export type DealUncheckedUpdateWithoutSourceInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4392,6 +4875,8 @@ export type DealUncheckedUpdateManyWithoutSourceInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4419,6 +4904,8 @@ export type DealCreateManyLeadInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4438,6 +4925,7 @@ export type DealUpdateWithoutLeadInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4449,6 +4937,7 @@ export type DealUpdateWithoutLeadInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4482,6 +4971,8 @@ export type DealUncheckedUpdateWithoutLeadInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4518,6 +5009,8 @@ export type DealUncheckedUpdateManyWithoutLeadInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4545,6 +5038,8 @@ export type DealCreateManyPipelineInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4564,6 +5059,7 @@ export type DealUpdateWithoutPipelineInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4574,6 +5070,7 @@ export type DealUpdateWithoutPipelineInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4608,6 +5105,8 @@ export type DealUncheckedUpdateWithoutPipelineInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4644,6 +5143,8 @@ export type DealUncheckedUpdateManyWithoutPipelineInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4671,6 +5172,8 @@ export type DealCreateManyStageInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4690,6 +5193,7 @@ export type DealUpdateWithoutStageInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4700,6 +5204,7 @@ export type DealUpdateWithoutStageInput = {
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
   lostReasonRef?: Prisma.LostReasonUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4734,6 +5239,8 @@ export type DealUncheckedUpdateWithoutStageInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4770,6 +5277,8 @@ export type DealUncheckedUpdateManyWithoutStageInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4797,6 +5306,8 @@ export type DealCreateManyLostReasonRefInput = {
   lostReason?: string
   nextStep?: string
   summary?: string
+  tags?: Prisma.DealCreatetagsInput | string[]
+  teamId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -4816,6 +5327,7 @@ export type DealUpdateWithoutLostReasonRefInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4826,6 +5338,7 @@ export type DealUpdateWithoutLostReasonRefInput = {
   pipeline?: Prisma.PipelineUpdateOneRequiredWithoutDealsNestedInput
   owner?: Prisma.UserUpdateOneWithoutOwnedDealsNestedInput
   source?: Prisma.LeadSourceUpdateOneWithoutDealsNestedInput
+  team?: Prisma.TeamUpdateOneWithoutDealsNestedInput
   stageHistory?: Prisma.StageHistoryUpdateManyWithoutDealNestedInput
   activities?: Prisma.ActivityUpdateManyWithoutDealNestedInput
   notes?: Prisma.NoteUpdateManyWithoutDealNestedInput
@@ -4860,6 +5373,8 @@ export type DealUncheckedUpdateWithoutLostReasonRefInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -4896,6 +5411,8 @@ export type DealUncheckedUpdateManyWithoutLostReasonRefInput = {
   lostReason?: Prisma.StringFieldUpdateOperationsInput | string
   nextStep?: Prisma.StringFieldUpdateOperationsInput | string
   summary?: Prisma.StringFieldUpdateOperationsInput | string
+  tags?: Prisma.DealUpdatetagsInput | string[]
+  teamId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -5027,6 +5544,8 @@ export type DealSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lostReason?: boolean
   nextStep?: boolean
   summary?: boolean
+  tags?: boolean
+  teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -5038,6 +5557,7 @@ export type DealSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   stageHistory?: boolean | Prisma.Deal$stageHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.Deal$activitiesArgs<ExtArgs>
   notes?: boolean | Prisma.Deal$notesArgs<ExtArgs>
@@ -5074,6 +5594,8 @@ export type DealSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lostReason?: boolean
   nextStep?: boolean
   summary?: boolean
+  tags?: boolean
+  teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -5085,6 +5607,7 @@ export type DealSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   lead?: boolean | Prisma.Deal$leadArgs<ExtArgs>
 }, ExtArgs["result"]["deal"]>
 
@@ -5111,6 +5634,8 @@ export type DealSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lostReason?: boolean
   nextStep?: boolean
   summary?: boolean
+  tags?: boolean
+  teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -5122,6 +5647,7 @@ export type DealSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   lead?: boolean | Prisma.Deal$leadArgs<ExtArgs>
 }, ExtArgs["result"]["deal"]>
 
@@ -5148,12 +5674,14 @@ export type DealSelectScalar = {
   lostReason?: boolean
   nextStep?: boolean
   summary?: boolean
+  tags?: boolean
+  teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type DealOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "contactId" | "companyId" | "leadId" | "stageId" | "pipelineId" | "ownerId" | "sourceId" | "lostReasonId" | "value" | "currency" | "status" | "probability" | "expectedCloseDate" | "actualCloseDate" | "wonAt" | "lostAt" | "lostReason" | "nextStep" | "summary" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["deal"]>
+export type DealOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "contactId" | "companyId" | "leadId" | "stageId" | "pipelineId" | "ownerId" | "sourceId" | "lostReasonId" | "value" | "currency" | "status" | "probability" | "expectedCloseDate" | "actualCloseDate" | "wonAt" | "lostAt" | "lostReason" | "nextStep" | "summary" | "tags" | "teamId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["deal"]>
 export type DealInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.Deal$contactArgs<ExtArgs>
@@ -5163,6 +5691,7 @@ export type DealInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   stageHistory?: boolean | Prisma.Deal$stageHistoryArgs<ExtArgs>
   activities?: boolean | Prisma.Deal$activitiesArgs<ExtArgs>
   notes?: boolean | Prisma.Deal$notesArgs<ExtArgs>
@@ -5184,6 +5713,7 @@ export type DealIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   lead?: boolean | Prisma.Deal$leadArgs<ExtArgs>
 }
 export type DealIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5195,6 +5725,7 @@ export type DealIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   owner?: boolean | Prisma.Deal$ownerArgs<ExtArgs>
   source?: boolean | Prisma.Deal$sourceArgs<ExtArgs>
   lostReasonRef?: boolean | Prisma.Deal$lostReasonRefArgs<ExtArgs>
+  team?: boolean | Prisma.Deal$teamArgs<ExtArgs>
   lead?: boolean | Prisma.Deal$leadArgs<ExtArgs>
 }
 
@@ -5209,6 +5740,7 @@ export type $DealPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     owner: Prisma.$UserPayload<ExtArgs> | null
     source: Prisma.$LeadSourcePayload<ExtArgs> | null
     lostReasonRef: Prisma.$LostReasonPayload<ExtArgs> | null
+    team: Prisma.$TeamPayload<ExtArgs> | null
     stageHistory: Prisma.$StageHistoryPayload<ExtArgs>[]
     activities: Prisma.$ActivityPayload<ExtArgs>[]
     notes: Prisma.$NotePayload<ExtArgs>[]
@@ -5243,6 +5775,8 @@ export type $DealPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     lostReason: string
     nextStep: string
     summary: string
+    tags: string[]
+    teamId: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -5648,6 +6182,7 @@ export interface Prisma__DealClient<T, Null = never, ExtArgs extends runtime.Typ
   owner<T extends Prisma.Deal$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   source<T extends Prisma.Deal$sourceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$sourceArgs<ExtArgs>>): Prisma.Prisma__LeadSourceClient<runtime.Types.Result.GetResult<Prisma.$LeadSourcePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   lostReasonRef<T extends Prisma.Deal$lostReasonRefArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$lostReasonRefArgs<ExtArgs>>): Prisma.Prisma__LostReasonClient<runtime.Types.Result.GetResult<Prisma.$LostReasonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  team<T extends Prisma.Deal$teamArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$teamArgs<ExtArgs>>): Prisma.Prisma__TeamClient<runtime.Types.Result.GetResult<Prisma.$TeamPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   stageHistory<T extends Prisma.Deal$stageHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$stageHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StageHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activities<T extends Prisma.Deal$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.Deal$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Deal$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5709,6 +6244,8 @@ export interface DealFieldRefs {
   readonly lostReason: Prisma.FieldRef<"Deal", 'String'>
   readonly nextStep: Prisma.FieldRef<"Deal", 'String'>
   readonly summary: Prisma.FieldRef<"Deal", 'String'>
+  readonly tags: Prisma.FieldRef<"Deal", 'String[]'>
+  readonly teamId: Prisma.FieldRef<"Deal", 'String'>
   readonly createdAt: Prisma.FieldRef<"Deal", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Deal", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"Deal", 'DateTime'>
@@ -6205,6 +6742,25 @@ export type Deal$lostReasonRefArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.LostReasonInclude<ExtArgs> | null
   where?: Prisma.LostReasonWhereInput
+}
+
+/**
+ * Deal.team
+ */
+export type Deal$teamArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Team
+   */
+  select?: Prisma.TeamSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Team
+   */
+  omit?: Prisma.TeamOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeamInclude<ExtArgs> | null
+  where?: Prisma.TeamWhereInput
 }
 
 /**

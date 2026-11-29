@@ -4607,6 +4607,8 @@ export const DealScalarFieldEnum = {
   lostReason: 'lostReason',
   nextStep: 'nextStep',
   summary: 'summary',
+  tags: 'tags',
+  teamId: 'teamId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'

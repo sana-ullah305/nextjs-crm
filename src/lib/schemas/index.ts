@@ -209,6 +209,8 @@ export const dealCreateSchema = z.object({
   expectedCloseDate: z.string().trim().optional().transform(emptyToUndefined),
   nextStep: optionalTrimmed,
   notes: z.string().max(5000).optional().default(""),
+  tags: z.array(z.string().trim().max(32)).max(20).optional().default([]),
+  teamId: z.string().trim().max(64).optional().transform(emptyToUndefined),
 });
 
 export const dealUpdateSchema = dealCreateSchema.partial().extend({

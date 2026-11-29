@@ -72,6 +72,7 @@ model Team {
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   members      TeamMember[]
+  deals        Deal[]
 
   @@index([organizationId])
   @@index([name])
@@ -400,6 +401,8 @@ model Deal {
   lostReason        String    @default("")
   nextStep          String    @default("")
   summary           String    @default("")
+  tags              String[]  @default([])
+  teamId            String?
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
   deletedAt         DateTime?
@@ -412,6 +415,7 @@ model Deal {
   owner        User?        @relation("DealOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   source       LeadSource?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
   lostReasonRef LostReason?  @relation(fields: [lostReasonId], references: [id], onDelete: SetNull)
+  team          Team?       @relation(fields: [teamId], references: [id], onDelete: SetNull)
   stageHistory StageHistory[]
   activities   Activity[]
   notes        Note[]
