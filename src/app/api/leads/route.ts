@@ -1,0 +1,91 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import {
+  apiHandler,
+  ok,
+  parseBody,
+  parseQuery,
+} from "@/server/api";
+import { requireApiUserWith } from "@/server/rbac";
+import { leadCreateSchema } from "@/lib/schemas";
+import { db } from "@/server/db";
+import { writeAudit } from "@/server/audit";
+import { clientIp } from "@/server/api";
+
+const listQuerySchema = z.object({
+  q: z.string().trim().max(120).optional(),
+  status: z.string().trim().max(30).optional(),
+  sourceId: z.string().trim().max(64).optional(),
+  assignedUserId: z.string().trim().max(64).optional(),
+  sort: z.enum(["recent", "score", "name"]).default("recent"),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+});
+
+export const GET = apiHandler(async (req: NextRequest) => {
+  const user = await requireApiUserWith("leads:read");
+  const q = parseQuery(req, listQuerySchema);
+  const where = {
+    organizationId: user.organizationId,
+    deletedAt: null,
+    ...(q.status ? { status: q.status } : {}),
+    ...(q.sourceId ? { sourceId: q.sourceId } : {}),
+    ...(q.assignedUserId ? { assignedUserId: q.assignedUserId } : {}),
+    ...(q.q
+      ? {
+          OR: [
+            { firstName: { contains: q.q } },
+            { lastName: { contains: q.q } },
+            { email: { contains: q.q } },
+          ],
+        }
+      : {}),
+  };
+  const [total, leads] = await Promise.all([
+    db.lead.count({ where }),
+    db.lead.findMany({
+      where,
+      orderBy: q.sort === "recent" ? { createdAt: "desc" } : q.sort === "score" ? { score: "desc" } : { name: "asc" },
+      skip: (q.page - 1) * q.pageSize,
+      take: q.pageSize,
+      include: {
+        source: { select: { id: true, name: true } },
+        assignedUser: { select: { id: true, name: true, avatarColor: true } },
+        owner: { select: { id: true, name: true, avatarColor: true } },
+      },
+    }),
+  ]);
+  return ok({ leads, total, page: q.page, pageSize: q.pageSize });
+});
+
+export const POST = apiHandler(async (req: NextRequest) => {
+  const user = await requireApiUserWith("leads:create");
+  const body = await parseBody(req, leadCreateSchema);
+  const lead = await db.lead.create({
+    data: {
+      organizationId: user.organizationId,
+      firstName: body.firstName,
+      lastName: body.lastName,
+      email: body.email ?? "",
+      phone: body.phone ?? "",
+      companyId: body.companyId || null,
+      sourceId: body.sourceId || null,
+      status: body.status,
+      
+      estimatedValue: body.estimatedValue ?? null,
+      expectedCloseDate: body.expectedCloseDate ?? null,
+      assignedUserId: body.assignedUserId || user.id,
+      ownerId: body.ownerId || user.id,
+      summary: body.summary ?? "",
+    },
+  });
+  await writeAudit({
+    organizationId: user.organizationId,
+    userId: user.id,
+    action: "LEAD_CREATE",
+    entityType: "lead",
+    entityId: lead.id,
+    ipAddress: clientIp(req),
+  });
+  return ok(lead, { status: 201 });
+});
