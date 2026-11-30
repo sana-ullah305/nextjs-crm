@@ -463,6 +463,10 @@ export const quotationLineItemCreateSchema = z.object({
   total: z.coerce.number().min(0).max(100_000_000),
 });
 
+export const quotationLineItemsReplaceSchema = z.object({
+  items: z.array(quotationLineItemCreateSchema).max(100),
+});
+
 export const quotationCreateSchema = z.object({
   quotationNumber: z.string().trim().min(1, "Quotation number is required").max(64),
   dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
@@ -472,6 +476,7 @@ export const quotationCreateSchema = z.object({
   validUntil: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).default(0),
   tax: z.coerce.number().min(0).max(100_000_000).default(0),
+  taxRate: z.coerce.number().min(0).max(100).default(10),
   total: z.coerce.number().min(0).max(100_000_000).default(0),
   notes: z.string().max(5000).optional().default(""),
   lineItems: z.array(quotationLineItemCreateSchema).max(100).default([]),
@@ -486,8 +491,10 @@ export const quotationUpdateSchema = z.object({
   validUntil: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).optional(),
   tax: z.coerce.number().min(0).max(100_000_000).optional(),
+  taxRate: z.coerce.number().min(0).max(100).default(10),
   total: z.coerce.number().min(0).max(100_000_000).optional(),
   notes: z.string().max(5000).optional(),
+  lineItems: z.array(quotationLineItemCreateSchema).max(100).optional(),
 });
 
 export const salesOrderLineItemCreateSchema = z.object({
@@ -497,6 +504,10 @@ export const salesOrderLineItemCreateSchema = z.object({
   quantity: z.coerce.number().min(0.0001).max(1_000_000).default(1),
   unitPrice: z.coerce.number().min(0).max(100_000_000),
   total: z.coerce.number().min(0).max(100_000_000),
+});
+
+export const salesOrderLineItemsReplaceSchema = z.object({
+  items: z.array(salesOrderLineItemCreateSchema).max(100),
 });
 
 export const salesOrderCreateSchema = z.object({
@@ -510,6 +521,7 @@ export const salesOrderCreateSchema = z.object({
   orderDate: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).default(0),
   tax: z.coerce.number().min(0).max(100_000_000).default(0),
+  taxRate: z.coerce.number().min(0).max(100).default(10),
   total: z.coerce.number().min(0).max(100_000_000).default(0),
   shippingAddress: z.string().max(2000).optional().default(""),
   notes: z.string().max(5000).optional().default(""),
@@ -527,9 +539,11 @@ export const salesOrderUpdateSchema = z.object({
   orderDate: z.string().trim().optional().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).optional(),
   tax: z.coerce.number().min(0).max(100_000_000).optional(),
+  taxRate: z.coerce.number().min(0).max(100).default(10),
   total: z.coerce.number().min(0).max(100_000_000).optional(),
   shippingAddress: z.string().max(2000).optional(),
   notes: z.string().max(5000).optional(),
+  lineItems: z.array(salesOrderLineItemCreateSchema).max(100).optional(),
 });
 export const meetingCreateSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),

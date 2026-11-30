@@ -112,6 +112,12 @@ async function createQuotation(req: NextRequest) {
     );
   }
 
+  // Calculate totals from line items if provided
+  const subtotal = body.lineItems.reduce((sum, item) => sum + item.total, 0);
+  const taxRate = body.taxRate ?? 10;
+  const tax = subtotal * (taxRate / 100);
+  const total = subtotal + tax;
+
   const quotation = await db.quotation.create({
     data: {
       organizationId: user.organizationId,
@@ -121,9 +127,9 @@ async function createQuotation(req: NextRequest) {
       companyId: body.companyId || null,
       status: body.status,
       validUntil: parseDate(body.validUntil),
-      subtotal: body.subtotal,
-      tax: body.tax,
-      total: body.total,
+      subtotal,
+      tax,
+      total,
       notes: body.notes,
       lineItems: {
         create: body.lineItems.map((item) => ({

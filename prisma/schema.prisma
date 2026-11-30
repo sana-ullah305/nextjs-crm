@@ -958,6 +958,7 @@ model Quotation {
   validUntil  DateTime?
   subtotal    Float    @default(0)
   tax         Float    @default(0)
+  taxRate     Float    @default(10)
   total       Float    @default(0)
   notes       String   @default("")
   createdAt   DateTime @default(now())
@@ -1005,6 +1006,7 @@ model SalesOrder {
   orderDate    DateTime @default(now())
   subtotal     Float    @default(0)
   tax          Float    @default(0)
+  taxRate      Float    @default(10)
   total        Float    @default(0)
   shippingAddress String @default("")
   notes        String   @default("")

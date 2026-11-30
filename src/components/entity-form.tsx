@@ -105,6 +105,7 @@ export type EntityFormProps = {
   submitting?: boolean;
   submitLabel?: string;
   warning?: string;
+  children?: React.ReactNode;
   onChange: (name: string, value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 };
@@ -120,6 +121,7 @@ export function EntityForm({
   submitting = false,
   submitLabel = "Save",
   warning,
+  children,
   onChange,
   onSubmit,
 }: EntityFormProps) {
@@ -148,6 +150,7 @@ export function EntityForm({
               />
             ))}
           </div>
+          {children && <div className="mt-4">{children}</div>}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel

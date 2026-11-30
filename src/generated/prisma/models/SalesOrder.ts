@@ -29,12 +29,14 @@ export type AggregateSalesOrder = {
 export type SalesOrderAvgAggregateOutputType = {
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
 }
 
 export type SalesOrderSumAggregateOutputType = {
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
 }
 
@@ -51,6 +53,7 @@ export type SalesOrderMinAggregateOutputType = {
   orderDate: Date | null
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
   shippingAddress: string | null
   notes: string | null
@@ -71,6 +74,7 @@ export type SalesOrderMaxAggregateOutputType = {
   orderDate: Date | null
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
   shippingAddress: string | null
   notes: string | null
@@ -91,6 +95,7 @@ export type SalesOrderCountAggregateOutputType = {
   orderDate: number
   subtotal: number
   tax: number
+  taxRate: number
   total: number
   shippingAddress: number
   notes: number
@@ -103,12 +108,14 @@ export type SalesOrderCountAggregateOutputType = {
 export type SalesOrderAvgAggregateInputType = {
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
 }
 
 export type SalesOrderSumAggregateInputType = {
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
 }
 
@@ -125,6 +132,7 @@ export type SalesOrderMinAggregateInputType = {
   orderDate?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   shippingAddress?: true
   notes?: true
@@ -145,6 +153,7 @@ export type SalesOrderMaxAggregateInputType = {
   orderDate?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   shippingAddress?: true
   notes?: true
@@ -165,6 +174,7 @@ export type SalesOrderCountAggregateInputType = {
   orderDate?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   shippingAddress?: true
   notes?: true
@@ -272,6 +282,7 @@ export type SalesOrderGroupByOutputType = {
   orderDate: Date
   subtotal: number
   tax: number
+  taxRate: number
   total: number
   shippingAddress: string
   notes: string
@@ -315,6 +326,7 @@ export type SalesOrderWhereInput = {
   orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   subtotal?: Prisma.FloatFilter<"SalesOrder"> | number
   tax?: Prisma.FloatFilter<"SalesOrder"> | number
+  taxRate?: Prisma.FloatFilter<"SalesOrder"> | number
   total?: Prisma.FloatFilter<"SalesOrder"> | number
   shippingAddress?: Prisma.StringFilter<"SalesOrder"> | string
   notes?: Prisma.StringFilter<"SalesOrder"> | string
@@ -341,6 +353,7 @@ export type SalesOrderOrderByWithRelationInput = {
   orderDate?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   shippingAddress?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -370,6 +383,7 @@ export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
   orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   subtotal?: Prisma.FloatFilter<"SalesOrder"> | number
   tax?: Prisma.FloatFilter<"SalesOrder"> | number
+  taxRate?: Prisma.FloatFilter<"SalesOrder"> | number
   total?: Prisma.FloatFilter<"SalesOrder"> | number
   shippingAddress?: Prisma.StringFilter<"SalesOrder"> | string
   notes?: Prisma.StringFilter<"SalesOrder"> | string
@@ -396,6 +410,7 @@ export type SalesOrderOrderByWithAggregationInput = {
   orderDate?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   shippingAddress?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -424,6 +439,7 @@ export type SalesOrderScalarWhereWithAggregatesInput = {
   orderDate?: Prisma.DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
   subtotal?: Prisma.FloatWithAggregatesFilter<"SalesOrder"> | number
   tax?: Prisma.FloatWithAggregatesFilter<"SalesOrder"> | number
+  taxRate?: Prisma.FloatWithAggregatesFilter<"SalesOrder"> | number
   total?: Prisma.FloatWithAggregatesFilter<"SalesOrder"> | number
   shippingAddress?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
   notes?: Prisma.StringWithAggregatesFilter<"SalesOrder"> | string
@@ -439,6 +455,7 @@ export type SalesOrderCreateInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -465,6 +482,7 @@ export type SalesOrderUncheckedCreateInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -481,6 +499,7 @@ export type SalesOrderUpdateInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -507,6 +526,7 @@ export type SalesOrderUncheckedUpdateInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -528,6 +548,7 @@ export type SalesOrderCreateManyInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -543,6 +564,7 @@ export type SalesOrderUpdateManyMutationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -563,6 +585,7 @@ export type SalesOrderUncheckedUpdateManyInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -593,6 +616,7 @@ export type SalesOrderCountOrderByAggregateInput = {
   orderDate?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   shippingAddress?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -603,6 +627,7 @@ export type SalesOrderCountOrderByAggregateInput = {
 export type SalesOrderAvgOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -619,6 +644,7 @@ export type SalesOrderMaxOrderByAggregateInput = {
   orderDate?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   shippingAddress?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -639,6 +665,7 @@ export type SalesOrderMinOrderByAggregateInput = {
   orderDate?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   shippingAddress?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -649,6 +676,7 @@ export type SalesOrderMinOrderByAggregateInput = {
 export type SalesOrderSumOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -889,6 +917,7 @@ export type SalesOrderCreateWithoutOrganizationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -913,6 +942,7 @@ export type SalesOrderUncheckedCreateWithoutOrganizationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -963,6 +993,7 @@ export type SalesOrderScalarWhereInput = {
   orderDate?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   subtotal?: Prisma.FloatFilter<"SalesOrder"> | number
   tax?: Prisma.FloatFilter<"SalesOrder"> | number
+  taxRate?: Prisma.FloatFilter<"SalesOrder"> | number
   total?: Prisma.FloatFilter<"SalesOrder"> | number
   shippingAddress?: Prisma.StringFilter<"SalesOrder"> | string
   notes?: Prisma.StringFilter<"SalesOrder"> | string
@@ -978,6 +1009,7 @@ export type SalesOrderCreateWithoutCompanyInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1002,6 +1034,7 @@ export type SalesOrderUncheckedCreateWithoutCompanyInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1044,6 +1077,7 @@ export type SalesOrderCreateWithoutContactInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1068,6 +1102,7 @@ export type SalesOrderUncheckedCreateWithoutContactInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1110,6 +1145,7 @@ export type SalesOrderCreateWithoutDealInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1134,6 +1170,7 @@ export type SalesOrderUncheckedCreateWithoutDealInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1176,6 +1213,7 @@ export type SalesOrderCreateWithoutQuotationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1200,6 +1238,7 @@ export type SalesOrderUncheckedCreateWithoutQuotationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1242,6 +1281,7 @@ export type SalesOrderCreateWithoutLineItemsInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1267,6 +1307,7 @@ export type SalesOrderUncheckedCreateWithoutLineItemsInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1298,6 +1339,7 @@ export type SalesOrderUpdateWithoutLineItemsInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1323,6 +1365,7 @@ export type SalesOrderUncheckedUpdateWithoutLineItemsInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1342,6 +1385,7 @@ export type SalesOrderCreateManyOrganizationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1357,6 +1401,7 @@ export type SalesOrderUpdateWithoutOrganizationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1381,6 +1426,7 @@ export type SalesOrderUncheckedUpdateWithoutOrganizationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1401,6 +1447,7 @@ export type SalesOrderUncheckedUpdateManyWithoutOrganizationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1420,6 +1467,7 @@ export type SalesOrderCreateManyCompanyInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1435,6 +1483,7 @@ export type SalesOrderUpdateWithoutCompanyInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1459,6 +1508,7 @@ export type SalesOrderUncheckedUpdateWithoutCompanyInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1479,6 +1529,7 @@ export type SalesOrderUncheckedUpdateManyWithoutCompanyInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1498,6 +1549,7 @@ export type SalesOrderCreateManyContactInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1513,6 +1565,7 @@ export type SalesOrderUpdateWithoutContactInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1537,6 +1590,7 @@ export type SalesOrderUncheckedUpdateWithoutContactInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1557,6 +1611,7 @@ export type SalesOrderUncheckedUpdateManyWithoutContactInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1576,6 +1631,7 @@ export type SalesOrderCreateManyDealInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1591,6 +1647,7 @@ export type SalesOrderUpdateWithoutDealInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1615,6 +1672,7 @@ export type SalesOrderUncheckedUpdateWithoutDealInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1635,6 +1693,7 @@ export type SalesOrderUncheckedUpdateManyWithoutDealInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1654,6 +1713,7 @@ export type SalesOrderCreateManyQuotationInput = {
   orderDate?: Date | string
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   shippingAddress?: string
   notes?: string
@@ -1669,6 +1729,7 @@ export type SalesOrderUpdateWithoutQuotationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1693,6 +1754,7 @@ export type SalesOrderUncheckedUpdateWithoutQuotationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1713,6 +1775,7 @@ export type SalesOrderUncheckedUpdateManyWithoutQuotationInput = {
   orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   shippingAddress?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1764,6 +1827,7 @@ export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   orderDate?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   shippingAddress?: boolean
   notes?: boolean
@@ -1791,6 +1855,7 @@ export type SalesOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   orderDate?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   shippingAddress?: boolean
   notes?: boolean
@@ -1816,6 +1881,7 @@ export type SalesOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   orderDate?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   shippingAddress?: boolean
   notes?: boolean
@@ -1841,6 +1907,7 @@ export type SalesOrderSelectScalar = {
   orderDate?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   shippingAddress?: boolean
   notes?: boolean
@@ -1848,7 +1915,7 @@ export type SalesOrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SalesOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "orderNumber" | "quotationId" | "dealId" | "contactId" | "companyId" | "status" | "invoiceStatus" | "orderDate" | "subtotal" | "tax" | "total" | "shippingAddress" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrder"]>
+export type SalesOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "orderNumber" | "quotationId" | "dealId" | "contactId" | "companyId" | "status" | "invoiceStatus" | "orderDate" | "subtotal" | "tax" | "taxRate" | "total" | "shippingAddress" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrder"]>
 export type SalesOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   quotation?: boolean | Prisma.SalesOrder$quotationArgs<ExtArgs>
@@ -1896,6 +1963,7 @@ export type $SalesOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     orderDate: Date
     subtotal: number
     tax: number
+    taxRate: number
     total: number
     shippingAddress: string
     notes: string
@@ -2342,6 +2410,7 @@ export interface SalesOrderFieldRefs {
   readonly orderDate: Prisma.FieldRef<"SalesOrder", 'DateTime'>
   readonly subtotal: Prisma.FieldRef<"SalesOrder", 'Float'>
   readonly tax: Prisma.FieldRef<"SalesOrder", 'Float'>
+  readonly taxRate: Prisma.FieldRef<"SalesOrder", 'Float'>
   readonly total: Prisma.FieldRef<"SalesOrder", 'Float'>
   readonly shippingAddress: Prisma.FieldRef<"SalesOrder", 'String'>
   readonly notes: Prisma.FieldRef<"SalesOrder", 'String'>

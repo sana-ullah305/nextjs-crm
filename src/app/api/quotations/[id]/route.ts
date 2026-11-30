@@ -71,17 +71,45 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     }
   }
 
-  const updateData: Record<string, unknown> = {};
-  if (body.quotationNumber !== undefined) updateData.quotationNumber = body.quotationNumber;
-  if (body.dealId !== undefined) updateData.dealId = body.dealId || null;
-  if (body.contactId !== undefined) updateData.contactId = body.contactId || null;
-  if (body.companyId !== undefined) updateData.companyId = body.companyId || null;
-  if (body.status !== undefined) updateData.status = body.status;
-  if (body.validUntil !== undefined) updateData.validUntil = parseDate(body.validUntil);
-  if (body.subtotal !== undefined) updateData.subtotal = body.subtotal;
-  if (body.tax !== undefined) updateData.tax = body.tax;
-  if (body.total !== undefined) updateData.total = body.total;
-  if (body.notes !== undefined) updateData.notes = body.notes;
+  // If lineItems are provided, replace them and recalculate totals
+  let lineItemsUpdate: Record<string, unknown> = {};
+  if (body.lineItems !== undefined) {
+    lineItemsUpdate = {
+      lineItems: {
+        deleteMany: {},
+        create: body.lineItems.map((item) => ({
+          productId: item.productId || null,
+          name: item.name,
+          description: item.description,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice,
+          total: item.total,
+        })),
+      },
+    };
+    // Recalculate totals from new line items
+    const subtotal = body.lineItems.reduce((sum, item) => sum + item.total, 0);
+    const taxRate = body.taxRate ?? (quotation as Record<string, unknown>).taxRate ?? 10;
+    const tax = subtotal * (taxRate / 100);
+    const total = subtotal + tax;
+    lineItemsUpdate.subtotal = subtotal;
+    lineItemsUpdate.tax = tax;
+    lineItemsUpdate.total = total;
+  }
+
+  const updateData: Record<string, unknown> = {
+    ...(body.quotationNumber !== undefined ? { quotationNumber: body.quotationNumber } : {}),
+    ...(body.dealId !== undefined ? { dealId: body.dealId || null } : {}),
+    ...(body.contactId !== undefined ? { contactId: body.contactId || null } : {}),
+    ...(body.companyId !== undefined ? { companyId: body.companyId || null } : {}),
+    ...(body.status !== undefined ? { status: body.status } : {}),
+    ...(body.validUntil !== undefined ? { validUntil: parseDate(body.validUntil) } : {}),
+    ...(body.subtotal !== undefined && body.lineItems === undefined ? { subtotal: body.subtotal } : {}),
+    ...(body.tax !== undefined && body.lineItems === undefined ? { tax: body.tax } : {}),
+    ...(body.total !== undefined && body.lineItems === undefined ? { total: body.total } : {}),
+    ...(body.notes !== undefined ? { notes: body.notes } : {}),
+    ...lineItemsUpdate,
+  };
 
   const updated = await db.quotation.update({
     where: { id },

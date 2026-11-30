@@ -29,12 +29,14 @@ export type AggregateQuotation = {
 export type QuotationAvgAggregateOutputType = {
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
 }
 
 export type QuotationSumAggregateOutputType = {
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
 }
 
@@ -49,6 +51,7 @@ export type QuotationMinAggregateOutputType = {
   validUntil: Date | null
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
   notes: string | null
   createdAt: Date | null
@@ -66,6 +69,7 @@ export type QuotationMaxAggregateOutputType = {
   validUntil: Date | null
   subtotal: number | null
   tax: number | null
+  taxRate: number | null
   total: number | null
   notes: string | null
   createdAt: Date | null
@@ -83,6 +87,7 @@ export type QuotationCountAggregateOutputType = {
   validUntil: number
   subtotal: number
   tax: number
+  taxRate: number
   total: number
   notes: number
   createdAt: number
@@ -94,12 +99,14 @@ export type QuotationCountAggregateOutputType = {
 export type QuotationAvgAggregateInputType = {
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
 }
 
 export type QuotationSumAggregateInputType = {
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
 }
 
@@ -114,6 +121,7 @@ export type QuotationMinAggregateInputType = {
   validUntil?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   notes?: true
   createdAt?: true
@@ -131,6 +139,7 @@ export type QuotationMaxAggregateInputType = {
   validUntil?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   notes?: true
   createdAt?: true
@@ -148,6 +157,7 @@ export type QuotationCountAggregateInputType = {
   validUntil?: true
   subtotal?: true
   tax?: true
+  taxRate?: true
   total?: true
   notes?: true
   createdAt?: true
@@ -252,6 +262,7 @@ export type QuotationGroupByOutputType = {
   validUntil: Date | null
   subtotal: number
   tax: number
+  taxRate: number
   total: number
   notes: string
   createdAt: Date
@@ -292,6 +303,7 @@ export type QuotationWhereInput = {
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   subtotal?: Prisma.FloatFilter<"Quotation"> | number
   tax?: Prisma.FloatFilter<"Quotation"> | number
+  taxRate?: Prisma.FloatFilter<"Quotation"> | number
   total?: Prisma.FloatFilter<"Quotation"> | number
   notes?: Prisma.StringFilter<"Quotation"> | string
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
@@ -315,6 +327,7 @@ export type QuotationOrderByWithRelationInput = {
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -341,6 +354,7 @@ export type QuotationWhereUniqueInput = Prisma.AtLeast<{
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   subtotal?: Prisma.FloatFilter<"Quotation"> | number
   tax?: Prisma.FloatFilter<"Quotation"> | number
+  taxRate?: Prisma.FloatFilter<"Quotation"> | number
   total?: Prisma.FloatFilter<"Quotation"> | number
   notes?: Prisma.StringFilter<"Quotation"> | string
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
@@ -364,6 +378,7 @@ export type QuotationOrderByWithAggregationInput = {
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -389,6 +404,7 @@ export type QuotationScalarWhereWithAggregatesInput = {
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Quotation"> | Date | string | null
   subtotal?: Prisma.FloatWithAggregatesFilter<"Quotation"> | number
   tax?: Prisma.FloatWithAggregatesFilter<"Quotation"> | number
+  taxRate?: Prisma.FloatWithAggregatesFilter<"Quotation"> | number
   total?: Prisma.FloatWithAggregatesFilter<"Quotation"> | number
   notes?: Prisma.StringWithAggregatesFilter<"Quotation"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Quotation"> | Date | string
@@ -402,6 +418,7 @@ export type QuotationCreateInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -425,6 +442,7 @@ export type QuotationUncheckedCreateInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -440,6 +458,7 @@ export type QuotationUpdateInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -463,6 +482,7 @@ export type QuotationUncheckedUpdateInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -482,6 +502,7 @@ export type QuotationCreateManyInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -495,6 +516,7 @@ export type QuotationUpdateManyMutationInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -512,6 +534,7 @@ export type QuotationUncheckedUpdateManyInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -539,6 +562,7 @@ export type QuotationCountOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -548,6 +572,7 @@ export type QuotationCountOrderByAggregateInput = {
 export type QuotationAvgOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -562,6 +587,7 @@ export type QuotationMaxOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -579,6 +605,7 @@ export type QuotationMinOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -588,6 +615,7 @@ export type QuotationMinOrderByAggregateInput = {
 export type QuotationSumOrderByAggregateInput = {
   subtotal?: Prisma.SortOrder
   tax?: Prisma.SortOrder
+  taxRate?: Prisma.SortOrder
   total?: Prisma.SortOrder
 }
 
@@ -806,6 +834,7 @@ export type QuotationCreateWithoutOrganizationInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -827,6 +856,7 @@ export type QuotationUncheckedCreateWithoutOrganizationInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -875,6 +905,7 @@ export type QuotationScalarWhereInput = {
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   subtotal?: Prisma.FloatFilter<"Quotation"> | number
   tax?: Prisma.FloatFilter<"Quotation"> | number
+  taxRate?: Prisma.FloatFilter<"Quotation"> | number
   total?: Prisma.FloatFilter<"Quotation"> | number
   notes?: Prisma.StringFilter<"Quotation"> | string
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
@@ -888,6 +919,7 @@ export type QuotationCreateWithoutCompanyInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -909,6 +941,7 @@ export type QuotationUncheckedCreateWithoutCompanyInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -950,6 +983,7 @@ export type QuotationCreateWithoutContactInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -971,6 +1005,7 @@ export type QuotationUncheckedCreateWithoutContactInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1012,6 +1047,7 @@ export type QuotationCreateWithoutDealInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1033,6 +1069,7 @@ export type QuotationUncheckedCreateWithoutDealInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1074,6 +1111,7 @@ export type QuotationCreateWithoutLineItemsInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1096,6 +1134,7 @@ export type QuotationUncheckedCreateWithoutLineItemsInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1126,6 +1165,7 @@ export type QuotationUpdateWithoutLineItemsInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1148,6 +1188,7 @@ export type QuotationUncheckedUpdateWithoutLineItemsInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1162,6 +1203,7 @@ export type QuotationCreateWithoutSalesOrdersInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1184,6 +1226,7 @@ export type QuotationUncheckedCreateWithoutSalesOrdersInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1214,6 +1257,7 @@ export type QuotationUpdateWithoutSalesOrdersInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1236,6 +1280,7 @@ export type QuotationUncheckedUpdateWithoutSalesOrdersInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1253,6 +1298,7 @@ export type QuotationCreateManyOrganizationInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1266,6 +1312,7 @@ export type QuotationUpdateWithoutOrganizationInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1287,6 +1334,7 @@ export type QuotationUncheckedUpdateWithoutOrganizationInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1305,6 +1353,7 @@ export type QuotationUncheckedUpdateManyWithoutOrganizationInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1321,6 +1370,7 @@ export type QuotationCreateManyCompanyInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1334,6 +1384,7 @@ export type QuotationUpdateWithoutCompanyInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1355,6 +1406,7 @@ export type QuotationUncheckedUpdateWithoutCompanyInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1373,6 +1425,7 @@ export type QuotationUncheckedUpdateManyWithoutCompanyInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1389,6 +1442,7 @@ export type QuotationCreateManyContactInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1402,6 +1456,7 @@ export type QuotationUpdateWithoutContactInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1423,6 +1478,7 @@ export type QuotationUncheckedUpdateWithoutContactInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1441,6 +1497,7 @@ export type QuotationUncheckedUpdateManyWithoutContactInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1457,6 +1514,7 @@ export type QuotationCreateManyDealInput = {
   validUntil?: Date | string | null
   subtotal?: number
   tax?: number
+  taxRate?: number
   total?: number
   notes?: string
   createdAt?: Date | string
@@ -1470,6 +1528,7 @@ export type QuotationUpdateWithoutDealInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1491,6 +1550,7 @@ export type QuotationUncheckedUpdateWithoutDealInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1509,6 +1569,7 @@ export type QuotationUncheckedUpdateManyWithoutDealInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subtotal?: Prisma.FloatFieldUpdateOperationsInput | number
   tax?: Prisma.FloatFieldUpdateOperationsInput | number
+  taxRate?: Prisma.FloatFieldUpdateOperationsInput | number
   total?: Prisma.FloatFieldUpdateOperationsInput | number
   notes?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1566,6 +1627,7 @@ export type QuotationSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   validUntil?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1590,6 +1652,7 @@ export type QuotationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   validUntil?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1611,6 +1674,7 @@ export type QuotationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   validUntil?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   notes?: boolean
   createdAt?: boolean
@@ -1632,13 +1696,14 @@ export type QuotationSelectScalar = {
   validUntil?: boolean
   subtotal?: boolean
   tax?: boolean
+  taxRate?: boolean
   total?: boolean
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "quotationNumber" | "dealId" | "contactId" | "companyId" | "status" | "validUntil" | "subtotal" | "tax" | "total" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["quotation"]>
+export type QuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "quotationNumber" | "dealId" | "contactId" | "companyId" | "status" | "validUntil" | "subtotal" | "tax" | "taxRate" | "total" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["quotation"]>
 export type QuotationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   deal?: boolean | Prisma.Quotation$dealArgs<ExtArgs>
@@ -1682,6 +1747,7 @@ export type $QuotationPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     validUntil: Date | null
     subtotal: number
     tax: number
+    taxRate: number
     total: number
     notes: string
     createdAt: Date
@@ -2125,6 +2191,7 @@ export interface QuotationFieldRefs {
   readonly validUntil: Prisma.FieldRef<"Quotation", 'DateTime'>
   readonly subtotal: Prisma.FieldRef<"Quotation", 'Float'>
   readonly tax: Prisma.FieldRef<"Quotation", 'Float'>
+  readonly taxRate: Prisma.FieldRef<"Quotation", 'Float'>
   readonly total: Prisma.FieldRef<"Quotation", 'Float'>
   readonly notes: Prisma.FieldRef<"Quotation", 'String'>
   readonly createdAt: Prisma.FieldRef<"Quotation", 'DateTime'>

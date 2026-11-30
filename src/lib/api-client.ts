@@ -129,6 +129,7 @@ export type Quotation = {
   validUntil: string | null;
   subtotal: number;
   tax: number;
+  taxRate?: number;
   total: number;
   notes: string;
   createdAt: string;
@@ -165,6 +166,7 @@ export type SalesOrder = {
   orderDate: string;
   subtotal: number;
   tax: number;
+  taxRate?: number;
   total: number;
   shippingAddress: string;
   notes: string;
@@ -368,6 +370,30 @@ export const salesOrderApi = {
   create: (body: unknown) => api.post<SalesOrder>("/api/sales-orders", body),
   update: (id: string, body: unknown) => api.patch<SalesOrder>(`/api/sales-orders/${id}`, body),
   remove: (id: string) => api.delete<{ deleted: boolean }>(`/api/sales-orders/${id}`),
+};
+
+export const quotationLineItemApi = {
+  list: (quotationId: string) => api.get<{ lineItems: QuotationLineItem[] }>(`/api/quotations/${quotationId}/line-items`),
+  create: (quotationId: string, body: unknown) =>
+    api.post<QuotationLineItem>(`/api/quotations/${quotationId}/line-items`, body),
+  replace: (quotationId: string, items: unknown) =>
+    api.patch<{ lineItems: QuotationLineItem[] }>(`/api/quotations/${quotationId}/line-items?action=replace`, items),
+  update: (quotationId: string, lineItemId: string, body: unknown) =>
+    api.patch<QuotationLineItem>(`/api/quotations/${quotationId}/line-items/${lineItemId}`, body),
+  remove: (quotationId: string, lineItemId: string) =>
+    api.delete<{ deleted: boolean }>(`/api/quotations/${quotationId}/line-items/${lineItemId}`),
+};
+
+export const salesOrderLineItemApi = {
+  list: (salesOrderId: string) => api.get<{ lineItems: SalesOrderLineItem[] }>(`/api/sales-orders/${salesOrderId}/line-items`),
+  create: (salesOrderId: string, body: unknown) =>
+    api.post<SalesOrderLineItem>(`/api/sales-orders/${salesOrderId}/line-items`, body),
+  replace: (salesOrderId: string, items: unknown) =>
+    api.patch<{ lineItems: SalesOrderLineItem[] }>(`/api/sales-orders/${salesOrderId}/line-items?action=replace`, items),
+  update: (salesOrderId: string, lineItemId: string, body: unknown) =>
+    api.patch<SalesOrderLineItem>(`/api/sales-orders/${salesOrderId}/line-items/${lineItemId}`, body),
+  remove: (salesOrderId: string, lineItemId: string) =>
+    api.delete<{ deleted: boolean }>(`/api/sales-orders/${salesOrderId}/line-items/${lineItemId}`),
 };
 
 export type Role = {

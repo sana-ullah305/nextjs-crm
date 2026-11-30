@@ -17,7 +17,6 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  typescript: { ignoreBuildErrors: true },
   allowedDevOrigins: ["127.0.0.1", "192.168.0.101", "localhost"],
   async headers() {
     return [

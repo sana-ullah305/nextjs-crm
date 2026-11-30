@@ -122,6 +122,12 @@ async function createSalesOrder(req: NextRequest) {
     );
   }
 
+  // Calculate totals from line items if provided
+  const subtotal = body.lineItems.reduce((sum, item) => sum + item.total, 0);
+  const taxRate = body.taxRate ?? 10;
+  const tax = subtotal * (taxRate / 100);
+  const total = subtotal + tax;
+
   const salesOrder = await db.salesOrder.create({
     data: {
       organizationId: user.organizationId,
@@ -133,9 +139,9 @@ async function createSalesOrder(req: NextRequest) {
       status: body.status,
       invoiceStatus: body.invoiceStatus,
       orderDate: parseDate(body.orderDate) ?? new Date(),
-      subtotal: body.subtotal,
-      tax: body.tax,
-      total: body.total,
+      subtotal,
+      tax,
+      total,
       shippingAddress: body.shippingAddress,
       notes: body.notes,
       lineItems: {

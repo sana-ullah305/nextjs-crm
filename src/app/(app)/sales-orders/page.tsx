@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShoppingCart, Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { ShoppingCart, Plus, Search, Pencil, Trash2, Download, Package, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -10,14 +10,24 @@ import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EntityForm, type FieldDef, type FieldErrors } from "@/components/entity-form";
-import { api, ApiError, validationDetails, type SalesOrder } from "@/lib/api-client";
+import { api, ApiError, validationDetails, type SalesOrder, type Product, productApi } from "@/lib/api-client";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { useToast } from "@/components/ui/toast";
 import { useConfirm } from "@/components/ui/confirm-dialog";
 
 const PAGE_SIZE = 20;
+const DEFAULT_TAX_RATE = 10;
 
 type Option = { id: string; name: string };
+type LineItem = {
+  id?: string;
+  productId: string;
+  name: string;
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  total: number;
+};
 
 const STATUS_BADGES: Record<string, "default" | "success" | "warning" | "secondary" | "destructive"> = {
   PENDING: "warning",
@@ -28,6 +38,13 @@ const STATUS_BADGES: Record<string, "default" | "success" | "warning" | "seconda
 
 function nextOrderNumber(): string {
   return `SO-${Date.now().toString().slice(-8)}`;
+}
+
+function calculateTotals(lineItems: LineItem[], taxRate: number = DEFAULT_TAX_RATE) {
+  const subtotal = lineItems.reduce((sum, item) => sum + item.total, 0);
+  const tax = subtotal * (taxRate / 100);
+  const total = subtotal + tax;
+  return { subtotal, tax, total };
 }
 
 export default function SalesOrdersPage() {
@@ -46,14 +63,18 @@ export default function SalesOrdersPage() {
   const [quotations, setQuotations] = useState<Option[]>([]);
   const [contacts, setContacts] = useState<Option[]>([]);
   const [companies, setCompanies] = useState<Option[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<SalesOrder | null>(null);
   const [formValues, setFormValues] = useState<Record<string, string>>({});
   const [formErrors, setFormErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [lineItems, setLineItems] = useState<LineItem[]>([]);
+  const [taxRate, setTaxRate] = useState<number>(DEFAULT_TAX_RATE);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const totals = useMemo(() => calculateTotals(lineItems, taxRate), [lineItems, taxRate]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,10 +112,13 @@ export default function SalesOrdersPage() {
     api.get<{ companies: Option[] }>("/api/companies?pageSize=100")
       .then((d) => setCompanies(d.companies.map((c) => ({ id: c.id, name: c.name }))))
       .catch(() => undefined);
+    productApi.list({ pageSize: 200 }).then((d) => setProducts(d.products)).catch(() => undefined);
   }, []);
 
   function openCreate(fromQuotation?: Option) {
     setEditing(null);
+    setLineItems([]);
+    setTaxRate(DEFAULT_TAX_RATE);
     setFormValues({
       orderNumber: nextOrderNumber(),
       quotationId: fromQuotation?.id ?? "",
@@ -116,6 +140,17 @@ export default function SalesOrdersPage() {
 
   function openEdit(so: SalesOrder) {
     setEditing(so);
+    const items: LineItem[] = (so.lineItems || []).map((li) => ({
+      id: li.id,
+      productId: li.productId || "",
+      name: li.name,
+      description: li.description,
+      quantity: li.quantity,
+      unitPrice: li.unitPrice,
+      total: li.total,
+    }));
+    setLineItems(items);
+    setTaxRate(so.taxRate || DEFAULT_TAX_RATE);
     setFormValues({
       orderNumber: so.orderNumber,
       quotationId: so.quotationId ?? "",
@@ -135,6 +170,42 @@ export default function SalesOrdersPage() {
     setFormOpen(true);
   }
 
+  function addLineItem() {
+    setLineItems((prev) => [
+      ...prev,
+      { productId: "", name: "", description: "", quantity: 1, unitPrice: 0, total: 0 },
+    ]);
+  }
+
+  function removeLineItem(index: number) {
+    setLineItems((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  function updateLineItem(index: number, field: keyof LineItem, value: string | number) {
+    setLineItems((prev) => {
+      const updated = [...prev];
+      const item = { ...updated[index] };
+      if (field === "quantity" || field === "unitPrice") {
+        (item as Record<string, unknown>)[field] = value;
+        item.total = item.quantity * item.unitPrice;
+      } else if (field === "productId") {
+        const product = products.find((p) => p.id === value);
+        if (product) {
+          item.productId = product.id;
+          item.name = product.name;
+          item.unitPrice = product.unitPrice;
+          item.total = item.quantity * item.unitPrice;
+        } else {
+          (item as Record<string, unknown>)[field] = value;
+        }
+      } else {
+        (item as Record<string, unknown>)[field] = value;
+      }
+      updated[index] = item;
+      return updated;
+    });
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSubmitting(true);
@@ -148,18 +219,27 @@ export default function SalesOrdersPage() {
       status: formValues.status,
       invoiceStatus: formValues.invoiceStatus,
       orderDate: formValues.orderDate || undefined,
-      subtotal: Number(formValues.subtotal || 0),
-      tax: Number(formValues.tax || 0),
-      total: Number(formValues.total || 0),
+      subtotal: totals.subtotal,
+      tax: totals.tax,
+      taxRate: taxRate,
+      total: totals.total,
       shippingAddress: formValues.shippingAddress,
       notes: formValues.notes,
+      lineItems: lineItems.filter((item) => item.name.trim() !== "").map((item) => ({
+        productId: item.productId || undefined,
+        name: item.name,
+        description: item.description,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice,
+        total: item.total,
+      })),
     };
     try {
       if (editing) {
         await api.patch(`/api/sales-orders/${editing.id}`, payload);
         toastSuccess({ description: "Sales order updated" });
       } else {
-        await api.post("/api/sales-orders", { ...payload, lineItems: [] });
+        await api.post("/api/sales-orders", payload);
         toastSuccess({ description: "Sales order created" });
       }
       setFormOpen(false);
@@ -241,9 +321,6 @@ export default function SalesOrdersPage() {
         options: [{ label: "— None —", value: "" }, ...companies.map((c) => ({ label: c.name, value: c.id }))],
       },
       { name: "orderDate", label: "Order date", type: "date" },
-      { name: "subtotal", label: "Subtotal", type: "number", placeholder: "0.00" },
-      { name: "tax", label: "Tax", type: "number", placeholder: "0.00" },
-      { name: "total", label: "Total", type: "number", placeholder: "0.00" },
       { name: "shippingAddress", label: "Shipping address", type: "textarea", colSpan: 2, placeholder: "Address" },
       { name: "notes", label: "Notes", type: "textarea", colSpan: 2, placeholder: "Notes" },
     ],
@@ -368,6 +445,14 @@ export default function SalesOrdersPage() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-1">
+                      <a
+                        href={`/api/sales-orders/${so.id}/pdf`}
+                        className="inline-flex h-9 items-center gap-1 rounded-md px-2 text-xs font-medium hover:bg-muted"
+                        aria-label={`Download PDF for ${so.orderNumber}`}
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span className="hidden sm:inline">PDF</span>
+                      </a>
                       <Button variant="ghost" size="icon" aria-label={`Edit ${so.orderNumber}`} onClick={() => openEdit(so)}>
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
@@ -410,7 +495,128 @@ export default function SalesOrdersPage() {
         submitting={submitting}
         onChange={(name, value) => setFormValues((v) => ({ ...v, [name]: value }))}
         onSubmit={onSubmit}
-      />
+      >
+        <div className="space-y-4 pt-4 border-t border-border">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-medium">Line Items</h3>
+            <Button type="button" variant="outline" size="sm" onClick={addLineItem}>
+              <Plus className="h-3.5 w-3.5" /> Add Item
+            </Button>
+          </div>
+          
+          {lineItems.length > 0 && (
+            <div className="border rounded-md overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-12">#</TableHead>
+                    <TableHead>Product</TableHead>
+                    <TableHead className="w-20">Qty</TableHead>
+                    <TableHead className="w-28">Unit Price</TableHead>
+                    <TableHead className="w-28">Total</TableHead>
+                    <TableHead className="w-10"></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {lineItems.map((item, index) => (
+                    <TableRow key={index}>
+                      <TableCell className="text-sm text-muted-foreground">{index + 1}</TableCell>
+                      <TableCell>
+                        <select
+                          className="w-full h-8 rounded-md border border-input bg-card px-2 text-sm"
+                          value={item.productId}
+                          onChange={(e) => updateLineItem(index, "productId", e.target.value)}
+                        >
+                          <option value="">Custom item…</option>
+                          {products.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name} (${p.unitPrice})
+                            </option>
+                          ))}
+                        </select>
+                        <Input
+                          className="mt-1 h-8 text-sm"
+                          placeholder="Item name"
+                          value={item.name}
+                          onChange={(e) => updateLineItem(index, "name", e.target.value)}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Input
+                          type="number"
+                          className="h-8 text-sm"
+                          min="0.0001"
+                          step="0.0001"
+                          value={item.quantity}
+                          onChange={(e) => updateLineItem(index, "quantity", parseFloat(e.target.value) || 0)}
+                        />
+                      </TableCell>
+                      <TableCell>
+                        <Input
+                          type="number"
+                          className="h-8 text-sm"
+                          min="0"
+                          step="0.01"
+                          value={item.unitPrice}
+                          onChange={(e) => updateLineItem(index, "unitPrice", parseFloat(e.target.value) || 0)}
+                        />
+                      </TableCell>
+                      <TableCell className="text-sm font-medium">
+                        {formatCurrency(item.total)}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          onClick={() => removeLineItem(index)}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+
+          <div className="flex items-center justify-end gap-4 text-sm">
+            <div className="flex items-center gap-2">
+              <label htmlFor="taxRate" className="text-muted-foreground">Tax Rate:</label>
+              <Input
+                id="taxRate"
+                type="number"
+                className="h-8 w-20 text-sm"
+                min="0"
+                max="100"
+                step="0.1"
+                value={taxRate}
+                onChange={(e) => setTaxRate(parseFloat(e.target.value) || 0)}
+              />
+              <span className="text-muted-foreground">%</span>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-6 text-sm">
+            <div className="space-y-1">
+              <div className="flex justify-between gap-8">
+                <span className="text-muted-foreground">Subtotal:</span>
+                <span>{formatCurrency(totals.subtotal)}</span>
+              </div>
+              <div className="flex justify-between gap-8">
+                <span className="text-muted-foreground">Tax ({taxRate}%):</span>
+                <span>{formatCurrency(totals.tax)}</span>
+              </div>
+              <div className="flex justify-between gap-8 font-medium border-t pt-1">
+                <span>Total:</span>
+                <span>{formatCurrency(totals.total)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </EntityForm>
     </div>
   );
 }
