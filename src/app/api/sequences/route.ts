@@ -14,21 +14,18 @@ import { clientIp } from "@/server/api";
 
 const listQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
-  status: z.string().trim().max(30).optional(),
-  ownerId: z.string().trim().max(64).optional(),
+  isActive: z.coerce.boolean().optional(),
   sort: z.enum(["recent", "name"]).default("recent"),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });
 
 export const GET = apiHandler(async (req: NextRequest) => {
-  const user = await requireApiUserWith("sequences:read");
+  const user = await requireApiUserWith("sequences:run");
   const q = parseQuery(req, listQuerySchema);
   const where = {
     organizationId: user.organizationId,
-    deletedAt: null,
-    ...(q.status ? { status: q.status } : {}),
-    ...(q.ownerId ? { ownerId: q.ownerId } : {}),
+    ...(q.isActive !== undefined ? { isActive: q.isActive } : {}),
     ...(q.q
       ? {
           OR: [
@@ -46,7 +43,7 @@ export const GET = apiHandler(async (req: NextRequest) => {
       skip: (q.page - 1) * q.pageSize,
       take: q.pageSize,
       include: {
-        user: { select: { id: true, name: true, avatarColor: true } },
+        createdBy: { select: { id: true, name: true, avatarColor: true } },
         steps: { orderBy: { position: "asc" } },
         _count: { select: { enrollments: true } },
       },
@@ -56,28 +53,27 @@ export const GET = apiHandler(async (req: NextRequest) => {
 });
 
 export const POST = apiHandler(async (req: NextRequest) => {
-  const user = await requireApiUserWith("sequences:create");
+  const user = await requireApiUserWith("sequences:run");
   const body = await parseBody(req, sequenceCreateSchema);
   const sequence = await db.sequence.create({
     data: {
       organizationId: user.organizationId,
       name: body.name,
       description: body.description ?? "",
-      status: body.status,
-      ownerId: body.ownerId || user.id,
+      isActive: true,
+      createdById: user.id,
       steps: {
         create: body.steps?.map((step, index) => ({
-          stepTemplateId: step.stepTemplateId,
           position: step.position ?? index,
-          delayHours: step.delayHours ?? 0,
-          delayType: step.delayType ?? "days",
-          messageTemplate: step.messageTemplate ?? "",
+          delayHours: step.delayHours ?? 24,
+          subjectTemplate: step.subjectTemplate,
+          bodyTemplate: step.bodyTemplate,
         })) || [],
       },
     },
     include: {
       steps: true,
-      user: { select: { id: true, name: true, avatarColor: true } },
+      createdBy: { select: { id: true, name: true, avatarColor: true } },
     },
   });
   await writeAudit({

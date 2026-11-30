@@ -59,9 +59,14 @@ export const POST = apiHandler(async (req: NextRequest) => {
       organizationId: user.organizationId,
       subject: body.subject,
       body: body.body,
+      recipientEmail: body.to,
+      recipientName: body.toName ?? "",
       contactId: body.contactId || null,
+      leadId: body.leadId || null,
+      dealId: body.dealId || null,
+      templateId: body.templateId || null,
       userId: user.id,
-      status: body.status ?? "DRAFT",
+      status: "QUEUED",
     },
   });
   await writeAudit({

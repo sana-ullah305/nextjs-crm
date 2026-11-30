@@ -66,7 +66,7 @@ export const POST = apiHandler(async (req: NextRequest) => {
       description: body.description ?? "",
       type: body.type,
       priority: body.priority,
-      status: body.status,
+      status: "PENDING",
       dueAt: body.dueAt ?? null,
       relatedType: body.relatedType,
       relatedId: body.relatedId || null,

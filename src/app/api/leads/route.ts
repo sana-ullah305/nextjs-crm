@@ -41,11 +41,17 @@ export const GET = apiHandler(async (req: NextRequest) => {
         }
       : {}),
   };
+  const orderBy = q.sort === "recent"
+    ? { createdAt: "desc" as const }
+    : q.sort === "score"
+      ? { score: "desc" as const }
+      : { firstName: "asc" as const };
+
   const [total, leads] = await Promise.all([
     db.lead.count({ where }),
     db.lead.findMany({
       where,
-      orderBy: q.sort === "recent" ? { createdAt: "desc" } : q.sort === "score" ? { score: "desc" } : { name: "asc" },
+      orderBy,
       skip: (q.page - 1) * q.pageSize,
       take: q.pageSize,
       include: {
@@ -68,15 +74,15 @@ export const POST = apiHandler(async (req: NextRequest) => {
       lastName: body.lastName,
       email: body.email ?? "",
       phone: body.phone ?? "",
-      companyId: body.companyId || null,
+      companyName: body.companyName ?? "",
       sourceId: body.sourceId || null,
       status: body.status,
-      
-      estimatedValue: body.estimatedValue ?? null,
+      estimatedValue: body.estimatedValue ?? 0,
       expectedCloseDate: body.expectedCloseDate ?? null,
+      followUpAt: body.followUpAt ?? null,
+      summary: body.notes ?? "",
       assignedUserId: body.assignedUserId || user.id,
-      ownerId: body.ownerId || user.id,
-      summary: body.summary ?? "",
+      ownerId: user.id,
     },
   });
   await writeAudit({
