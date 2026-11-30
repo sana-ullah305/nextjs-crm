@@ -30,6 +30,7 @@ export type PriceListMinAggregateOutputType = {
   name: string | null
   description: string | null
   isDefault: boolean | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +41,7 @@ export type PriceListMaxAggregateOutputType = {
   name: string | null
   description: string | null
   isDefault: boolean | null
+  deletedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +52,7 @@ export type PriceListCountAggregateOutputType = {
   name: number
   description: number
   isDefault: number
+  deletedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -62,6 +65,7 @@ export type PriceListMinAggregateInputType = {
   name?: true
   description?: true
   isDefault?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -72,6 +76,7 @@ export type PriceListMaxAggregateInputType = {
   name?: true
   description?: true
   isDefault?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +87,7 @@ export type PriceListCountAggregateInputType = {
   name?: true
   description?: true
   isDefault?: true
+  deletedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +171,7 @@ export type PriceListGroupByOutputType = {
   name: string
   description: string
   isDefault: boolean
+  deletedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: PriceListCountAggregateOutputType | null
@@ -196,6 +203,7 @@ export type PriceListWhereInput = {
   name?: Prisma.StringFilter<"PriceList"> | string
   description?: Prisma.StringFilter<"PriceList"> | string
   isDefault?: Prisma.BoolFilter<"PriceList"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"PriceList"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -208,6 +216,7 @@ export type PriceListOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -223,6 +232,7 @@ export type PriceListWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"PriceList"> | string
   description?: Prisma.StringFilter<"PriceList"> | string
   isDefault?: Prisma.BoolFilter<"PriceList"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"PriceList"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -235,6 +245,7 @@ export type PriceListOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PriceListCountOrderByAggregateInput
@@ -251,6 +262,7 @@ export type PriceListScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"PriceList"> | string
   description?: Prisma.StringWithAggregatesFilter<"PriceList"> | string
   isDefault?: Prisma.BoolWithAggregatesFilter<"PriceList"> | boolean
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PriceList"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PriceList"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PriceList"> | Date | string
 }
@@ -260,6 +272,7 @@ export type PriceListCreateInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPriceListsInput
@@ -272,6 +285,7 @@ export type PriceListUncheckedCreateInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PriceListItemUncheckedCreateNestedManyWithoutPriceListInput
@@ -282,6 +296,7 @@ export type PriceListUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPriceListsNestedInput
@@ -294,6 +309,7 @@ export type PriceListUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PriceListItemUncheckedUpdateManyWithoutPriceListNestedInput
@@ -305,6 +321,7 @@ export type PriceListCreateManyInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -314,6 +331,7 @@ export type PriceListUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +342,7 @@ export type PriceListUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -344,6 +363,7 @@ export type PriceListCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -354,6 +374,7 @@ export type PriceListMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -364,6 +385,7 @@ export type PriceListMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -434,6 +456,7 @@ export type PriceListCreateWithoutOrganizationInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PriceListItemCreateNestedManyWithoutPriceListInput
@@ -444,6 +467,7 @@ export type PriceListUncheckedCreateWithoutOrganizationInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.PriceListItemUncheckedCreateNestedManyWithoutPriceListInput
@@ -484,6 +508,7 @@ export type PriceListScalarWhereInput = {
   name?: Prisma.StringFilter<"PriceList"> | string
   description?: Prisma.StringFilter<"PriceList"> | string
   isDefault?: Prisma.BoolFilter<"PriceList"> | boolean
+  deletedAt?: Prisma.DateTimeNullableFilter<"PriceList"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PriceList"> | Date | string
 }
@@ -493,6 +518,7 @@ export type PriceListCreateWithoutItemsInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPriceListsInput
@@ -504,6 +530,7 @@ export type PriceListUncheckedCreateWithoutItemsInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -529,6 +556,7 @@ export type PriceListUpdateWithoutItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPriceListsNestedInput
@@ -540,6 +568,7 @@ export type PriceListUncheckedUpdateWithoutItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -549,6 +578,7 @@ export type PriceListCreateManyOrganizationInput = {
   name: string
   description?: string
   isDefault?: boolean
+  deletedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -558,6 +588,7 @@ export type PriceListUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PriceListItemUpdateManyWithoutPriceListNestedInput
@@ -568,6 +599,7 @@ export type PriceListUncheckedUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.PriceListItemUncheckedUpdateManyWithoutPriceListNestedInput
@@ -578,6 +610,7 @@ export type PriceListUncheckedUpdateManyWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -619,6 +652,7 @@ export type PriceListSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   name?: boolean
   description?: boolean
   isDefault?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -632,6 +666,7 @@ export type PriceListSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   description?: boolean
   isDefault?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -643,6 +678,7 @@ export type PriceListSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   name?: boolean
   description?: boolean
   isDefault?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -654,11 +690,12 @@ export type PriceListSelectScalar = {
   name?: boolean
   description?: boolean
   isDefault?: boolean
+  deletedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PriceListOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "isDefault" | "createdAt" | "updatedAt", ExtArgs["result"]["priceList"]>
+export type PriceListOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "isDefault" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["priceList"]>
 export type PriceListInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   items?: boolean | Prisma.PriceList$itemsArgs<ExtArgs>
@@ -683,6 +720,7 @@ export type $PriceListPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     name: string
     description: string
     isDefault: boolean
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["priceList"]>
@@ -1115,6 +1153,7 @@ export interface PriceListFieldRefs {
   readonly name: Prisma.FieldRef<"PriceList", 'String'>
   readonly description: Prisma.FieldRef<"PriceList", 'String'>
   readonly isDefault: Prisma.FieldRef<"PriceList", 'Boolean'>
+  readonly deletedAt: Prisma.FieldRef<"PriceList", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PriceList", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PriceList", 'DateTime'>
 }

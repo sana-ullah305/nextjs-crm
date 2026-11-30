@@ -48,6 +48,7 @@ export type ActivityMinAggregateOutputType = {
   taskId: string | null
   userId: string | null
   durationMinutes: number | null
+  deletedAt: Date | null
   occurredAt: Date | null
   createdAt: Date | null
 }
@@ -66,6 +67,7 @@ export type ActivityMaxAggregateOutputType = {
   taskId: string | null
   userId: string | null
   durationMinutes: number | null
+  deletedAt: Date | null
   occurredAt: Date | null
   createdAt: Date | null
 }
@@ -84,6 +86,7 @@ export type ActivityCountAggregateOutputType = {
   taskId: number
   userId: number
   durationMinutes: number
+  deletedAt: number
   occurredAt: number
   createdAt: number
   _all: number
@@ -112,6 +115,7 @@ export type ActivityMinAggregateInputType = {
   taskId?: true
   userId?: true
   durationMinutes?: true
+  deletedAt?: true
   occurredAt?: true
   createdAt?: true
 }
@@ -130,6 +134,7 @@ export type ActivityMaxAggregateInputType = {
   taskId?: true
   userId?: true
   durationMinutes?: true
+  deletedAt?: true
   occurredAt?: true
   createdAt?: true
 }
@@ -148,6 +153,7 @@ export type ActivityCountAggregateInputType = {
   taskId?: true
   userId?: true
   durationMinutes?: true
+  deletedAt?: true
   occurredAt?: true
   createdAt?: true
   _all?: true
@@ -253,6 +259,7 @@ export type ActivityGroupByOutputType = {
   taskId: string | null
   userId: string
   durationMinutes: number | null
+  deletedAt: Date | null
   occurredAt: Date
   createdAt: Date
   _count: ActivityCountAggregateOutputType | null
@@ -294,6 +301,7 @@ export type ActivityWhereInput = {
   taskId?: Prisma.StringNullableFilter<"Activity"> | string | null
   userId?: Prisma.StringFilter<"Activity"> | string
   durationMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   occurredAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -319,6 +327,7 @@ export type ActivityOrderByWithRelationInput = {
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -347,6 +356,7 @@ export type ActivityWhereUniqueInput = Prisma.AtLeast<{
   taskId?: Prisma.StringNullableFilter<"Activity"> | string | null
   userId?: Prisma.StringFilter<"Activity"> | string
   durationMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   occurredAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -372,6 +382,7 @@ export type ActivityOrderByWithAggregationInput = {
   taskId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ActivityCountOrderByAggregateInput
@@ -398,6 +409,7 @@ export type ActivityScalarWhereWithAggregatesInput = {
   taskId?: Prisma.StringNullableWithAggregatesFilter<"Activity"> | string | null
   userId?: Prisma.StringWithAggregatesFilter<"Activity"> | string
   durationMinutes?: Prisma.IntNullableWithAggregatesFilter<"Activity"> | number | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Activity"> | Date | string | null
   occurredAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Activity"> | Date | string
 }
@@ -409,6 +421,7 @@ export type ActivityCreateInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -434,6 +447,7 @@ export type ActivityUncheckedCreateInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -445,6 +459,7 @@ export type ActivityUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -470,6 +485,7 @@ export type ActivityUncheckedUpdateInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -488,6 +504,7 @@ export type ActivityCreateManyInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -499,6 +516,7 @@ export type ActivityUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,6 +535,7 @@ export type ActivityUncheckedUpdateManyInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -545,6 +564,7 @@ export type ActivityCountOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -567,6 +587,7 @@ export type ActivityMaxOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -585,6 +606,7 @@ export type ActivityMinOrderByAggregateInput = {
   taskId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   occurredAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -902,6 +924,7 @@ export type ActivityCreateWithoutOrganizationInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   contact?: Prisma.ContactCreateNestedOneWithoutActivitiesInput
@@ -925,6 +948,7 @@ export type ActivityUncheckedCreateWithoutOrganizationInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -972,6 +996,7 @@ export type ActivityScalarWhereInput = {
   taskId?: Prisma.StringNullableFilter<"Activity"> | string | null
   userId?: Prisma.StringFilter<"Activity"> | string
   durationMinutes?: Prisma.IntNullableFilter<"Activity"> | number | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Activity"> | Date | string | null
   occurredAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"Activity"> | Date | string
 }
@@ -983,6 +1008,7 @@ export type ActivityCreateWithoutUserInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1006,6 +1032,7 @@ export type ActivityUncheckedCreateWithoutUserInput = {
   leadId?: string | null
   taskId?: string | null
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1043,6 +1070,7 @@ export type ActivityCreateWithoutCompanyInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1066,6 +1094,7 @@ export type ActivityUncheckedCreateWithoutCompanyInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1103,6 +1132,7 @@ export type ActivityCreateWithoutContactInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1126,6 +1156,7 @@ export type ActivityUncheckedCreateWithoutContactInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1163,6 +1194,7 @@ export type ActivityCreateWithoutLeadInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1186,6 +1218,7 @@ export type ActivityUncheckedCreateWithoutLeadInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1223,6 +1256,7 @@ export type ActivityCreateWithoutDealInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1246,6 +1280,7 @@ export type ActivityUncheckedCreateWithoutDealInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1283,6 +1318,7 @@ export type ActivityCreateWithoutTaskInput = {
   title: string
   description?: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutActivitiesInput
@@ -1306,6 +1342,7 @@ export type ActivityUncheckedCreateWithoutTaskInput = {
   leadId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1349,6 +1386,7 @@ export type ActivityCreateManyOrganizationInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1360,6 +1398,7 @@ export type ActivityUpdateWithoutOrganizationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   contact?: Prisma.ContactUpdateOneWithoutActivitiesNestedInput
@@ -1383,6 +1422,7 @@ export type ActivityUncheckedUpdateWithoutOrganizationInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1400,6 +1440,7 @@ export type ActivityUncheckedUpdateManyWithoutOrganizationInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1417,6 +1458,7 @@ export type ActivityCreateManyUserInput = {
   leadId?: string | null
   taskId?: string | null
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1428,6 +1470,7 @@ export type ActivityUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1451,6 +1494,7 @@ export type ActivityUncheckedUpdateWithoutUserInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1468,6 +1512,7 @@ export type ActivityUncheckedUpdateManyWithoutUserInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1485,6 +1530,7 @@ export type ActivityCreateManyCompanyInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1496,6 +1542,7 @@ export type ActivityUpdateWithoutCompanyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1519,6 +1566,7 @@ export type ActivityUncheckedUpdateWithoutCompanyInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1536,6 +1584,7 @@ export type ActivityUncheckedUpdateManyWithoutCompanyInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1553,6 +1602,7 @@ export type ActivityCreateManyContactInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1564,6 +1614,7 @@ export type ActivityUpdateWithoutContactInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1587,6 +1638,7 @@ export type ActivityUncheckedUpdateWithoutContactInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1604,6 +1656,7 @@ export type ActivityUncheckedUpdateManyWithoutContactInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1621,6 +1674,7 @@ export type ActivityCreateManyLeadInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1632,6 +1686,7 @@ export type ActivityUpdateWithoutLeadInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1655,6 +1710,7 @@ export type ActivityUncheckedUpdateWithoutLeadInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1672,6 +1728,7 @@ export type ActivityUncheckedUpdateManyWithoutLeadInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1689,6 +1746,7 @@ export type ActivityCreateManyDealInput = {
   taskId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1700,6 +1758,7 @@ export type ActivityUpdateWithoutDealInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1723,6 +1782,7 @@ export type ActivityUncheckedUpdateWithoutDealInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1740,6 +1800,7 @@ export type ActivityUncheckedUpdateManyWithoutDealInput = {
   taskId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1757,6 +1818,7 @@ export type ActivityCreateManyTaskInput = {
   leadId?: string | null
   userId: string
   durationMinutes?: number | null
+  deletedAt?: Date | string | null
   occurredAt?: Date | string
   createdAt?: Date | string
 }
@@ -1768,6 +1830,7 @@ export type ActivityUpdateWithoutTaskInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutActivitiesNestedInput
@@ -1791,6 +1854,7 @@ export type ActivityUncheckedUpdateWithoutTaskInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1808,6 +1872,7 @@ export type ActivityUncheckedUpdateManyWithoutTaskInput = {
   leadId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   occurredAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1828,6 +1893,7 @@ export type ActivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   taskId?: boolean
   userId?: boolean
   durationMinutes?: boolean
+  deletedAt?: boolean
   occurredAt?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1853,6 +1919,7 @@ export type ActivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   taskId?: boolean
   userId?: boolean
   durationMinutes?: boolean
+  deletedAt?: boolean
   occurredAt?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1878,6 +1945,7 @@ export type ActivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   taskId?: boolean
   userId?: boolean
   durationMinutes?: boolean
+  deletedAt?: boolean
   occurredAt?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1903,11 +1971,12 @@ export type ActivitySelectScalar = {
   taskId?: boolean
   userId?: boolean
   durationMinutes?: boolean
+  deletedAt?: boolean
   occurredAt?: boolean
   createdAt?: boolean
 }
 
-export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "type" | "customType" | "title" | "description" | "contactId" | "companyId" | "dealId" | "leadId" | "taskId" | "userId" | "durationMinutes" | "occurredAt" | "createdAt", ExtArgs["result"]["activity"]>
+export type ActivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "type" | "customType" | "title" | "description" | "contactId" | "companyId" | "dealId" | "leadId" | "taskId" | "userId" | "durationMinutes" | "deletedAt" | "occurredAt" | "createdAt", ExtArgs["result"]["activity"]>
 export type ActivityInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   contact?: boolean | Prisma.Activity$contactArgs<ExtArgs>
@@ -1961,6 +2030,7 @@ export type $ActivityPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     taskId: string | null
     userId: string
     durationMinutes: number | null
+    deletedAt: Date | null
     occurredAt: Date
     createdAt: Date
   }, ExtArgs["result"]["activity"]>
@@ -2406,6 +2476,7 @@ export interface ActivityFieldRefs {
   readonly taskId: Prisma.FieldRef<"Activity", 'String'>
   readonly userId: Prisma.FieldRef<"Activity", 'String'>
   readonly durationMinutes: Prisma.FieldRef<"Activity", 'Int'>
+  readonly deletedAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly occurredAt: Prisma.FieldRef<"Activity", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Activity", 'DateTime'>
 }

@@ -4852,6 +4852,7 @@ export const TaskScalarFieldEnum = {
   status: 'status',
   dueAt: 'dueAt',
   reminderAt: 'reminderAt',
+  deletedAt: 'deletedAt',
   completedAt: 'completedAt',
   recurInterval: 'recurInterval',
   recurUntil: 'recurUntil',
@@ -4880,6 +4881,7 @@ export const ActivityScalarFieldEnum = {
   taskId: 'taskId',
   userId: 'userId',
   durationMinutes: 'durationMinutes',
+  deletedAt: 'deletedAt',
   occurredAt: 'occurredAt',
   createdAt: 'createdAt'
 } as const
@@ -5180,6 +5182,7 @@ export const ProductScalarFieldEnum = {
   unitPrice: 'unitPrice',
   currency: 'currency',
   isActive: 'isActive',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -5193,6 +5196,7 @@ export const PriceListScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isDefault: 'isDefault',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

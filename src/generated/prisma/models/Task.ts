@@ -34,6 +34,7 @@ export type TaskMinAggregateOutputType = {
   status: string | null
   dueAt: Date | null
   reminderAt: Date | null
+  deletedAt: Date | null
   completedAt: Date | null
   recurInterval: string | null
   recurUntil: Date | null
@@ -55,6 +56,7 @@ export type TaskMaxAggregateOutputType = {
   status: string | null
   dueAt: Date | null
   reminderAt: Date | null
+  deletedAt: Date | null
   completedAt: Date | null
   recurInterval: string | null
   recurUntil: Date | null
@@ -76,6 +78,7 @@ export type TaskCountAggregateOutputType = {
   status: number
   dueAt: number
   reminderAt: number
+  deletedAt: number
   completedAt: number
   recurInterval: number
   recurUntil: number
@@ -99,6 +102,7 @@ export type TaskMinAggregateInputType = {
   status?: true
   dueAt?: true
   reminderAt?: true
+  deletedAt?: true
   completedAt?: true
   recurInterval?: true
   recurUntil?: true
@@ -120,6 +124,7 @@ export type TaskMaxAggregateInputType = {
   status?: true
   dueAt?: true
   reminderAt?: true
+  deletedAt?: true
   completedAt?: true
   recurInterval?: true
   recurUntil?: true
@@ -141,6 +146,7 @@ export type TaskCountAggregateInputType = {
   status?: true
   dueAt?: true
   reminderAt?: true
+  deletedAt?: true
   completedAt?: true
   recurInterval?: true
   recurUntil?: true
@@ -235,6 +241,7 @@ export type TaskGroupByOutputType = {
   status: string
   dueAt: Date | null
   reminderAt: Date | null
+  deletedAt: Date | null
   completedAt: Date | null
   recurInterval: string | null
   recurUntil: Date | null
@@ -277,6 +284,7 @@ export type TaskWhereInput = {
   status?: Prisma.StringFilter<"Task"> | string
   dueAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   reminderAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   recurInterval?: Prisma.StringNullableFilter<"Task"> | string | null
   recurUntil?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
@@ -304,6 +312,7 @@ export type TaskOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   recurInterval?: Prisma.SortOrderInput | Prisma.SortOrder
   recurUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -334,6 +343,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.StringFilter<"Task"> | string
   dueAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   reminderAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   recurInterval?: Prisma.StringNullableFilter<"Task"> | string | null
   recurUntil?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
@@ -361,6 +371,7 @@ export type TaskOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   reminderAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   recurInterval?: Prisma.SortOrderInput | Prisma.SortOrder
   recurUntil?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -388,6 +399,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   status?: Prisma.StringWithAggregatesFilter<"Task"> | string
   dueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   reminderAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
   recurInterval?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   recurUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
@@ -408,6 +420,7 @@ export type TaskCreateInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -433,6 +446,7 @@ export type TaskUncheckedCreateInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -456,6 +470,7 @@ export type TaskUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -481,6 +496,7 @@ export type TaskUncheckedUpdateInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -505,6 +521,7 @@ export type TaskCreateManyInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -525,6 +542,7 @@ export type TaskUpdateManyMutationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -544,6 +562,7 @@ export type TaskUncheckedUpdateManyInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -575,6 +594,7 @@ export type TaskCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   reminderAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   recurInterval?: Prisma.SortOrder
   recurUntil?: Prisma.SortOrder
@@ -596,6 +616,7 @@ export type TaskMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   reminderAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   recurInterval?: Prisma.SortOrder
   recurUntil?: Prisma.SortOrder
@@ -617,6 +638,7 @@ export type TaskMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
   reminderAt?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   recurInterval?: Prisma.SortOrder
   recurUntil?: Prisma.SortOrder
@@ -816,6 +838,7 @@ export type TaskCreateWithoutOrganizationInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -839,6 +862,7 @@ export type TaskUncheckedCreateWithoutOrganizationInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -892,6 +916,7 @@ export type TaskScalarWhereInput = {
   status?: Prisma.StringFilter<"Task"> | string
   dueAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   reminderAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  deletedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
   recurInterval?: Prisma.StringNullableFilter<"Task"> | string | null
   recurUntil?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
@@ -912,6 +937,7 @@ export type TaskCreateWithoutAssignedUserInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -936,6 +962,7 @@ export type TaskUncheckedCreateWithoutAssignedUserInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -968,6 +995,7 @@ export type TaskCreateWithoutCreatedByInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -992,6 +1020,7 @@ export type TaskUncheckedCreateWithoutCreatedByInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1056,6 +1085,7 @@ export type TaskCreateWithoutActivitiesInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1080,6 +1110,7 @@ export type TaskUncheckedCreateWithoutActivitiesInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1118,6 +1149,7 @@ export type TaskUpdateWithoutActivitiesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1142,6 +1174,7 @@ export type TaskUncheckedUpdateWithoutActivitiesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1164,6 +1197,7 @@ export type TaskCreateWithoutNotesInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1188,6 +1222,7 @@ export type TaskUncheckedCreateWithoutNotesInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1226,6 +1261,7 @@ export type TaskUpdateWithoutNotesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1250,6 +1286,7 @@ export type TaskUncheckedUpdateWithoutNotesInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1272,6 +1309,7 @@ export type TaskCreateWithoutRemindersInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1296,6 +1334,7 @@ export type TaskUncheckedCreateWithoutRemindersInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1334,6 +1373,7 @@ export type TaskUpdateWithoutRemindersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1358,6 +1398,7 @@ export type TaskUncheckedUpdateWithoutRemindersInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1380,6 +1421,7 @@ export type TaskCreateManyOrganizationInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1400,6 +1442,7 @@ export type TaskUpdateWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1423,6 +1466,7 @@ export type TaskUncheckedUpdateWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1446,6 +1490,7 @@ export type TaskUncheckedUpdateManyWithoutOrganizationInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1467,6 +1512,7 @@ export type TaskCreateManyAssignedUserInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1487,6 +1533,7 @@ export type TaskCreateManyCreatedByInput = {
   status?: string
   dueAt?: Date | string | null
   reminderAt?: Date | string | null
+  deletedAt?: Date | string | null
   completedAt?: Date | string | null
   recurInterval?: string | null
   recurUntil?: Date | string | null
@@ -1506,6 +1553,7 @@ export type TaskUpdateWithoutAssignedUserInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1530,6 +1578,7 @@ export type TaskUncheckedUpdateWithoutAssignedUserInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1553,6 +1602,7 @@ export type TaskUncheckedUpdateManyWithoutAssignedUserInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1572,6 +1622,7 @@ export type TaskUpdateWithoutCreatedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1596,6 +1647,7 @@ export type TaskUncheckedUpdateWithoutCreatedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1619,6 +1671,7 @@ export type TaskUncheckedUpdateManyWithoutCreatedByInput = {
   status?: Prisma.StringFieldUpdateOperationsInput | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   reminderAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recurInterval?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   recurUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1688,6 +1741,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   status?: boolean
   dueAt?: boolean
   reminderAt?: boolean
+  deletedAt?: boolean
   completedAt?: boolean
   recurInterval?: boolean
   recurUntil?: boolean
@@ -1716,6 +1770,7 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   status?: boolean
   dueAt?: boolean
   reminderAt?: boolean
+  deletedAt?: boolean
   completedAt?: boolean
   recurInterval?: boolean
   recurUntil?: boolean
@@ -1740,6 +1795,7 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   status?: boolean
   dueAt?: boolean
   reminderAt?: boolean
+  deletedAt?: boolean
   completedAt?: boolean
   recurInterval?: boolean
   recurUntil?: boolean
@@ -1764,6 +1820,7 @@ export type TaskSelectScalar = {
   status?: boolean
   dueAt?: boolean
   reminderAt?: boolean
+  deletedAt?: boolean
   completedAt?: boolean
   recurInterval?: boolean
   recurUntil?: boolean
@@ -1775,7 +1832,7 @@ export type TaskSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "title" | "description" | "type" | "priority" | "status" | "dueAt" | "reminderAt" | "completedAt" | "recurInterval" | "recurUntil" | "relatedType" | "relatedId" | "createdById" | "assignedUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "title" | "description" | "type" | "priority" | "status" | "dueAt" | "reminderAt" | "deletedAt" | "completedAt" | "recurInterval" | "recurUntil" | "relatedType" | "relatedId" | "createdById" | "assignedUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1816,6 +1873,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     status: string
     dueAt: Date | null
     reminderAt: Date | null
+    deletedAt: Date | null
     completedAt: Date | null
     recurInterval: string | null
     recurUntil: Date | null
@@ -2263,6 +2321,7 @@ export interface TaskFieldRefs {
   readonly status: Prisma.FieldRef<"Task", 'String'>
   readonly dueAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly reminderAt: Prisma.FieldRef<"Task", 'DateTime'>
+  readonly deletedAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly completedAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly recurInterval: Prisma.FieldRef<"Task", 'String'>
   readonly recurUntil: Prisma.FieldRef<"Task", 'DateTime'>

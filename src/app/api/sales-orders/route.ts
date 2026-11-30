@@ -9,8 +9,9 @@ import { writeAudit } from "@/server/audit";
 type Ctx = { params: Promise<{}> };
 
 async function resolveId(ctx: Ctx): Promise<string | null> {
-  const parts = (await ctx.params) as unknown as { id: string };
-  const segs = parts.id;
+  const params = await ctx.params;
+  const parts = params as unknown as { id?: string } | null | undefined;
+  const segs = parts?.id;
   return segs ?? null;
 }
 
