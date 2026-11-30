@@ -66,10 +66,10 @@ export default function PriceListsPage() {
     try {
       const params = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
       if (q) params.set("q", q);
-      const data = await api.get<{ priceLists: PriceList[]; total: number }>(
+      const data = await api.get<{ pricelists: PriceList[]; total: number }>(
         `/api/pricelists?${params.toString()}`
       );
-      setPriceLists(data.priceLists);
+      setPriceLists(data.pricelists);
       setTotal(data.total);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Failed to load price lists");
