@@ -79,39 +79,39 @@ export const POST = apiHandler<Ctx>(async (req, ctx) => {
     );
   }
 
-  // Verify the lead/contact/deal exists and belongs to the same organization
-  if (parsed.data.leadId) {
-    const lead = await db.lead.findFirst({
-      where: { id: parsed.data.leadId, organizationId: user.organizationId, deletedAt: null },
+  const member = await db.$transaction(async (tx) => {
+    if (parsed.data.leadId) {
+      const lead = await tx.lead.findFirst({
+        where: { id: parsed.data.leadId, organizationId: user.organizationId, deletedAt: null },
+      });
+      if (!lead) throw new ApiNotFoundError("Lead not found");
+    }
+    if (parsed.data.contactId) {
+      const contact = await tx.contact.findFirst({
+        where: { id: parsed.data.contactId, organizationId: user.organizationId, deletedAt: null },
+      });
+      if (!contact) throw new ApiNotFoundError("Contact not found");
+    }
+    if (parsed.data.dealId) {
+      const deal = await tx.deal.findFirst({
+        where: { id: parsed.data.dealId, organizationId: user.organizationId, deletedAt: null },
+      });
+      if (!deal) throw new ApiNotFoundError("Deal not found");
+    }
+    return tx.campaignMember.create({
+      data: {
+        campaignId,
+        leadId: parsed.data.leadId || null,
+        contactId: parsed.data.contactId || null,
+        dealId: parsed.data.dealId || null,
+        status: parsed.data.status,
+      },
+      include: {
+        lead: { select: { id: true, firstName: true, lastName: true, email: true } },
+        contact: { select: { id: true, firstName: true, lastName: true, email: true } },
+        deal: { select: { id: true, name: true, value: true } },
+      },
     });
-    if (!lead) throw new ApiNotFoundError("Lead not found");
-  }
-  if (parsed.data.contactId) {
-    const contact = await db.contact.findFirst({
-      where: { id: parsed.data.contactId, organizationId: user.organizationId, deletedAt: null },
-    });
-    if (!contact) throw new ApiNotFoundError("Contact not found");
-  }
-  if (parsed.data.dealId) {
-    const deal = await db.deal.findFirst({
-      where: { id: parsed.data.dealId, organizationId: user.organizationId, deletedAt: null },
-    });
-    if (!deal) throw new ApiNotFoundError("Deal not found");
-  }
-
-  const member = await db.campaignMember.create({
-    data: {
-      campaignId,
-      leadId: parsed.data.leadId || null,
-      contactId: parsed.data.contactId || null,
-      dealId: parsed.data.dealId || null,
-      status: parsed.data.status,
-    },
-    include: {
-      lead: { select: { id: true, firstName: true, lastName: true, email: true } },
-      contact: { select: { id: true, firstName: true, lastName: true, email: true } },
-      deal: { select: { id: true, name: true, value: true } },
-    },
   });
 
   await writeAudit({
