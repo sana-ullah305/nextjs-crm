@@ -51,6 +51,7 @@ let stageWonId: string;
 let stageLostId: string;
 let contactId: string;
 let companyId: string;
+let lostReasonId: string;
 
 beforeAll(async () => {
   await db.session.deleteMany();
@@ -60,6 +61,7 @@ beforeAll(async () => {
   await db.task.deleteMany();
   await db.auditLog.deleteMany();
   await db.deal.deleteMany();
+  await db.lostReason.deleteMany();
   await db.lead.deleteMany();
   await db.stage.deleteMany();
   await db.pipeline.deleteMany();
@@ -110,6 +112,11 @@ beforeAll(async () => {
     data: { organizationId: orgId, firstName: "Deal", lastName: "Contact", email: "deal@example.org", companyId },
   });
   contactId = contact.id;
+
+  const lostReason = await db.lostReason.create({
+    data: { organizationId: orgId, name: "Price", description: "Too expensive" },
+  });
+  lostReasonId = lostReason.id;
 }, 120_000);
 
 afterAll(async () => {
@@ -347,6 +354,70 @@ describe("Deals API routes", () => {
     });
     expect(activities.length).toBe(1);
     expect(activities[0].title).toContain("Deal won");
+  });
+
+  it("marks a deal as won via status-only PATCH and sets wonAt", async () => {
+    await loginAs("admin-deals@example.org");
+    const deal = await db.deal.create({
+      data: { organizationId: orgId, name: "Status Won Deal", stageId, pipelineId, contactId, ownerId: adminUserId },
+    });
+
+    const res = await dealsPatch(
+      makeRequest(`/api/deals/${deal.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        json: { status: "WON" },
+      }) as never,
+      ctx(deal.id)
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.data.status).toBe("WON");
+    expect(body.data.wonAt).not.toBeNull();
+    expect(body.data.stageId).toBe(stageWonId);
+    const activities = await db.activity.findMany({ where: { dealId: deal.id, type: "DEAL_WON" } });
+    expect(activities.length).toBe(1);
+  });
+
+  it("marks a deal as lost via status-only PATCH and saves lostReasonId + lostAt", async () => {
+    await loginAs("admin-deals@example.org");
+    const deal = await db.deal.create({
+      data: { organizationId: orgId, name: "Status Lost Deal", stageId, pipelineId, contactId, ownerId: adminUserId },
+    });
+
+    const res = await dealsPatch(
+      makeRequest(`/api/deals/${deal.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        json: { status: "LOST", lostReasonId },
+      }) as never,
+      ctx(deal.id)
+    );
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.data.status).toBe("LOST");
+    expect(body.data.lostAt).not.toBeNull();
+    expect(body.data.lostReasonId).toBe(lostReasonId);
+    expect(body.data.stageId).toBe(stageLostId);
+    const activities = await db.activity.findMany({ where: { dealId: deal.id, type: "DEAL_LOST" } });
+    expect(activities.length).toBe(1);
+  });
+
+  it("rejects status=LOST without a lostReasonId", async () => {
+    await loginAs("admin-deals@example.org");
+    const deal = await db.deal.create({
+      data: { organizationId: orgId, name: "No Reason Deal", stageId, pipelineId, contactId, ownerId: adminUserId },
+    });
+
+    const res = await dealsPatch(
+      makeRequest(`/api/deals/${deal.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        json: { status: "LOST" },
+      }) as never,
+      ctx(deal.id)
+    );
+    expect(res.status).toBe(400);
   });
 
   it("forbids non-owner from updating deal (without permission)", async () => {

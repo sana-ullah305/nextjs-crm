@@ -391,6 +391,59 @@ async function updateDeal(req: NextRequest, dealId: string) {
         userId: user.id,
       };
     }
+  } else if (body.status && body.status !== "OPEN") {
+    // Status-only transition (no explicit stageId): mark WON or LOST.
+    const now = new Date();
+    const targetType = body.status; // "WON" | "LOST"
+    const targetStage = await db.stage.findFirst({
+      where: { pipelineId: deal.pipelineId, type: targetType },
+      orderBy: { position: "asc" },
+    });
+
+    if (targetType === "LOST" && !body.lostReasonId) {
+      throw new ApiValidationError([
+        { path: ["lostReasonId"], message: "lostReasonId is required when marking a deal as lost" },
+      ]);
+    }
+
+    const isStageChange = targetStage ? deal.stageId !== targetStage.id : false;
+    const wonAt = targetType === "WON" ? deal.wonAt ?? now : null;
+    const lostAt = targetType === "LOST" ? deal.lostAt ?? now : null;
+    const actualCloseDate = deal.actualCloseDate ?? now;
+    const lostReasonId = targetType === "LOST" ? body.lostReasonId ?? null : null;
+
+    stageUpdate = {
+      status: targetType,
+      wonAt,
+      lostAt,
+      actualCloseDate,
+      ...(lostReasonId !== null ? { lostReasonId } : {}),
+      ...(targetStage
+        ? { stageId: targetStage.id, pipelineId: targetStage.pipelineId, probability: targetStage.probability }
+        : {}),
+    };
+
+    if ((isStageChange && targetStage) || !targetStage) {
+      stageHistoryData = isStageChange && targetStage
+        ? {
+            dealId: deal.id,
+            fromStageId: deal.stageId,
+            toStageId: targetStage.id,
+            userId: user.id,
+            at: now,
+            wonAtSnapshot: deal.wonAt,
+            lostAtSnapshot: deal.lostAt,
+            actualCloseDateSnapshot: deal.actualCloseDate,
+          }
+        : null;
+      activityData = {
+        organizationId: user.organizationId,
+        type: targetType === "WON" ? "DEAL_WON" : "DEAL_LOST",
+        title: targetType === "WON" ? `Deal won: ${deal.name}` : `Deal lost: ${deal.name}`,
+        dealId: deal.id,
+        userId: user.id,
+      };
+    }
   }
 
   const updated = await db.deal.update({

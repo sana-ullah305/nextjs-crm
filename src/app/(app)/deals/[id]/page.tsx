@@ -31,10 +31,12 @@ import {
 import { DealForm } from "@/components/deal-form";
 import { DealDetail } from "@/components/deal-detail";
 import { Chatter } from "@/components/chatter";
+import { useToast } from "@/components/ui/toast";
 
 export default function DealDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { success: toastSuccess, error: toastError } = useToast();
   const id = params.id;
 
   const [deal, setDeal] = useState<Deal | null>(null);
@@ -87,12 +89,15 @@ export default function DealDetailPage() {
     if (!window.confirm(`Mark "${deal.name}" as won?`)) return;
     setSubmitting(true);
     try {
-      await dealApi.move(deal.id, { stageId: wonStage.id });
+      await dealApi.update(deal.id, { status: "WON" });
       setSubmitting(false);
+      toastSuccess({ description: `Marked "${deal.name}" as won` });
       await reload();
     } catch (e) {
       setSubmitting(false);
-      setError(e instanceof ApiError ? e.message : "Failed to mark deal as won");
+      const msg = e instanceof ApiError ? e.message : "Failed to mark deal as won";
+      setError(msg);
+      toastError({ description: msg });
     }
   }
 
@@ -106,16 +111,22 @@ export default function DealDetailPage() {
     if (!lostReasonId || !lostNote.trim()) return;
     setSubmitting(true);
     try {
-      await dealApi.move(deal.id, { stageId: lostStage.id, lostReasonId });
-      await dealApi.update(deal.id, { lostReason: lostNote.trim() });
+      await dealApi.update(deal.id, {
+        status: "LOST",
+        lostReasonId,
+        ...(lostNote.trim() ? { lostReason: lostNote.trim() } : {}),
+      });
       setSubmitting(false);
       setLostOpen(false);
       setLostReasonId("");
       setLostNote("");
+      toastSuccess({ description: `Marked "${deal.name}" as lost` });
       await reload();
     } catch (e) {
       setSubmitting(false);
-      setError(e instanceof ApiError ? e.message : "Failed to mark deal as lost");
+      const msg = e instanceof ApiError ? e.message : "Failed to mark deal as lost";
+      setError(msg);
+      toastError({ description: msg });
     }
   }
 
@@ -149,15 +160,19 @@ export default function DealDetailPage() {
         ...(values.nextStep ? { nextStep: values.nextStep } : {}),
       });
       setEditOpen(false);
+      toastSuccess({ description: "Deal updated" });
       await reload();
     } catch (e) {
       setSubmitting(false);
+      let msg: string;
       if (e instanceof ApiError && Array.isArray(e.details)) {
         const details = e.details as Array<{ path: (string | number)[]; message: string }>;
-        setError(details[0] ? details[0].message : e.message);
+        msg = details[0] ? details[0].message : e.message;
       } else {
-        setError(e instanceof ApiError ? e.message : "Failed to save deal");
+        msg = e instanceof ApiError ? e.message : "Failed to save deal";
       }
+      setError(msg);
+      toastError({ description: msg });
     } finally {
       setSubmitting(false);
     }
@@ -169,11 +184,13 @@ export default function DealDetailPage() {
     try {
       await dealApi.remove(deal.id);
       setDeleteOpen(false);
-      await reload();
+      toastSuccess({ description: `Deleted "${deal.name}"` });
       void router.push("/pipeline");
     } catch (e) {
       setSubmitting(false);
-      setError(e instanceof ApiError ? e.message : "Failed to delete deal");
+      const msg = e instanceof ApiError ? e.message : "Failed to delete deal";
+      setError(msg);
+      toastError({ description: msg });
     }
   }
 
