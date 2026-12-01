@@ -17,7 +17,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  allowedDevOrigins: ["127.0.0.1", "192.168.0.101", "localhost"],
+  allowedDevOrigins: ["127.0.0.1", "192.168.0.100", "localhost"],
   async headers() {
     return [
       {

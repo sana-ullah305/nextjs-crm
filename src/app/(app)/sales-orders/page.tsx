@@ -600,6 +600,7 @@ export default function SalesOrdersPage() {
         values={formValues}
         errors={formErrors}
         submitting={submitting}
+        className="max-h-screen sm:max-w-3xl sm:h-screen sm:rounded-none sm:border-l"
         onChange={(name, value) => setFormValues((v) => ({ ...v, [name]: value }))}
         onSubmit={onSubmit}
       >

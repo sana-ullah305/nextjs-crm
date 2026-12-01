@@ -558,6 +558,7 @@ export default function QuotationsPage() {
         values={formValues}
         errors={formErrors}
         submitting={submitting}
+        className="max-h-screen sm:max-w-3xl sm:h-screen sm:rounded-none sm:border-l"
         onChange={(name, value) => {
           if (name === "dealId") applyDeal(value);
           else setFormValues((v) => ({ ...v, [name]: value }));

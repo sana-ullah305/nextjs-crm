@@ -106,6 +106,7 @@ export type EntityFormProps = {
   submitLabel?: string;
   warning?: string;
   children?: React.ReactNode;
+  className?: string;
   onChange: (name: string, value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 };
@@ -122,12 +123,13 @@ export function EntityForm({
   submitLabel = "Save",
   warning,
   children,
+  className,
   onChange,
   onSubmit,
 }: EntityFormProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className={cn("max-h-[85vh] overflow-y-auto sm:max-w-2xl", className)}>
         <form onSubmit={onSubmit} className="grid gap-4">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>

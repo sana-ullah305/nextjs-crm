@@ -652,6 +652,10 @@ main()
     console.error(e);
     process.exit(1);
   })
+  .then(async () => {
+    await additionalSeed();
+    console.log("All seeding complete!");
+  })
   .finally(() => db.$disconnect());
 
 // Additional seed data for Products, PriceLists, Quotations, SalesOrders
