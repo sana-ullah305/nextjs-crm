@@ -12,6 +12,7 @@ const ENTITY_TYPES = ["CONTACT", "COMPANY", "LEAD", "DEAL", "ACTIVITY", "NOTE", 
 const listQuerySchema = z.object({
   entityType: z.enum(ENTITY_TYPES).optional(),
   entityId: z.string().trim().max(64).optional(),
+  q: z.string().trim().max(120).optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(50),
 });
@@ -24,6 +25,7 @@ export const GET = apiHandler<Ctx>(async (req, ctx) => {
   const where: Prisma.AttachmentWhereInput = {
     organizationId: user.organizationId,
     deletedAt: null,
+    ...(q.q ? { originalName: { contains: q.q, mode: "insensitive" } } : {}),
     ...(q.entityType ? { entityType: q.entityType } : {}),
     ...(q.entityId ? { entityId: q.entityId } : {}),
   };
