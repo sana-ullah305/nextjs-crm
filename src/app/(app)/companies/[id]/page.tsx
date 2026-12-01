@@ -14,6 +14,8 @@ import { useToast } from "@/components/ui/toast";
 import { MergeDialog } from "@/components/merge-dialog";
 import { formatDateTime, timeAgo, formatFileSize } from "@/lib/format";
 import { Chatter } from "@/components/chatter";
+import { CustomFieldsSection } from "@/components/custom-fields-section";
+import { useConfirmDialog } from "@/components/ui/confirm-dialog";
 
 type Company = {
   id: string;
@@ -60,6 +62,7 @@ export default function CompanyDetailPage() {
   const [attachments, setAttachments] = useState<AttachmentItem[]>([]);
   const [notFound, setNotFound] = useState(false);
   const { success: toastSuccess, error: toastError } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const [mergeOpen, setMergeOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
@@ -119,20 +122,28 @@ export default function CompanyDetailPage() {
 
   const deleteAttachment = useCallback(
     async (attachmentId: string) => {
-      if (!window.confirm("Delete this attachment?")) return;
-      const res = await fetch(`/api/attachments/${attachmentId}`, {
-        method: "DELETE",
-        credentials: "same-origin",
+      confirm({
+        title: "Delete attachment",
+        description: "Delete this attachment? This cannot be undone.",
+        variant: "destructive",
+        confirmText: "Delete",
+        onConfirm: async () => {
+          const res = await fetch(`/api/attachments/${attachmentId}`, {
+            method: "DELETE",
+            credentials: "same-origin",
+          });
+          if (!res.ok) {
+            const payload = await res.json().catch(() => ({}));
+            setUploadError((payload as { error?: { message?: string } })?.error?.message ?? "Delete failed");
+            toastError({ description: "Delete failed" });
+            return;
+          }
+          toastSuccess({ description: "Deleted" });
+          void load();
+        },
       });
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
-        setUploadError((payload as { error?: { message?: string } })?.error?.message ?? "Delete failed");
-        return;
-      }
-      toastSuccess({ description: "Deleted" });
-      void load();
     },
-    [toastSuccess, load]
+    [confirm, toastSuccess, toastError, load]
   );
 
   useEffect(() => {
@@ -337,8 +348,10 @@ export default function CompanyDetailPage() {
           )}
         </CardContent>
       </Card>
+      <CustomFieldsSection entityType="company" entityId={id} />
       <Chatter entityType="COMPANY" entityId={id} />
       <MergeDialog open={mergeOpen} onOpenChange={setMergeOpen} sourceType="company" sourceId={id} />
+      {ConfirmDialog}
     </div>
   );
 }

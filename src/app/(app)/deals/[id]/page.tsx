@@ -32,11 +32,14 @@ import { DealForm } from "@/components/deal-form";
 import { DealDetail } from "@/components/deal-detail";
 import { Chatter } from "@/components/chatter";
 import { useToast } from "@/components/ui/toast";
+import { useConfirmDialog } from "@/components/ui/confirm-dialog";
+import { CustomFieldsSection } from "@/components/custom-fields-section";
 
 export default function DealDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { success: toastSuccess, error: toastError } = useToast();
+  const { confirm, ConfirmDialog } = useConfirmDialog();
   const id = params.id;
 
   const [deal, setDeal] = useState<Deal | null>(null);
@@ -86,19 +89,25 @@ export default function DealDetailPage() {
   async function handleMarkWon() {
     const wonStage = deal?.pipeline.stages.find((s) => s.type === "WON");
     if (!deal || !wonStage) return;
-    if (!window.confirm(`Mark "${deal.name}" as won?`)) return;
-    setSubmitting(true);
-    try {
-      await dealApi.update(deal.id, { status: "WON" });
-      setSubmitting(false);
-      toastSuccess({ description: `Marked "${deal.name}" as won` });
-      await reload();
-    } catch (e) {
-      setSubmitting(false);
-      const msg = e instanceof ApiError ? e.message : "Failed to mark deal as won";
-      setError(msg);
-      toastError({ description: msg });
-    }
+    confirm({
+      title: "Mark deal as won",
+      description: `Mark "${deal.name}" as won?`,
+      confirmText: "Mark won",
+      onConfirm: async () => {
+        setSubmitting(true);
+        try {
+          await dealApi.update(deal.id, { status: "WON" });
+          setSubmitting(false);
+          toastSuccess({ description: `Marked "${deal.name}" as won` });
+          await reload();
+        } catch (e) {
+          setSubmitting(false);
+          const msg = e instanceof ApiError ? e.message : "Failed to mark deal as won";
+          setError(msg);
+          toastError({ description: msg });
+        }
+      },
+    });
   }
 
   async function handleMarkLost() {
@@ -179,7 +188,7 @@ export default function DealDetailPage() {
   }
 
   async function handleDelete() {
-    if (!deal || !window.confirm(`Delete "${deal.name}"?`)) return;
+    if (!deal) return;
     setSubmitting(true);
     try {
       await dealApi.remove(deal.id);
@@ -322,7 +331,9 @@ export default function DealDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      <CustomFieldsSection entityType="deal" entityId={id} />
       <Chatter entityType="DEAL" entityId={id} />
+      {ConfirmDialog}
     </div>
   );
 }

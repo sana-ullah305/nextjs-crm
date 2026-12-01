@@ -38,6 +38,7 @@ import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast";
 import { formatDate, formatDateTime, formatFileSize, timeAgo } from "@/lib/format";
 import { Chatter } from "@/components/chatter";
+import { CustomFieldsSection } from "@/components/custom-fields-section";
 
 type Contact = {
   id: string;
@@ -628,6 +629,7 @@ export default function ContactDetailPage() {
 
           <MeetingsSection contactId={contact.id} />
           <CallsSection contactId={contact.id} />
+          <CustomFieldsSection entityType="contact" entityId={contact.id} />
 
           {logOpen && (
             <Card>

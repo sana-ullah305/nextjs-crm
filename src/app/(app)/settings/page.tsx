@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check, Zap } from "lucide-react";
+import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check, Zap, Pencil } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,7 @@ type TagRow = { id: string; name: string; color: string };
 type SourceRow = { id: string; name: string; description: string };
 type Pipeline = { id: string; name: string; isDefault: boolean; stages: { id: string; name: string; probability: number; type: string }[]; _count?: { deals: number } };
 type Template = { id: string; name: string; subject: string; category: string; body: string };
-type CustomField = { id: string; entityType: string; name: string; dataType: string; options: string };
+type CustomField = { id: string; entityType: string; name: string; dataType: string; options: string; isRequired?: boolean };
 type AuditRow = { id: string; action: string; entityType: string; entityId: string; ipAddress: string; createdAt: string; metadata: string };
 type EmailSettingsRow = {
   id: string;
@@ -394,6 +394,10 @@ export default function SettingsPage() {
 
   // Templates
   const [templates, setTemplates] = useState<Template[]>([]);
+  const [templateOpen, setTemplateOpen] = useState(false);
+  const [editingTemplateId, setEditingTemplateId] = useState<string | null>(null);
+  const [templateValues, setTemplateValues] = useState<Record<string, string>>({});
+  const [templateErrors, setTemplateErrors] = useState<FieldErrors>({});
   const loadTemplates = useCallback(async () => {
     const d = await api.get<{ templates: Template[] }>("/api/settings/email-templates");
     setTemplates(d.templates);
@@ -401,6 +405,46 @@ export default function SettingsPage() {
   useEffect(() => {
     if (tab === "templates") void loadTemplates().catch(() => undefined);
   }, [tab, loadTemplates]);
+
+  function openNewTemplate() {
+    setEditingTemplateId(null);
+    setTemplateValues({ name: "", subject: "", body: "", category: "GENERAL" });
+    setTemplateErrors({});
+    setTemplateOpen(true);
+  }
+
+  function openEditTemplate(t: Template) {
+    setEditingTemplateId(t.id);
+    setTemplateValues({ name: t.name, subject: t.subject, body: t.body, category: t.category || "GENERAL" });
+    setTemplateErrors({});
+    setTemplateOpen(true);
+  }
+
+  async function saveTemplate(e: React.FormEvent) {
+    e.preventDefault();
+    setTemplateErrors({});
+    const payload = {
+      name: templateValues.name,
+      subject: templateValues.subject,
+      body: templateValues.body,
+      category: templateValues.category || "GENERAL",
+    };
+    try {
+      if (editingTemplateId) {
+        await api.patch(`/api/settings/email-templates/${editingTemplateId}`, payload);
+      } else {
+        await api.post("/api/settings/email-templates", payload);
+      }
+      setTemplateOpen(false);
+      setTemplateValues({});
+      setEditingTemplateId(null);
+      await loadTemplates();
+      toastSuccess({ description: editingTemplateId ? "Template updated" : "Template created" });
+    } catch (e) {
+      setTemplateErrors(validationDetails(e));
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to save template" });
+    }
+  }
 
   async function deleteTemplate(id: string) {
     confirm({
@@ -423,7 +467,9 @@ export default function SettingsPage() {
   // Custom fields
   const [fields, setFields] = useState<CustomField[]>([]);
   const [fieldOpen, setFieldOpen] = useState(false);
+  const [editingFieldId, setEditingFieldId] = useState<string | null>(null);
   const [fieldValues, setFieldValues] = useState<Record<string, string>>({});
+  const [fieldOptions, setFieldOptions] = useState<string[]>([]);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const loadFields = useCallback(async () => {
     const d = await api.get<{ fields: CustomField[] }>("/api/settings/custom-fields");
@@ -433,33 +479,73 @@ export default function SettingsPage() {
     if (tab === "fields") void loadFields().catch(() => undefined);
   }, [tab, loadFields]);
 
-  async function createField(e: React.FormEvent) {
+  function openNewField() {
+    setEditingFieldId(null);
+    setFieldValues({ entityType: "contact", dataType: "TEXT", isRequired: "false" });
+    setFieldOptions([]);
+    setFieldErrors({});
+    setFieldOpen(true);
+  }
+
+  function openEditField(f: CustomField) {
+    setEditingFieldId(f.id);
+    setFieldValues({ entityType: f.entityType, name: f.name, dataType: f.dataType, isRequired: String((f as { isRequired?: boolean }).isRequired ?? false) });
+    let opts: string[] = [];
+    try {
+      const parsed = JSON.parse(f.options || "[]");
+      if (Array.isArray(parsed)) opts = parsed.map(String);
+    } catch {
+      opts = [];
+    }
+    setFieldOptions(opts);
+    setFieldErrors({});
+    setFieldOpen(true);
+  }
+
+  async function saveField(e: React.FormEvent) {
     e.preventDefault();
     setFieldErrors({});
+    const payload = {
+      entityType: fieldValues.entityType,
+      name: fieldValues.name,
+      dataType: fieldValues.dataType || "TEXT",
+      options: fieldValues.dataType === "SELECT" ? fieldOptions : [],
+      isRequired: fieldValues.isRequired === "true",
+    };
     try {
-      await api.post("/api/settings/custom-fields", {
-        entityType: fieldValues.entityType,
-        name: fieldValues.name,
-        dataType: fieldValues.dataType || "TEXT",
-      });
+      if (editingFieldId) {
+        await api.patch(`/api/settings/custom-fields/${editingFieldId}`, payload);
+      } else {
+        await api.post("/api/settings/custom-fields", payload);
+      }
       setFieldOpen(false);
       setFieldValues({});
+      setFieldOptions([]);
+      setEditingFieldId(null);
       await loadFields();
-      toastSuccess({ description: "Field created" });
+      toastSuccess({ description: editingFieldId ? "Field updated" : "Field created" });
     } catch (e) {
       setFieldErrors(validationDetails(e));
-      toastError({ description: e instanceof ApiError ? e.message : "Failed to create field" });
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to save field" });
     }
   }
 
   async function deleteField(id: string) {
-    try {
-      await api.delete(`/api/settings/custom-fields/${id}`);
-      toastSuccess({ description: "Field deleted" });
-      await loadFields();
-    } catch (e) {
-      toastError({ description: e instanceof ApiError ? e.message : "Delete failed" });
-    }
+    confirm({
+      title: "Delete custom field",
+      description: "Delete this field and all its stored values? This cannot be undone.",
+      variant: "destructive",
+      confirmText: "Delete",
+      onConfirm: async () => {
+        try {
+          await api.delete(`/api/settings/custom-fields/${id}`);
+          toastSuccess({ description: "Field deleted" });
+          await loadFields();
+        } catch (e) {
+          toastError({ description: e instanceof ApiError ? e.message : "Delete failed" });
+        }
+      },
+    });
   }
 
   // Sequences
@@ -1246,11 +1332,18 @@ export default function SettingsPage() {
 
       {tab === "templates" && (
         <Card>
-          <CardHeader>
-            <CardTitle>Email templates</CardTitle>
-            <CardDescription>
-              Reusable outreach copy. Delivery requires SMTP credentials (see docs/security.md for the integration point).
-            </CardDescription>
+          <CardHeader className="flex-row items-center justify-between">
+            <div>
+              <CardTitle>Email templates</CardTitle>
+              <CardDescription>
+                Reusable outreach copy. Delivery requires SMTP credentials (see docs/security.md for the integration point).
+              </CardDescription>
+            </div>
+            {canManage && (
+              <Button size="sm" onClick={openNewTemplate}>
+                <Plus className="h-4 w-4" /> New template
+              </Button>
+            )}
           </CardHeader>
           <CardContent className="grid gap-3 sm:grid-cols-2">
             {templates.map((t) => (
@@ -1259,9 +1352,14 @@ export default function SettingsPage() {
                   <p className="font-medium">{t.name}</p>
                   <Badge variant="outline">{t.category}</Badge>
                   {canManage && (
-                    <Button variant="ghost" size="icon" className="ml-auto" aria-label={`Delete ${t.name}`} onClick={() => void deleteTemplate(t.id)}>
-                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                    </Button>
+                    <div className="ml-auto flex gap-1">
+                      <Button variant="ghost" size="icon" aria-label={`Edit ${t.name}`} onClick={() => openEditTemplate(t)}>
+                        <Pencil className="h-3.5 w-3.5" />
+                      </Button>
+                      <Button variant="ghost" size="icon" aria-label={`Delete ${t.name}`} onClick={() => void deleteTemplate(t.id)}>
+                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                      </Button>
+                    </div>
                   )}
                 </div>
                 <p className="mt-1 text-sm font-medium text-muted-foreground">{t.subject}</p>
@@ -1281,7 +1379,7 @@ export default function SettingsPage() {
               <CardDescription>Extend contacts, companies, leads, and deals</CardDescription>
             </div>
             {canManage && (
-              <Button size="sm" onClick={() => setFieldOpen(true)}>
+              <Button size="sm" onClick={openNewField}>
                 <Plus className="h-4 w-4" /> New field
               </Button>
             )}
@@ -1290,12 +1388,20 @@ export default function SettingsPage() {
             {fields.map((f) => (
               <div key={f.id} className="flex items-center gap-2 rounded-md border border-border p-2.5 text-sm">
                 <Badge variant="outline">{f.entityType}</Badge>
-                <span className="flex-1">{f.name}</span>
+                <span className="flex-1">
+                  {f.name}
+                  {f.isRequired && <span className="ml-1 text-destructive">*</span>}
+                </span>
                 <Badge variant="secondary">{f.dataType}</Badge>
                 {canManage && (
-                  <Button variant="ghost" size="icon" aria-label={`Delete ${f.name}`} onClick={() => void deleteField(f.id)}>
-                    <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                  </Button>
+                  <>
+                    <Button variant="ghost" size="icon" aria-label={`Edit ${f.name}`} onClick={() => openEditField(f)}>
+                      <Pencil className="h-3.5 w-3.5" />
+                    </Button>
+                    <Button variant="ghost" size="icon" aria-label={`Delete ${f.name}`} onClick={() => void deleteField(f.id)}>
+                      <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                    </Button>
+                  </>
                 )}
               </div>
             ))}
@@ -1612,9 +1718,9 @@ export default function SettingsPage() {
 
       {fieldOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" role="dialog" aria-modal="true">
-          <Card className="w-full max-w-md p-6">
-            <h2 className="text-lg font-semibold">New custom field</h2>
-            <form onSubmit={createField} className="mt-4 space-y-3">
+          <Card className="max-h-[85vh] w-full max-w-md overflow-y-auto p-6">
+            <h2 className="text-lg font-semibold">{editingFieldId ? "Edit custom field" : "New custom field"}</h2>
+            <form onSubmit={saveField} className="mt-4 space-y-3">
               <div>
                 <Label htmlFor="cf-entity">Applies to</Label>
                 <select
@@ -1654,6 +1760,48 @@ export default function SettingsPage() {
                   <option value="SELECT">Dropdown</option>
                 </select>
               </div>
+              {fieldValues.dataType === "SELECT" && (
+                <div className="space-y-2">
+                  <Label>Options</Label>
+                  {fieldOptions.map((o, i) => (
+                    <div key={i} className="flex items-center gap-2">
+                      <Input
+                        value={o}
+                        onChange={(e) =>
+                          setFieldOptions((opts) => opts.map((x, j) => (j === i ? e.target.value : x)))
+                        }
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Remove option"
+                        onClick={() => setFieldOptions((opts) => opts.filter((_, j) => j !== i))}
+                      >
+                        <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                      </Button>
+                    </div>
+                  ))}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={fieldOptions.length >= 30}
+                    onClick={() => setFieldOptions((opts) => [...opts, ""])}
+                  >
+                    <Plus className="h-3.5 w-3.5" /> Add option
+                  </Button>
+                </div>
+              )}
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={fieldValues.isRequired === "true"}
+                  onChange={(e) => setFieldValues((v) => ({ ...v, isRequired: String(e.target.checked) }))}
+                  className="h-4 w-4 rounded border-input"
+                />
+                Required field
+              </label>
               {Object.keys(fieldErrors).length > 0 && (
                 <p className="text-xs text-destructive" role="alert">
                   {Object.values(fieldErrors)[0]}
@@ -1663,7 +1811,67 @@ export default function SettingsPage() {
                 <Button type="button" variant="outline" onClick={() => setFieldOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit">Create field</Button>
+                <Button type="submit">{editingFieldId ? "Save field" : "Create field"}</Button>
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
+      {templateOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" role="dialog" aria-modal="true">
+          <Card className="max-h-[85vh] w-full max-w-lg overflow-y-auto p-6">
+            <h2 className="text-lg font-semibold">{editingTemplateId ? "Edit email template" : "New email template"}</h2>
+            <form onSubmit={saveTemplate} className="mt-4 space-y-3">
+              <div>
+                <Label htmlFor="tpl-name">Name</Label>
+                <Input
+                  id="tpl-name"
+                  required
+                  value={templateValues.name ?? ""}
+                  onChange={(e) => setTemplateValues((v) => ({ ...v, name: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="tpl-category">Category</Label>
+                <Input
+                  id="tpl-category"
+                  value={templateValues.category ?? "GENERAL"}
+                  onChange={(e) => setTemplateValues((v) => ({ ...v, category: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="tpl-subject">Subject</Label>
+                <Input
+                  id="tpl-subject"
+                  required
+                  value={templateValues.subject ?? ""}
+                  onChange={(e) => setTemplateValues((v) => ({ ...v, subject: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="tpl-body">Body</Label>
+                <Textarea
+                  id="tpl-body"
+                  required
+                  rows={10}
+                  value={templateValues.body ?? ""}
+                  onChange={(e) => setTemplateValues((v) => ({ ...v, body: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+              {Object.keys(templateErrors).length > 0 && (
+                <p className="text-xs text-destructive" role="alert">
+                  {Object.values(templateErrors)[0]}
+                </p>
+              )}
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="outline" onClick={() => setTemplateOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit">{editingTemplateId ? "Save template" : "Create template"}</Button>
               </div>
             </form>
           </Card>

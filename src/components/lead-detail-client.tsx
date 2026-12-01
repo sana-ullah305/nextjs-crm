@@ -38,6 +38,8 @@ import { api, ApiError, validationDetails } from "@/lib/api-client";
 import { formatCurrency, formatDate, formatDateTime, timeAgo } from "@/lib/format";
 import { Chatter } from "@/components/chatter";
 import { AttachmentsSection } from "@/components/attachments-section";
+import { CustomFieldsSection } from "@/components/custom-fields-section";
+import { useToast } from "@/components/ui/toast";
 
 export type LeadDetailData = {
   id: string;
@@ -191,6 +193,7 @@ function priorityBadge(p: string): "destructive" | "warning" | "secondary" | "de
 
 export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
   const router = useRouter();
+  const { success: toastSuccess, error: toastError } = useToast();
   const [leadData, setLeadData] = useState(lead);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -307,10 +310,12 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
       });
       setEditOpen(false);
       setNotice("Lead updated");
+      toastSuccess({ description: "Lead updated" });
       await reload();
       router.refresh();
     } catch (e) {
       setFormErrors(validationDetails(e));
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to update lead" });
     } finally {
       setSubmitting(false);
     }
@@ -329,10 +334,12 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
       );
       setConvertOpen(false);
       setNotice(`Converted! Contact${result.deal ? " and new deal" : ""} created.`);
+      toastSuccess({ description: `Converted! Contact${result.deal ? " and new deal" : ""} created.` });
       await reload();
       router.refresh();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Convert failed");
+      toastError({ description: e instanceof ApiError ? e.message : "Convert failed" });
     } finally {
       setSubmitting(false);
     }
@@ -352,10 +359,12 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
       });
       setNoteBody("");
       setNotice("Note added");
+      toastSuccess({ description: "Note added" });
       await reload();
       router.refresh();
     } catch (e) {
       setNoteError(e instanceof ApiError ? e.message : "Failed to save note");
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to save note" });
     } finally {
       setSavingNote(false);
     }
@@ -377,10 +386,12 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
       setActivityDesc("");
       setActivityDuration("");
       setNotice("Activity logged");
+      toastSuccess({ description: "Activity logged" });
       await reload();
       router.refresh();
     } catch (e) {
       setError(e instanceof ApiError ? e.message : "Failed to log activity");
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to log activity" });
     } finally {
       setSubmitting(false);
     }
@@ -942,6 +953,8 @@ export default function LeadDetailClient({ lead }: { lead: LeadDetailData }) {
         recordName={fullName}
         onEnrolled={() => setNotice(`${leadData.firstName} enrolled in the sequence.`)}
       />
+
+      <CustomFieldsSection entityType="lead" entityId={leadData.id} />
 
       <Chatter entityType="LEAD" entityId={leadData.id} />
 

@@ -510,6 +510,44 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
       });
       return ok(updated);
     }
+    case "custom-fields": {
+      const user = await requireApiUserWith("settings:manage");
+      const field = await db.customField.findFirst({
+        where: { id, organizationId: user.organizationId },
+      });
+      if (!field) throw new ApiNotFoundError("Custom field not found");
+      const body = await parseBody(req, customFieldCreateSchema.partial());
+      if (body.name !== undefined) {
+        const dup = await db.customField.findFirst({
+          where: {
+            organizationId: user.organizationId,
+            entityType: body.entityType ?? field.entityType,
+            name: body.name,
+            id: { not: id },
+          },
+        });
+        if (dup) throw new ApiValidationError([{ path: ["name"], message: "Field already exists" }]);
+      }
+      const updated = await db.customField.update({
+        where: { id },
+        data: {
+          ...(body.entityType !== undefined ? { entityType: body.entityType } : {}),
+          ...(body.name !== undefined ? { name: body.name } : {}),
+          ...(body.dataType !== undefined ? { dataType: body.dataType } : {}),
+          ...(body.options !== undefined ? { options: JSON.stringify(body.options) } : {}),
+          ...(body.isRequired !== undefined ? { isRequired: body.isRequired } : {}),
+        },
+      });
+      await writeAudit({
+        organizationId: user.organizationId,
+        userId: user.id,
+        action: "CUSTOM_FIELD_UPDATE",
+        entityType: "customField",
+        entityId: id,
+        ipAddress: clientIp(req),
+      });
+      return ok(updated);
+    }
     default:
       return NextResponse.json({ error: { code: "NOT_FOUND", message: "Not found" } }, { status: 404 });
   }
