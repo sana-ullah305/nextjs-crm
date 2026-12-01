@@ -35,9 +35,7 @@ export const GET = apiHandler(async (req: NextRequest) => {
     : ({
         OR: [
           { assignedUserId: { in: teamIds } },
-          { assignedUserId: null },
           { createdById: { in: teamIds } },
-          { createdById: null },
         ],
       } as Prisma.TaskWhereInput);
 

@@ -33,7 +33,6 @@ export const GET = apiHandler(async (req: NextRequest) => {
     : ({
         OR: [
           { userId: { in: teamIds } },
-          { userId: null },
         ],
       } as Prisma.ActivityWhereInput);
 
