@@ -653,3 +653,126 @@ main()
     process.exit(1);
   })
   .finally(() => db.$disconnect());
+
+// Additional seed data for Products, PriceLists, Quotations, SalesOrders
+const additionalSeed = async () => {
+  console.log("Seeding additional entities...");
+
+  const org = await db.organization.findFirst({ where: { name: "Acme Corp" } });
+  if (!org) throw new Error("Organization not found");
+  const orgId = org.id;
+
+  const admin = await db.user.findFirst({ where: { email: "admin@acme.test" } });
+  const manager = await db.user.findFirst({ where: { email: "manager@acme.test" } });
+  const rep1 = await db.user.findFirst({ where: { email: "jamie@acme.test" } });
+  const rep2 = await db.user.findFirst({ where: { email: "riley@acme.test" } });
+  const rep3 = await db.user.findFirst({ where: { email: "casey@acme.test" } });
+
+  // Products
+  const products = await Promise.all([
+    { name: "CRM Pro License", description: "Annual professional license", sku: "CRM-PRO-001", unitPrice: 1200, currency: "USD", isActive: true },
+    { name: "CRM Enterprise", description: "Enterprise license with SSO", sku: "CRM-ENT-001", unitPrice: 3600, currency: "USD", isActive: true },
+    { name: "Onboarding Service", description: "White-glove onboarding", sku: "SVC-ONB-001", unitPrice: 2500, currency: "USD", isActive: true },
+    { name: "Data Migration", description: "Legacy data migration service", sku: "SVC-MIG-001", unitPrice: 1800, currency: "USD", isActive: true },
+    { name: "Training Package", description: "Team training (10 seats)", sku: "SVC-TRN-001", unitPrice: 900, currency: "USD", isActive: true },
+    { name: "API Integration", description: "Custom API integration", sku: "SVC-API-001", unitPrice: 3200, currency: "USD", isActive: false },
+  ].map((p) => db.product.create({ data: { organizationId: orgId, ...p } })));
+
+  // PriceLists
+  const standardList = await db.priceList.create({
+    data: { organizationId: orgId, name: "Standard Pricing", description: "Default list price", isDefault: true },
+  });
+  const enterpriseList = await db.priceList.create({
+    data: { organizationId: orgId, name: "Enterprise Discount", description: "Volume discount tier", isDefault: false },
+  });
+
+  // PriceListItems
+  await Promise.all([
+    db.priceListItem.create({ data: { priceListId: standardList.id, productId: products[0].id, price: 1200 } }),
+    db.priceListItem.create({ data: { priceListId: standardList.id, productId: products[1].id, price: 3600 } }),
+    db.priceListItem.create({ data: { priceListId: standardList.id, productId: products[2].id, price: 2500 } }),
+    db.priceListItem.create({ data: { priceListId: standardList.id, productId: products[3].id, price: 1800 } }),
+    db.priceListItem.create({ data: { priceListId: standardList.id, productId: products[4].id, price: 900 } }),
+    db.priceListItem.create({ data: { priceListId: enterpriseList.id, productId: products[0].id, price: 1000 } }),
+    db.priceListItem.create({ data: { priceListId: enterpriseList.id, productId: products[1].id, price: 3000 } }),
+    db.priceListItem.create({ data: { priceListId: enterpriseList.id, productId: products[2].id, price: 2000 } }),
+    db.priceListItem.create({ data: { priceListId: enterpriseList.id, productId: products[3].id, price: 1500 } }),
+    db.priceListItem.create({ data: { priceListId: enterpriseList.id, productId: products[4].id, price: 750 } }),
+  ]);
+
+  // Get a deal and contact for quotations/sales orders
+  const deals = await db.deal.findMany({ take: 3, where: { organizationId: orgId } });
+  const contacts = await db.contact.findMany({ take: 3, where: { organizationId: orgId } });
+  const companies = await db.company.findMany({ take: 3, where: { organizationId: orgId } });
+
+  // Quotations
+  const quotations = [];
+  for (let i = 0; i < 3; i++) {
+    const subtotal = products[i].unitPrice * (i + 2);
+    const tax = subtotal * 0.1;
+    const total = subtotal + tax;
+    const qt = await db.quotation.create({
+      data: {
+        organizationId: orgId,
+        quotationNumber: `QT-${String(i + 1).padStart(4, "0")}`,
+        dealId: deals[i]?.id,
+        contactId: contacts[i]?.id || null,
+        companyId: companies[i]?.id || null,
+        status: i === 0 ? "DRAFT" : i === 1 ? "SENT" : "ACCEPTED",
+        validUntil: new Date(Date.now() + 30 * 86400000),
+        subtotal, tax, total,
+        notes: i === 0 ? "Draft quotation" : "Follow up with client",
+      },
+    });
+    quotations.push(qt);
+    await db.quotationLineItem.create({
+      data: {
+        quotationId: qt.id,
+        productId: products[i].id,
+        name: products[i].name,
+        description: products[i].description,
+        quantity: i + 2,
+        unitPrice: products[i].unitPrice,
+        total: products[i].unitPrice * (i + 2),
+      },
+    });
+  }
+
+  // Sales Orders
+  for (let i = 0; i < 3; i++) {
+    const subtotal = products[i].unitPrice * (i + 1);
+    const tax = subtotal * 0.1;
+    const total = subtotal + tax;
+    const so = await db.salesOrder.create({
+      data: {
+        organizationId: orgId,
+        orderNumber: `SO-${String(i + 1).padStart(4, "0")}`,
+        quotationId: quotations[i]?.id,
+        dealId: deals[i]?.id,
+        contactId: contacts[i]?.id || null,
+        companyId: companies[i]?.id || null,
+        status: i === 0 ? "PENDING" : i === 1 ? "CONFIRMED" : "COMPLETED",
+        invoiceStatus: i === 0 ? "DRAFT" : i === 1 ? "PENDING" : "PAID",
+        orderDate: new Date(),
+        subtotal, tax, total,
+        shippingAddress: "100 Market Street, Suite 400",
+        notes: "Standard shipping",
+      },
+    });
+    await db.salesOrderLineItem.create({
+      data: {
+        salesOrderId: so.id,
+        productId: products[i].id,
+        name: products[i].name,
+        description: products[i].description,
+        quantity: i + 1,
+        unitPrice: products[i].unitPrice,
+        total: products[i].unitPrice * (i + 1),
+      },
+    });
+  }
+
+  console.log("Additional seeding complete!");
+};
+
+additionalSeed().catch(console.error).finally(() => db.$disconnect());
