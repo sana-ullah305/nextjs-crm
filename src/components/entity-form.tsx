@@ -143,43 +143,56 @@ export function EntityForm({
 
   const footer = (
     <>
-      <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-          Cancel
-        </Button>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Saving…" : submitLabel}
-        </Button>
-      </DialogFooter>
+      {variant === "sheet" ? (
+        <SheetFooter className="mt-auto shrink-0 border-t border-border bg-card">
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={submitting}>
+            {submitting ? "Saving…" : submitLabel}
+          </Button>
+        </SheetFooter>
+      ) : (
+        <DialogFooter>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={submitting}>
+            {submitting ? "Saving…" : submitLabel}
+          </Button>
+        </DialogFooter>
+      )}
     </>
   );
 
   if (variant === "sheet") {
     return (
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent className={cn("max-h-screen w-full sm:max-w-md", className)}>
-          <form onSubmit={onSubmit} className="flex flex-col gap-4 overflow-y-auto">
+        <SheetContent className={cn("flex h-full w-full flex-col sm:max-w-2xl", className)}>
+          <form onSubmit={onSubmit} className="flex h-full min-h-0 flex-col">
             {header}
-            {warning && (
-              <div className="flex gap-3 rounded-md border border-warning/40 bg-warning/10 p-3" role="alert">
-                <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" />
-                <p className="text-sm text-warning">{warning}</p>
+            <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">
+              {warning && (
+                <div className="mb-4 flex gap-3 rounded-md border border-warning/40 bg-warning/10 p-3" role="alert">
+                  <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" />
+                  <p className="text-sm text-warning">{warning}</p>
+                </div>
+              )}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {fields.map((f) => (
+                  <FormField
+                    key={f.name}
+                    field={f}
+                    value={values[f.name] ?? f.defaultValue?.toString() ?? ""}
+                    error={errors[f.name]}
+                    onChange={onChange}
+                  />
+                ))}
               </div>
-            )}
-            <div className="grid gap-4 sm:grid-cols-2 px-6 py-4">
-              {fields.map((f) => (
-                <FormField
-                  key={f.name}
-                  field={f}
-                  value={values[f.name] ?? f.defaultValue?.toString() ?? ""}
-                  error={errors[f.name]}
-                  onChange={onChange}
-                />
-              ))}
+              {children && <div className="mt-6">{children}</div>}
             </div>
-            {children && <div className="px-6 mt-4">{children}</div>}
+            {footer}
           </form>
-          {footer}
         </SheetContent>
       </Sheet>
     );
