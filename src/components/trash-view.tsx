@@ -17,7 +17,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { api, ApiError } from "@/lib/api-client";
 import { formatDateTime } from "@/lib/format";
 
-type TrashType = "company" | "contact" | "lead";
+type TrashType = "company" | "contact" | "lead" | "deal" | "task" | "product" | "pricelist";
 
 type TrashRow = {
   id: string;
@@ -32,6 +32,10 @@ const TYPE_NOUN: Record<TrashType, string> = {
   company: "company",
   contact: "contact",
   lead: "lead",
+  deal: "deal",
+  task: "task",
+  product: "product",
+  pricelist: "pricelist",
 };
 
 /**
