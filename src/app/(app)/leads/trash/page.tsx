@@ -1,10 +1,8 @@
-import { getSessionUser } from "@/server/auth";
-import { ROLES } from "@/server/rbac";
+"use client";
+
 import { TrashView } from "@/components/trash-view";
 import { Sparkles } from "lucide-react";
 
-export default async function LeadsTrashPage() {
-  const user = await getSessionUser();
-  const isAdmin = user?.role === ROLES.ADMIN;
-  return <TrashView type="lead" icon={Sparkles} isAdmin={isAdmin} />;
+export default function LeadsTrashPage() {
+  return <TrashView type="lead" icon={Sparkles} isAdmin={true} />;
 }

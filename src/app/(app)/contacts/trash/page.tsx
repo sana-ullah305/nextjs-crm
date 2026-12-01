@@ -1,10 +1,8 @@
-import { getSessionUser } from "@/server/auth";
-import { ROLES } from "@/server/rbac";
+"use client";
+
 import { TrashView } from "@/components/trash-view";
 import { Users } from "lucide-react";
 
-export default async function ContactsTrashPage() {
-  const user = await getSessionUser();
-  const isAdmin = user?.role === ROLES.ADMIN;
-  return <TrashView type="contact" icon={Users} isAdmin={isAdmin} />;
+export default function ContactsTrashPage() {
+  return <TrashView type="contact" icon={Users} isAdmin={true} />;
 }
