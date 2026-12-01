@@ -5,6 +5,7 @@ import {
   leadCreateSchema,
   taskCreateSchema,
   dealCreateSchema,
+  dealUpdateSchema,
 } from "@/lib/schemas";
 
 describe("loginSchema", () => {
@@ -90,5 +91,22 @@ describe("dealCreateSchema", () => {
     expect(dealCreateSchema.safeParse({ name: "D", value: 5 }).success).toBe(false);
     const r = dealCreateSchema.parse({ name: "D", stageId: "s1", value: "500" });
     expect(r.value).toBe(500);
+  });
+});
+
+describe("dealUpdateSchema", () => {
+  it("does not default value to 0 when omitted", () => {
+    const r = dealUpdateSchema.parse({ status: "WON" });
+    expect(r.value).toBeUndefined();
+  });
+
+  it("preserves value when explicitly provided", () => {
+    const r = dealUpdateSchema.parse({ status: "WON", value: 8000 });
+    expect(r.value).toBe(8000);
+  });
+
+  it("allows value=0 to be set explicitly", () => {
+    const r = dealUpdateSchema.parse({ value: 0 });
+    expect(r.value).toBe(0);
   });
 });

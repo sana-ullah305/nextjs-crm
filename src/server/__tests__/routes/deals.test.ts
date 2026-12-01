@@ -359,7 +359,7 @@ describe("Deals API routes", () => {
   it("marks a deal as won via status-only PATCH and sets wonAt", async () => {
     await loginAs("admin-deals@example.org");
     const deal = await db.deal.create({
-      data: { organizationId: orgId, name: "Status Won Deal", stageId, pipelineId, contactId, ownerId: adminUserId },
+      data: { organizationId: orgId, name: "Status Won Deal", stageId, pipelineId, contactId, ownerId: adminUserId, value: 8000 },
     });
 
     const res = await dealsPatch(
@@ -375,6 +375,7 @@ describe("Deals API routes", () => {
     expect(body.data.status).toBe("WON");
     expect(body.data.wonAt).not.toBeNull();
     expect(body.data.stageId).toBe(stageWonId);
+    expect(body.data.value).toBe(8000);
     const activities = await db.activity.findMany({ where: { dealId: deal.id, type: "DEAL_WON" } });
     expect(activities.length).toBe(1);
   });
@@ -382,7 +383,7 @@ describe("Deals API routes", () => {
   it("marks a deal as lost via status-only PATCH and saves lostReasonId + lostAt", async () => {
     await loginAs("admin-deals@example.org");
     const deal = await db.deal.create({
-      data: { organizationId: orgId, name: "Status Lost Deal", stageId, pipelineId, contactId, ownerId: adminUserId },
+      data: { organizationId: orgId, name: "Status Lost Deal", stageId, pipelineId, contactId, ownerId: adminUserId, value: 5000 },
     });
 
     const res = await dealsPatch(
@@ -399,6 +400,7 @@ describe("Deals API routes", () => {
     expect(body.data.lostAt).not.toBeNull();
     expect(body.data.lostReasonId).toBe(lostReasonId);
     expect(body.data.stageId).toBe(stageLostId);
+    expect(body.data.value).toBe(5000);
     const activities = await db.activity.findMany({ where: { dealId: deal.id, type: "DEAL_LOST" } });
     expect(activities.length).toBe(1);
   });

@@ -74,8 +74,8 @@ export const automationRuleCreateSchema = z.object({
 
 export const automationRuleUpdateSchema = automationRuleCreateSchema.partial();
 
-const emptyToUndefined = (v: string | undefined) =>
-  (v === "" || v === undefined ? undefined : v);
+const emptyToUndefined = (v: string | null | undefined) =>
+  (v === null || v === "" || v === undefined ? undefined : v);
 
 const trimToDefault = (v: string | undefined) => (v === undefined ? "" : v.trim());
 const optionalTrimmed = z
@@ -130,8 +130,8 @@ export const contactCreateSchema = z.object({
   phone,
   mobile: phone,
   title: optionalTrimmed,
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  ownerId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  ownerId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(CONTACT_STATUSES).default("ACTIVE"),
   address: optionalTrimmed,
   city: optionalTrimmed,
@@ -159,11 +159,11 @@ export const companyCreateSchema = z.object({
   city: optionalTrimmed,
   state: optionalTrimmed,
   country: optionalTrimmed,
-  ownerId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  ownerId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   summary: z.string().max(5000).optional(),
   category: optionalTrimmed,
   notes: z.string().max(5000).optional(),
-  parentId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  parentId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const companyUpdateSchema = companyCreateSchema.partial();
@@ -174,13 +174,13 @@ export const leadCreateSchema = z.object({
   email: email,
   phone,
   companyName: optionalTrimmed,
-  sourceId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  sourceId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(LEAD_STATUSES).default("NEW"),
   estimatedValue: z.coerce.number().min(0).max(100_000_000).default(0),
-  expectedCloseDate: z.string().trim().optional().transform(emptyToUndefined),
-  followUpAt: z.string().trim().optional().transform(emptyToUndefined),
+  expectedCloseDate: z.string().trim().optional().nullable().transform(emptyToUndefined),
+  followUpAt: z.string().trim().optional().nullable().transform(emptyToUndefined),
   notes: z.string().max(5000).optional().default(""),
-  assignedUserId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  assignedUserId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const leadUpdateSchema = leadCreateSchema.partial();
@@ -243,22 +243,22 @@ export const leadConvertSchema = z.object({
   dealName: z.string().trim().max(150).optional(),
   dealValue: z.coerce.number().min(0).optional(),
   pipelineId: z.string().trim().max(64).optional(),
-  expectedCloseDate: z.string().trim().optional().transform(emptyToUndefined),
+  expectedCloseDate: z.string().trim().optional().nullable().transform(emptyToUndefined),
 });
 
 export const dealCreateSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(150),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   stageId: z.string().trim().min(1, "Stage is required").max(64),
-  ownerId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  sourceId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  ownerId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  sourceId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   value: z.coerce.number().min(0).max(100_000_000).default(0),
-  expectedCloseDate: z.string().trim().optional().transform(emptyToUndefined),
+  expectedCloseDate: z.string().trim().optional().nullable().transform(emptyToUndefined),
   nextStep: optionalTrimmed,
   notes: z.string().max(5000).optional().default(""),
   tags: z.array(z.string().trim().max(32)).max(20).optional().default([]),
-  teamId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  teamId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const dealUpdateSchema = dealCreateSchema.partial().extend({
@@ -267,6 +267,7 @@ export const dealUpdateSchema = dealCreateSchema.partial().extend({
   probability: z.coerce.number().min(0).max(100).optional(),
   lostReason: z.string().max(500).optional(),
   lostReasonId: z.string().trim().max(64).optional(),
+  value: z.coerce.number().min(0).max(100_000_000).optional(),
 });
 
 export const stageMoveSchema = z.object({
@@ -280,13 +281,13 @@ export const taskCreateSchema = z.object({
   description: z.string().max(5000).optional().default(""),
   type: z.enum(TASK_TYPES).default("TODO"),
   priority: z.enum(TASK_PRIORITIES).default("MEDIUM"),
-  dueAt: z.string().trim().optional().transform(emptyToUndefined),
-  reminderAt: z.string().trim().optional().transform(emptyToUndefined),
-  recurInterval: z.enum(["daily", "weekly", "monthly"]).optional().transform(emptyToUndefined),
-  recurUntil: z.string().trim().optional().transform(emptyToUndefined),
-  relatedType: z.enum(["contact", "company", "lead", "deal"]).optional().transform(emptyToUndefined),
-  relatedId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  assignedUserId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  dueAt: z.string().trim().optional().nullable().transform(emptyToUndefined),
+  reminderAt: z.string().trim().optional().nullable().transform(emptyToUndefined),
+  recurInterval: z.enum(["daily", "weekly", "monthly"]).optional().nullable().transform(emptyToUndefined),
+  recurUntil: z.string().trim().optional().nullable().transform(emptyToUndefined),
+  relatedType: z.enum(["contact", "company", "lead", "deal"]).optional().nullable().transform(emptyToUndefined),
+  relatedId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  assignedUserId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const taskUpdateSchema = taskCreateSchema.partial().extend({
@@ -296,23 +297,23 @@ export const taskUpdateSchema = taskCreateSchema.partial().extend({
 
 export const activityCreateSchema = z.object({
   type: z.enum(ACTIVITY_TYPES),
-  customType: z.string().trim().max(60).optional().transform(emptyToUndefined),
+  customType: z.string().trim().max(60).optional().nullable().transform(emptyToUndefined),
   title: z.string().trim().min(1).max(200),
   description: z.string().max(5000).optional().default(""),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  leadId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  leadId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   durationMinutes: z.coerce.number().int().min(0).max(24 * 60).optional(),
-  occurredAt: z.string().trim().optional().transform(emptyToUndefined),
+  occurredAt: z.string().trim().optional().nullable().transform(emptyToUndefined),
 });
 
 export const noteCreateSchema = z.object({
   body: z.string().trim().min(1, "Note cannot be empty").max(5000),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  leadId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  leadId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const tagCreateSchema = z.object({
@@ -395,10 +396,10 @@ export const emailSendSchema = z.object({
   toName: z.string().trim().max(120).optional(),
   subject: z.string().trim().min(1, "Subject is required").max(200),
   body: z.string().trim().min(1, "Body is required").max(50000),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  leadId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  templateId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  leadId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  templateId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
 });
 
 export const emailSettingsSchema = z.object({
@@ -459,7 +460,7 @@ export const SALES_ORDER_STATUSES = ["PENDING", "CONFIRMED", "COMPLETED", "CANCE
 export const INVOICE_STATUSES = ["DRAFT", "PENDING", "PAID", "OVERDUE"] as const;
 
 export const quotationLineItemCreateSchema = z.object({
-  productId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  productId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   name: z.string().trim().min(1, "Name is required").max(200),
   description: z.string().max(5000).optional().default(""),
   quantity: z.coerce.number().min(0.0001).max(1_000_000).default(1),
@@ -473,11 +474,11 @@ export const quotationLineItemsReplaceSchema = z.object({
 
 export const quotationCreateSchema = z.object({
   quotationNumber: z.string().trim().min(1, "Quotation number is required").max(64),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(QUOTATION_STATUSES).default("DRAFT"),
-  validUntil: z.string().trim().optional().transform(emptyToUndefined),
+  validUntil: z.string().trim().optional().nullable().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).default(0),
   tax: z.coerce.number().min(0).max(100_000_000).default(0),
   taxRate: z.coerce.number().min(0).max(100).default(10),
@@ -488,11 +489,11 @@ export const quotationCreateSchema = z.object({
 
 export const quotationUpdateSchema = z.object({
   quotationNumber: z.string().trim().max(64).optional(),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(QUOTATION_STATUSES).optional(),
-  validUntil: z.string().trim().optional().transform(emptyToUndefined),
+  validUntil: z.string().trim().optional().nullable().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).optional(),
   tax: z.coerce.number().min(0).max(100_000_000).optional(),
   taxRate: z.coerce.number().min(0).max(100).default(10),
@@ -502,7 +503,7 @@ export const quotationUpdateSchema = z.object({
 });
 
 export const salesOrderLineItemCreateSchema = z.object({
-  productId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  productId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   name: z.string().trim().min(1, "Name is required").max(200),
   description: z.string().max(5000).optional().default(""),
   quantity: z.coerce.number().min(0.0001).max(1_000_000).default(1),
@@ -516,13 +517,13 @@ export const salesOrderLineItemsReplaceSchema = z.object({
 
 export const salesOrderCreateSchema = z.object({
   orderNumber: z.string().trim().min(1, "Order number is required").max(64),
-  quotationId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  quotationId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(SALES_ORDER_STATUSES).default("PENDING"),
   invoiceStatus: z.enum(INVOICE_STATUSES).default("DRAFT"),
-  orderDate: z.string().trim().optional().transform(emptyToUndefined),
+  orderDate: z.string().trim().optional().nullable().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).default(0),
   tax: z.coerce.number().min(0).max(100_000_000).default(0),
   taxRate: z.coerce.number().min(0).max(100).default(10),
@@ -534,13 +535,13 @@ export const salesOrderCreateSchema = z.object({
 
 export const salesOrderUpdateSchema = z.object({
   orderNumber: z.string().trim().max(64).optional(),
-  quotationId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  companyId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  quotationId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  companyId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(SALES_ORDER_STATUSES).optional(),
   invoiceStatus: z.enum(INVOICE_STATUSES).optional(),
-  orderDate: z.string().trim().optional().transform(emptyToUndefined),
+  orderDate: z.string().trim().optional().nullable().transform(emptyToUndefined),
   subtotal: z.coerce.number().min(0).max(100_000_000).optional(),
   tax: z.coerce.number().min(0).max(100_000_000).optional(),
   taxRate: z.coerce.number().min(0).max(100).default(10),
@@ -553,7 +554,7 @@ export const meetingCreateSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
   description: z.string().max(5000).optional().default(""),
   startTime: z.string().trim().min(1, "Start time is required"),
-  endTime: z.string().trim().optional().transform(emptyToUndefined),
+  endTime: z.string().trim().optional().nullable().transform(emptyToUndefined),
   location: optionalTrimmed,
   meetingUrl: optionalTrimmed,
   status: z.enum(MEETING_STATUSES).default("SCHEDULED"),
@@ -566,8 +567,8 @@ export const meetingCreateSchema = z.object({
 export const meetingUpdateSchema = meetingCreateSchema.partial();
 
 export const meetingAttendeeCreateSchema = z.object({
-  userId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  userId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(MEETING_ATTENDEE_STATUSES).default("INVITED"),
 });
 
@@ -577,15 +578,15 @@ export const meetingAttendeeUpdateSchema = z.object({
 
 export const callCreateSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(200),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  leadId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  leadId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   direction: z.enum(CALL_DIRECTIONS).default("OUTBOUND"),
   duration: z.coerce.number().int().min(0).max(24 * 60 * 60).default(0),
   outcome: optionalTrimmed,
   recordingUrl: optionalTrimmed,
   notes: z.string().max(5000).optional().default(""),
-  calledAt: z.string().trim().optional().transform(emptyToUndefined),
+  calledAt: z.string().trim().optional().nullable().transform(emptyToUndefined),
 });
 
 export const callUpdateSchema = callCreateSchema.partial();
@@ -605,7 +606,7 @@ export type StageUpdateInput = z.infer<typeof stageUpdateSchema>;
 export const productCreateSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(150),
   description: z.string().max(5000).optional().default(""),
-  sku: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  sku: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   unitPrice: z.coerce.number().min(0).max(100_000_000),
   currency: z.string().trim().length(3).default("USD"),
   isActive: z.boolean().default(true),
@@ -632,7 +633,7 @@ export const priceListItemsReplaceSchema = z.object({
 });
 
 export const dealLineItemCreateSchema = z.object({
-  productId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  productId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   name: z.string().trim().min(1, "Name is required").max(200),
   description: z.string().max(5000).optional().default(""),
   quantity: z.coerce.number().min(0.0001).max(1_000_000).default(1),
@@ -670,7 +671,7 @@ export type TeamMemberUpdateInput = z.infer<typeof teamMemberUpdateSchema>;
 export const CAMPAIGN_STATUSES = ["PLANNING", "ACTIVE", "COMPLETED", "ON_HOLD"] as const;
 export const CAMPAIGN_MEMBER_STATUSES = ["ADDED", "ENGAGED", "CONVERTED", "LOST"] as const;
 
-const optionalDate = z.string().trim().optional().transform(emptyToUndefined);
+const optionalDate = z.string().trim().optional().nullable().transform(emptyToUndefined);
 
 export const campaignCreateSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(150),
@@ -693,9 +694,9 @@ export const campaignListQuerySchema = z.object({
 });
 
 export const campaignMemberCreateSchema = z.object({
-  leadId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  contactId: z.string().trim().max(64).optional().transform(emptyToUndefined),
-  dealId: z.string().trim().max(64).optional().transform(emptyToUndefined),
+  leadId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  contactId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
+  dealId: z.string().trim().max(64).optional().nullable().transform(emptyToUndefined),
   status: z.enum(CAMPAIGN_MEMBER_STATUSES).default("ADDED"),
 }).refine((v) => Number(Boolean(v.leadId)) + Number(Boolean(v.contactId)) + Number(Boolean(v.dealId)) === 1, {
   message: "Provide exactly one of leadId, contactId, or dealId",

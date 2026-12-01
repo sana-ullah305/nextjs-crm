@@ -562,6 +562,71 @@ async function main() {
     ],
   });
 
+
+  // Seed inbound emails so the inbox has data
+  const firstContact = contacts[0]!;
+  const secondContact = contacts[1]!;
+  const firstLead = leads[0]!;
+  await db.inboundEmail.createMany({
+    data: [
+      {
+        organizationId: org.id,
+        fromEmail: "elena.vasquez@globex.example",
+        fromName: "Elena Vasquez",
+        subject: "Re: Following up on our conversation",
+        body: "Hi Avery, thanks for reaching out. I am interested in learning more about your platform. Can we schedule a call next week?",
+        messageId: "<msg-001@globex.example>",
+        contactId: firstContact.id,
+        status: "UNREAD",
+        receivedAt: daysAgo(1),
+      },
+      {
+        organizationId: org.id,
+        fromEmail: "marcus.webb@initech.example",
+        fromName: "Marcus Webb",
+        subject: "Re: Your proposal from Acme Corp",
+        body: "Hi Morgan, we have reviewed the proposal and look good. Let's proceed with the next steps.",
+        messageId: "<msg-002@initech.example>",
+        contactId: secondContact.id,
+        status: "READ",
+        receivedAt: daysAgo(2),
+      },
+      {
+        organizationId: org.id,
+        fromEmail: "priya.nair@umbrella.example",
+        fromName: "Priya Nair",
+        subject: "Re: Pricing email sent",
+        body: "Hi Jamie, the pricing looks reasonable but we need to discuss the implementation timeline before signing.",
+        messageId: "<msg-003@umbrella.example>",
+        leadId: firstLead.id,
+        status: "UNREAD",
+        receivedAt: daysAgo(3),
+      },
+      {
+        organizationId: org.id,
+        fromEmail: "tobias.lindqvist@hooli.example",
+        fromName: "Tobias Lindqvist",
+        subject: "No longer interested",
+        body: "Hi Riley, we have decided to go with a different vendor at this time. Thank you for your time.",
+        messageId: "<msg-004@hooli.example>",
+        contactId: contacts[3]!.id,
+        status: "IGNORED",
+        receivedAt: daysAgo(5),
+      },
+      {
+        organizationId: org.id,
+        fromEmail: "sofia.rossi@soylent.example",
+        fromName: "Sofia Rossi",
+        subject: "Re: Discovery call completed",
+        body: "Hi Casey, great demo yesterday. I will share this with my team and get back to you by end of week.",
+        messageId: "<msg-005@soylent.example>",
+        contactId: contacts[4]!.id,
+        status: "UNREAD",
+        receivedAt: daysAgo(7),
+      },
+    ],
+  });
+
   const counts = {
     users: await db.user.count(),
     companies: await db.company.count(),
@@ -571,6 +636,7 @@ async function main() {
     deals: await db.deal.count(),
     tasks: await db.task.count(),
     activities: await db.activity.count(),
+    inboundEmails: await db.inboundEmail.count(),
   };
   console.log("Seed complete:", counts);
   console.log("Dev accounts (password: password123):");
