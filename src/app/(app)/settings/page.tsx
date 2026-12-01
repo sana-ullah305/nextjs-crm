@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check, Zap, Pencil } from "lucide-react";
+import { Bell, Building2, FlaskConical, KanbanSquare, KeyRound, Mail, Network, Plus, Repeat, ScrollText, Tag, Trash2, UserPlus, Users, Copy, Check, Zap, Pencil } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -60,6 +60,25 @@ type ApiKeyRow = {
   revokedAt: string | null;
   createdAt: string;
 };
+type TeamMemberRow = {
+  id: string;
+  teamId: string;
+  userId: string;
+  role: string;
+  createdAt: string;
+  user: { id: string; name: string; email: string; role: string; avatarColor: string; isActive: boolean };
+};
+type TeamRow = {
+  id: string;
+  organizationId: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+  _count?: { members: number };
+  members: TeamMemberRow[];
+};
+type TeamUserOption = { id: string; name: string; email: string; avatarColor: string; role: string };
 
 let stepKeyCounter = 0;
 function nextStepKey(): string {
@@ -114,13 +133,14 @@ function ToggleRow({
   );
 }
 
-const TABS = ["organization", "email", "users", "pipelines", "tags", "sources", "templates", "fields", "sequences", "apikeys", "notifications", "audit", "automation"] as const;
+const TABS = ["organization", "email", "users", "salesTeams", "pipelines", "tags", "sources", "templates", "fields", "sequences", "apikeys", "notifications", "audit", "automation"] as const;
 type Tab = (typeof TABS)[number];
 
 const TAB_META: Record<Tab, { label: string; icon: React.ComponentType<{ className?: string }> }> = {
   organization: { label: "Organization", icon: Building2 },
   email: { label: "Email (SMTP)", icon: Mail },
   users: { label: "Users", icon: Users },
+  salesTeams: { label: "Sales teams", icon: Network },
   pipelines: { label: "Pipelines", icon: KanbanSquare },
   tags: { label: "Tags", icon: Tag },
   sources: { label: "Lead sources", icon: FlaskConical },
@@ -987,6 +1007,132 @@ export default function SettingsPage() {
     });
   }
 
+  // Sales teams
+  const [teams, setTeams] = useState<TeamRow[]>([]);
+  const [teamFormOpen, setTeamFormOpen] = useState(false);
+  const [editingTeamId, setEditingTeamId] = useState<string | null>(null);
+  const [teamValues, setTeamValues] = useState<{ name: string; description: string }>({ name: "", description: "" });
+  const [teamErrors, setTeamErrors] = useState<FieldErrors>({});
+  const [teamSubmitting, setTeamSubmitting] = useState(false);
+  const [expandedTeamId, setExpandedTeamId] = useState<string | null>(null);
+  const [teamUsers, setTeamUsers] = useState<TeamUserOption[]>([]);
+  const [memberUserId, setMemberUserId] = useState("");
+  const [memberRole, setMemberRole] = useState("MEMBER");
+  const [memberSubmitting, setMemberSubmitting] = useState(false);
+
+  const loadTeams = useCallback(async () => {
+    const d = await api.get<{ teams: TeamRow[] }>("/api/settings/sales-teams");
+    setTeams(d.teams);
+  }, []);
+  useEffect(() => {
+    if (tab === "salesTeams") {
+      void loadTeams().catch(() => undefined);
+      void api.get<{ users: TeamUserOption[] }>("/api/users").then((d) => setTeamUsers(d.users)).catch(() => undefined);
+    }
+  }, [tab, loadTeams]);
+
+  function openNewTeam() {
+    setEditingTeamId(null);
+    setTeamValues({ name: "", description: "" });
+    setTeamErrors({});
+    setTeamFormOpen(true);
+  }
+
+  function openEditTeam(t: TeamRow) {
+    setEditingTeamId(t.id);
+    setTeamValues({ name: t.name, description: t.description ?? "" });
+    setTeamErrors({});
+    setTeamFormOpen(true);
+  }
+
+  async function saveTeam(e: React.FormEvent) {
+    e.preventDefault();
+    setTeamSubmitting(true);
+    setTeamErrors({});
+    try {
+      if (editingTeamId) {
+        await api.patch(`/api/settings/sales-teams/${editingTeamId}`, teamValues);
+      } else {
+        await api.post("/api/settings/sales-teams", teamValues);
+      }
+      setTeamFormOpen(false);
+      setTeamValues({ name: "", description: "" });
+      await loadTeams();
+      toastSuccess({ description: editingTeamId ? "Team updated" : "Team created" });
+    } catch (e) {
+      setTeamErrors(validationDetails(e));
+      toastError({ description: e instanceof ApiError ? e.message : "Save failed" });
+    } finally {
+      setTeamSubmitting(false);
+    }
+  }
+
+  function deleteTeam(t: TeamRow) {
+    confirm({
+      title: "Delete team",
+      description: `Delete "${t.name}"? All ${t._count?.members ?? t.members.length} membership(s) will be removed. This cannot be undone.`,
+      variant: "destructive",
+      confirmText: "Delete",
+      onConfirm: async () => {
+        try {
+          await api.delete(`/api/settings/sales-teams/${t.id}`);
+          if (expandedTeamId === t.id) setExpandedTeamId(null);
+          await loadTeams();
+          toastSuccess({ description: "Team deleted" });
+        } catch (e) {
+          toastError({ description: e instanceof ApiError ? e.message : "Delete failed" });
+        }
+      },
+    });
+  }
+
+  async function addMember(teamId: string) {
+    if (!memberUserId) {
+      toastError({ description: "Select a user to add" });
+      return;
+    }
+    setMemberSubmitting(true);
+    try {
+      await api.post(`/api/settings/sales-teams/${teamId}/members`, { userId: memberUserId, role: memberRole });
+      setMemberUserId("");
+      setMemberRole("MEMBER");
+      await loadTeams();
+      toastSuccess({ description: "Member added" });
+    } catch (e) {
+      toastError({ description: e instanceof ApiError ? e.message : "Failed to add member" });
+    } finally {
+      setMemberSubmitting(false);
+    }
+  }
+
+  async function changeMemberRole(teamId: string, memberId: string, role: string) {
+    try {
+      await api.patch(`/api/settings/sales-teams/${teamId}/members/${memberId}`, { role });
+      await loadTeams();
+      toastSuccess({ description: `Role changed to ${role}` });
+    } catch (e) {
+      toastError({ description: e instanceof ApiError ? e.message : "Role change failed" });
+    }
+  }
+
+  function removeMember(teamId: string, m: TeamMemberRow) {
+    confirm({
+      title: "Remove member",
+      description: `Remove ${m.user.name} from this team?`,
+      variant: "destructive",
+      confirmText: "Remove",
+      onConfirm: async () => {
+        try {
+          await api.delete(`/api/settings/sales-teams/${teamId}/members/${m.id}`);
+          await loadTeams();
+          toastSuccess({ description: `${m.user.name} removed` });
+        } catch (e) {
+          toastError({ description: e instanceof ApiError ? e.message : "Remove failed" });
+        }
+      },
+    });
+  }
+
   const isAdmin = me?.role === "ADMIN";
   const canManage = isAdmin || me?.role === "MANAGER";
 
@@ -1016,7 +1162,7 @@ export default function SettingsPage() {
       </div>
 
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Settings sections">
-        {TABS.filter((t) => t !== "audit" || isAdmin || me?.role === "MANAGER").map((t) => {
+        {TABS.filter((t) => (t !== "audit" || canManage) && (t !== "salesTeams" || canManage)).map((t) => {
           const Icon = TAB_META[t].icon;
           return (
             <button
@@ -1212,6 +1358,167 @@ export default function SettingsPage() {
                 )}
               </div>
             ))}
+          </CardContent>
+        </Card>
+      )}
+
+      {tab === "salesTeams" && (
+        <Card>
+          <CardHeader className="flex-row items-center justify-between">
+            <div>
+              <CardTitle>Sales teams</CardTitle>
+              <CardDescription>
+                Group sales reps into teams. Teammates can see each other's leads.
+              </CardDescription>
+            </div>
+            <Button size="sm" onClick={openNewTeam}>
+              <Plus className="h-4 w-4" /> Create team
+            </Button>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {teams.length === 0 ? (
+              <EmptyState
+                icon={Network}
+                title="No sales teams yet"
+                description="Create a team to group reps and share lead visibility."
+                action={
+                  <Button size="sm" onClick={openNewTeam}>
+                    <Plus className="h-4 w-4" /> Create team
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="space-y-2">
+                {teams.map((t) => {
+                  const lead = t.members.find((m) => m.role === "LEAD");
+                  const expanded = expandedTeamId === t.id;
+                  const memberIds = new Set(t.members.map((m) => m.userId));
+                  const available = teamUsers.filter((u) => !memberIds.has(u.id));
+                  return (
+                    <div key={t.id} className="rounded-md border border-border">
+                      <div className="flex flex-wrap items-center gap-3 p-3">
+                        <button
+                          type="button"
+                          onClick={() => setExpandedTeamId(expanded ? null : t.id)}
+                          className="min-w-0 flex-1 text-left"
+                          aria-expanded={expanded}
+                        >
+                          <p className="flex items-center gap-2 text-sm font-medium">
+                            <Network className="h-4 w-4 text-muted-foreground" />
+                            {t.name}
+                          </p>
+                          <p className="truncate text-xs text-muted-foreground">
+                            {t.description || "No description"}
+                          </p>
+                        </button>
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          <span className="inline-flex items-center gap-1">
+                            <Users className="h-3.5 w-3.5" />
+                            {t._count?.members ?? t.members.length} member{(t._count?.members ?? t.members.length) === 1 ? "" : "s"}
+                          </span>
+                          {lead ? (
+                            <span className="inline-flex items-center gap-1">
+                              <Avatar name={lead.user.name} color={lead.user.avatarColor} size="sm" />
+                              <span className="text-foreground">{lead.user.name}</span>
+                              <Badge variant="success">Lead</Badge>
+                            </span>
+                          ) : (
+                            <Badge variant="secondary">No lead</Badge>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Button variant="outline" size="sm" onClick={() => openEditTeam(t)}>
+                            <Pencil className="h-3.5 w-3.5" /> Edit
+                          </Button>
+                          <Button variant="destructive" size="sm" onClick={() => deleteTeam(t)}>
+                            <Trash2 className="h-3.5 w-3.5" /> Delete
+                          </Button>
+                        </div>
+                      </div>
+                      {expanded && (
+                        <div className="border-t border-border p-3">
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void addMember(t.id);
+                            }}
+                            className="mb-3 flex flex-wrap items-end gap-2"
+                          >
+                            <div className="grid flex-1 gap-1">
+                              <Label htmlFor={`member-user-${t.id}`} className="text-xs">User</Label>
+                              <select
+                                id={`member-user-${t.id}`}
+                                value={memberUserId}
+                                onChange={(e) => setMemberUserId(e.target.value)}
+                                className="flex h-9 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                              >
+                                <option value="">Select a user…</option>
+                                {available.map((u) => (
+                                  <option key={u.id} value={u.id}>
+                                    {u.name} ({u.email})
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div className="grid gap-1">
+                              <Label htmlFor={`member-role-${t.id}`} className="text-xs">Role</Label>
+                              <select
+                                id={`member-role-${t.id}`}
+                                value={memberRole}
+                                onChange={(e) => setMemberRole(e.target.value)}
+                                className="flex h-9 w-full rounded-md border border-input bg-card px-3 py-2 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                              >
+                                <option value="MEMBER">Member</option>
+                                <option value="LEAD">Lead</option>
+                              </select>
+                            </div>
+                            <Button type="submit" size="sm" disabled={memberSubmitting || available.length === 0}>
+                              <UserPlus className="h-3.5 w-3.5" /> Add member
+                            </Button>
+                          </form>
+                          {t.members.length === 0 ? (
+                            <p className="py-2 text-center text-xs text-muted-foreground">
+                              No members yet. Add a user above.
+                            </p>
+                          ) : (
+                            <div className="space-y-1">
+                              {t.members.map((m) => (
+                                <div
+                                  key={m.id}
+                                  className="flex flex-wrap items-center gap-3 rounded-md border border-border px-3 py-2"
+                                >
+                                  <Avatar name={m.user.name} color={m.user.avatarColor} size="sm" />
+                                  <div className="min-w-0 flex-1">
+                                    <p className="truncate text-sm font-medium">{m.user.name}</p>
+                                    <p className="truncate text-xs text-muted-foreground">{m.user.email}</p>
+                                  </div>
+                                  <select
+                                    value={m.role}
+                                    onChange={(e) => void changeMemberRole(t.id, m.id, e.target.value)}
+                                    aria-label={`Role for ${m.user.name}`}
+                                    className="h-8 rounded-md border border-input bg-card px-2 text-xs shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                                  >
+                                    <option value="MEMBER">Member</option>
+                                    <option value="LEAD">Lead</option>
+                                  </select>
+                                  <Button
+                                    variant="destructive"
+                                    size="sm"
+                                    onClick={() => removeMember(t.id, m)}
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" /> Remove
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}
@@ -1979,6 +2286,55 @@ export default function SettingsPage() {
               <div className="flex justify-end gap-2 pt-2">
                 <Button type="button" variant="outline" onClick={() => setSeqFormOpen(false)}>Cancel</Button>
                 <Button type="submit" disabled={seqSubmitting}>{seqSubmitting ? "Creating…" : "Create sequence"}</Button>
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
+
+      {teamFormOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" role="dialog" aria-modal="true">
+          <Card className="w-full max-w-md p-6">
+            <h2 className="text-lg font-semibold">{editingTeamId ? "Edit team" : "Create team"}</h2>
+            <form onSubmit={saveTeam} className="mt-4 space-y-3">
+              <div className="grid gap-1.5">
+                <Label htmlFor="team-name">Name</Label>
+                <Input
+                  id="team-name"
+                  required
+                  maxLength={100}
+                  value={teamValues.name}
+                  onChange={(e) => setTeamValues((v) => ({ ...v, name: e.target.value }))}
+                />
+                {teamErrors["name"] && (
+                  <p className="text-xs text-destructive" role="alert">{teamErrors["name"]}</p>
+                )}
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="team-description">Description</Label>
+                <Textarea
+                  id="team-description"
+                  rows={3}
+                  maxLength={1000}
+                  value={teamValues.description}
+                  onChange={(e) => setTeamValues((v) => ({ ...v, description: e.target.value }))}
+                />
+                {teamErrors["description"] && (
+                  <p className="text-xs text-destructive" role="alert">{teamErrors["description"]}</p>
+                )}
+              </div>
+              {Object.keys(teamErrors).length > 0 && !teamErrors["name"] && !teamErrors["description"] && (
+                <p className="text-xs text-destructive" role="alert">
+                  {Object.values(teamErrors)[0]}
+                </p>
+              )}
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="outline" onClick={() => setTeamFormOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={teamSubmitting}>
+                  {teamSubmitting ? "Saving…" : "Save team"}
+                </Button>
               </div>
             </form>
           </Card>

@@ -428,6 +428,10 @@ export const teamMemberAddSchema = z.object({
   role: z.enum(TEAM_ROLES).default("MEMBER"),
 });
 
+export const teamMemberUpdateSchema = z.object({
+  role: z.enum(TEAM_ROLES),
+});
+
 export const searchQuerySchema = z.object({
   q: z.string().trim().min(2, "Search term must be at least 2 characters").max(120),
   limit: z.coerce.number().int().min(1).max(10).default(5),
@@ -661,6 +665,7 @@ export type SalesOrderUpdateInput = z.infer<typeof salesOrderUpdateSchema>;
 export type TeamCreateInput = z.infer<typeof teamCreateSchema>;
 export type TeamUpdateInput = z.infer<typeof teamUpdateSchema>;
 export type TeamMemberAddInput = z.infer<typeof teamMemberAddSchema>;
+export type TeamMemberUpdateInput = z.infer<typeof teamMemberUpdateSchema>;
 
 export const CAMPAIGN_STATUSES = ["PLANNING", "ACTIVE", "COMPLETED", "ON_HOLD"] as const;
 export const CAMPAIGN_MEMBER_STATUSES = ["ADDED", "ENGAGED", "CONVERTED", "LOST"] as const;
