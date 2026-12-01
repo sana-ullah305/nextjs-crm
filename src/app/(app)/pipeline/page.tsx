@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Download, KanbanSquare, Plus, Settings2 } from "lucide-react";
+import { Download, KanbanSquare, Plus, Settings2, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -257,9 +258,10 @@ export default function PipelinePage() {
           >
             <Download className="h-4 w-4" /> Export CSV
           </a>
-          <Button size="sm" onClick={() => setFormOpen(true)}>
-            <Plus className="h-4 w-4" /> New deal
-          </Button>
+          <div className="flex gap-2">
+            <Link href="/deals/trash"><Button variant="outline" size="sm"><Trash2 className="h-4 w-4" /> Trash</Button></Link>
+            <Button size="sm" onClick={() => setFormOpen(true)}><Plus className="h-4 w-4" /> New deal</Button>
+          </div>
         </div>
       </div>
 

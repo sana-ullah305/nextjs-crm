@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Tag, Plus, Search, Pencil, Trash2, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -217,9 +218,10 @@ export default function PriceListsPage() {
           <h1 className="text-2xl font-bold">Price Lists</h1>
           <p className="text-sm text-muted-foreground">{total} price lists</p>
         </div>
-        <Button size="sm" onClick={openCreate}>
-          <Plus className="h-4 w-4" /> New price list
-        </Button>
+        <div className="flex gap-2">
+          <Link href="/pricelists/trash"><Button variant="outline" size="sm"><Tag className="h-4 w-4" /> Trash</Button></Link>
+          <Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> New price list</Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -255,9 +257,10 @@ export default function PriceListsPage() {
             description={q ? "Try a different search." : "Create a price list to associate product pricing."}
             action={
               !q ? (
-                <Button size="sm" onClick={openCreate}>
-                  <Plus className="h-4 w-4" /> New price list
-                </Button>
+                <div className="flex gap-2">
+                  <Link href="/pricelists/trash"><Button variant="outline" size="sm"><Tag className="h-4 w-4" /> Trash</Button></Link>
+                  <Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> New price list</Button>
+                </div>
               ) : undefined
             }
           />

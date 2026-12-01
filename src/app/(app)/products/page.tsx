@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Package, Plus, Search, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -168,9 +169,10 @@ export default function ProductsPage() {
           <h1 className="text-2xl font-bold">Products</h1>
           <p className="text-sm text-muted-foreground">{total} products</p>
         </div>
-        <Button size="sm" onClick={openCreate}>
-          <Plus className="h-4 w-4" /> Add Product
-        </Button>
+        <div className="flex gap-2">
+          <Link href="/products/trash"><Button variant="outline" size="sm"><Trash2 className="h-4 w-4" /> Trash</Button></Link>
+          <Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> Add Product</Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -219,9 +221,10 @@ export default function ProductsPage() {
             description={q || isActive ? "Try a different search or clear filters." : "Add your first product to start building quotations."}
             action={
               !q && !isActive ? (
-                <Button size="sm" onClick={openCreate}>
-                  <Plus className="h-4 w-4" /> Add Product
-                </Button>
+                <div className="flex gap-2">
+                  <Link href="/products/trash"><Button variant="outline" size="sm"><Trash2 className="h-4 w-4" /> Trash</Button></Link>
+                  <Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> Add Product</Button>
+                </div>
               ) : undefined
             }
           />
