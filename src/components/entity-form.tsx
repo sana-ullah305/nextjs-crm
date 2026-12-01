@@ -1,14 +1,8 @@
 import { cn } from "@/lib/cn";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -94,6 +88,8 @@ export function FormField({
   );
 }
 
+export type EntityFormVariant = "dialog" | "sheet";
+
 export type EntityFormProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -107,6 +103,7 @@ export type EntityFormProps = {
   warning?: string;
   children?: React.ReactNode;
   className?: string;
+  variant?: EntityFormVariant;
   onChange: (name: string, value: string) => void;
   onSubmit: (e: React.FormEvent) => void;
 };
@@ -124,17 +121,75 @@ export function EntityForm({
   warning,
   children,
   className,
+  variant = "sheet",
   onChange,
   onSubmit,
 }: EntityFormProps) {
+  const header = (
+    <>
+      {variant === "sheet" ? (
+        <SheetHeader>
+          <SheetTitle>{title}</SheetTitle>
+          {description && <SheetDescription>{description}</SheetDescription>}
+        </SheetHeader>
+      ) : (
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          {description && <DialogDescription>{description}</DialogDescription>}
+        </DialogHeader>
+      )}
+    </>
+  );
+
+  const footer = (
+    <>
+      <DialogFooter>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          Cancel
+        </Button>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? "Saving…" : submitLabel}
+        </Button>
+      </DialogFooter>
+    </>
+  );
+
+  if (variant === "sheet") {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent className={cn("max-h-screen w-full sm:max-w-md", className)}>
+          <form onSubmit={onSubmit} className="flex flex-col gap-4 overflow-y-auto">
+            {header}
+            {warning && (
+              <div className="flex gap-3 rounded-md border border-warning/40 bg-warning/10 p-3" role="alert">
+                <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" />
+                <p className="text-sm text-warning">{warning}</p>
+              </div>
+            )}
+            <div className="grid gap-4 sm:grid-cols-2 px-6 py-4">
+              {fields.map((f) => (
+                <FormField
+                  key={f.name}
+                  field={f}
+                  value={values[f.name] ?? f.defaultValue?.toString() ?? ""}
+                  error={errors[f.name]}
+                  onChange={onChange}
+                />
+              ))}
+            </div>
+            {children && <div className="px-6 mt-4">{children}</div>}
+          </form>
+          {footer}
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className={cn("max-h-[85vh] overflow-y-auto sm:max-w-2xl", className)}>
         <form onSubmit={onSubmit} className="grid gap-4">
-          <DialogHeader>
-            <DialogTitle>{title}</DialogTitle>
-            {description && <DialogDescription>{description}</DialogDescription>}
-          </DialogHeader>
+          {header}
           {warning && (
             <div className="flex gap-3 rounded-md border border-warning/40 bg-warning/10 p-3" role="alert">
               <AlertTriangle className="h-5 w-5 shrink-0 text-warning mt-0.5" />
@@ -153,14 +208,7 @@ export function EntityForm({
             ))}
           </div>
           {children && <div className="mt-4">{children}</div>}
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={submitting}>
-              {submitting ? "Saving…" : submitLabel}
-            </Button>
-          </DialogFooter>
+          {footer}
         </form>
       </DialogContent>
     </Dialog>
