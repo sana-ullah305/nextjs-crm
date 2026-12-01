@@ -41,26 +41,35 @@ export const GET = apiHandler(async (req: NextRequest) => {
   const teamIds = hasPermission(user, "contacts:read_all")
     ? undefined
     : await teamMemberIds(user);
+
+  const visibilityClause = hasPermission(user, "contacts:read_all")
+    ? {}
+    : { OR: [{ ownerId: { in: teamIds } }, { ownerId: null }] };
+
+  const searchClause = q.q
+    ? {
+        OR: [
+          { firstName: { contains: q.q } },
+          { lastName: { contains: q.q } },
+          { email: { contains: q.q } },
+          { phone: { contains: q.q } },
+        ],
+      }
+    : {};
+
+  const andClauses = [visibilityClause, searchClause].filter(
+    (clause) => Object.keys(clause).length > 0
+  );
+
   const where = {
     organizationId: user.organizationId,
     deletedAt: null,
-    ...(hasPermission(user, "contacts:read_all")
-      ? {}
-      : { OR: [{ ownerId: { in: teamIds } }, { ownerId: null }] }),
     ...(q.status ? { status: q.status } : {}),
     ...(q.companyId ? { companyId: q.companyId } : {}),
     ...(q.ownerId ? { ownerId: q.ownerId } : {}),
-    ...(q.q
-      ? {
-          OR: [
-            { firstName: { contains: q.q } },
-            { lastName: { contains: q.q } },
-            { email: { contains: q.q } },
-            { phone: { contains: q.q } },
-          ],
-        }
-      : {}),
+    ...(andClauses.length > 0 ? { AND: andClauses } : {}),
   };
+
   const [total, contacts] = await Promise.all([
     db.contact.count({ where }),
     db.contact.findMany({

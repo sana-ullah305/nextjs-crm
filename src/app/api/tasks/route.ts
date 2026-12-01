@@ -6,11 +6,12 @@ import {
   parseBody,
   parseQuery,
 } from "@/server/api";
-import { requireApiUserWith } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, teamMemberIds } from "@/server/rbac";
 import { taskCreateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { clientIp } from "@/server/api";
+import type { Prisma } from "@/generated/prisma/client";
 
 const listQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
@@ -25,21 +26,43 @@ const listQuerySchema = z.object({
 export const GET = apiHandler(async (req: NextRequest) => {
   const user = await requireApiUserWith("tasks:read");
   const q = parseQuery(req, listQuerySchema);
-  const where = {
+  const teamIds = hasPermission(user, "tasks:read_all")
+    ? undefined
+    : await teamMemberIds(user);
+
+  const visibilityClause = hasPermission(user, "tasks:read_all")
+    ? ({} as Prisma.TaskWhereInput)
+    : ({
+        OR: [
+          { assignedUserId: { in: teamIds } },
+          { assignedUserId: null },
+          { createdById: { in: teamIds } },
+          { createdById: null },
+        ],
+      } as Prisma.TaskWhereInput);
+
+  const searchClause = q.q
+    ? ({
+        OR: [
+          { title: { contains: q.q } },
+          { description: { contains: q.q } },
+        ],
+      } as Prisma.TaskWhereInput)
+    : ({} as Prisma.TaskWhereInput);
+
+  const andClauses = [visibilityClause, searchClause].filter(
+    (clause) => Object.keys(clause).length > 0
+  );
+
+  const where: Prisma.TaskWhereInput = {
     organizationId: user.organizationId,
     deletedAt: null,
     ...(q.status ? { status: q.status } : {}),
     ...(q.type ? { type: q.type } : {}),
-    ...(q.ownerId ? { ownerId: q.ownerId } : {}),
-    ...(q.q
-      ? {
-          OR: [
-            { title: { contains: q.q } },
-            { description: { contains: q.q } },
-          ],
-        }
-      : {}),
+    ...(q.ownerId ? { assignedUserId: q.ownerId } : {}),
+    ...(andClauses.length > 0 ? { AND: andClauses } : {}),
   };
+
   const [total, tasks] = await Promise.all([
     db.task.count({ where }),
     db.task.findMany({

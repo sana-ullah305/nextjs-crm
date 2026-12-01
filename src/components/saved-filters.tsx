@@ -165,7 +165,7 @@ export function SavedFilters({
       </DropdownMenu>
 
       <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Save current filters</DialogTitle>
             <DialogDescription>

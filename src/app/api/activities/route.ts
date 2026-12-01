@@ -6,11 +6,12 @@ import {
   parseBody,
   parseQuery,
 } from "@/server/api";
-import { requireApiUserWith } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, teamMemberIds, ROLES } from "@/server/rbac";
 import { activityCreateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { clientIp } from "@/server/api";
+import type { Prisma } from "@/generated/prisma/client";
 
 const listQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
@@ -24,20 +25,39 @@ const listQuerySchema = z.object({
 export const GET = apiHandler(async (req: NextRequest) => {
   const user = await requireApiUserWith("activities:read");
   const q = parseQuery(req, listQuerySchema);
-  const where = {
+  const isPrivileged = user.role === ROLES.ADMIN || user.role === ROLES.MANAGER;
+  const teamIds = isPrivileged ? undefined : await teamMemberIds(user);
+
+  const visibilityClause = isPrivileged
+    ? ({} as Prisma.ActivityWhereInput)
+    : ({
+        OR: [
+          { userId: { in: teamIds } },
+          { userId: null },
+        ],
+      } as Prisma.ActivityWhereInput);
+
+  const searchClause = q.q
+    ? ({
+        OR: [
+          { title: { contains: q.q } },
+          { description: { contains: q.q } },
+        ],
+      } as Prisma.ActivityWhereInput)
+    : ({} as Prisma.ActivityWhereInput);
+
+  const andClauses = [visibilityClause, searchClause].filter(
+    (clause) => Object.keys(clause).length > 0
+  );
+
+  const where: Prisma.ActivityWhereInput = {
     organizationId: user.organizationId,
     deletedAt: null,
     ...(q.type ? { type: q.type } : {}),
-    ...(q.ownerId ? { ownerId: q.ownerId } : {}),
-    ...(q.q
-      ? {
-          OR: [
-            { title: { contains: q.q } },
-            { description: { contains: q.q } },
-          ],
-        }
-      : {}),
+    ...(q.ownerId ? { userId: q.ownerId } : {}),
+    ...(andClauses.length > 0 ? { AND: andClauses } : {}),
   };
+
   const [total, activities] = await Promise.all([
     db.activity.count({ where }),
     db.activity.findMany({

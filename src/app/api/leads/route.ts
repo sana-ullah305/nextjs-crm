@@ -6,7 +6,7 @@ import {
   parseBody,
   parseQuery,
 } from "@/server/api";
-import { requireApiUserWith } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, teamMemberIds } from "@/server/rbac";
 import { leadCreateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
@@ -25,22 +25,44 @@ const listQuerySchema = z.object({
 export const GET = apiHandler(async (req: NextRequest) => {
   const user = await requireApiUserWith("leads:read");
   const q = parseQuery(req, listQuerySchema);
+  const teamIds = hasPermission(user, "leads:read_all")
+    ? undefined
+    : await teamMemberIds(user);
+
+  const visibilityClause = hasPermission(user, "leads:read_all")
+    ? {}
+    : {
+        OR: [
+          { ownerId: { in: teamIds } },
+          { ownerId: null },
+          { assignedUserId: { in: teamIds } },
+          { assignedUserId: null },
+        ],
+      };
+
+  const searchClause = q.q
+    ? {
+        OR: [
+          { firstName: { contains: q.q } },
+          { lastName: { contains: q.q } },
+          { email: { contains: q.q } },
+        ],
+      }
+    : {};
+
+  const andClauses = [visibilityClause, searchClause].filter(
+    (clause) => Object.keys(clause).length > 0
+  );
+
   const where = {
     organizationId: user.organizationId,
     deletedAt: null,
     ...(q.status ? { status: q.status } : {}),
     ...(q.sourceId ? { sourceId: q.sourceId } : {}),
     ...(q.assignedUserId ? { assignedUserId: q.assignedUserId } : {}),
-    ...(q.q
-      ? {
-          OR: [
-            { firstName: { contains: q.q } },
-            { lastName: { contains: q.q } },
-            { email: { contains: q.q } },
-          ],
-        }
-      : {}),
+    ...(andClauses.length > 0 ? { AND: andClauses } : {}),
   };
+
   const orderBy = q.sort === "recent"
     ? { createdAt: "desc" as const }
     : q.sort === "score"

@@ -6,7 +6,7 @@ import {
   parseBody,
   parseQuery,
 } from "@/server/api";
-import { requireApiUserWith } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, teamMemberIds } from "@/server/rbac";
 import { companyCreateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
@@ -24,6 +24,14 @@ const listQuerySchema = z.object({
 export const GET = apiHandler(async (req: NextRequest) => {
   const user = await requireApiUserWith("companies:read");
   const q = parseQuery(req, listQuerySchema);
+  const teamIds = hasPermission(user, "companies:read_all")
+    ? undefined
+    : await teamMemberIds(user);
+
+  const visibilityClause = hasPermission(user, "companies:read_all")
+    ? {}
+    : { OR: [{ ownerId: { in: teamIds } }, { ownerId: null }] };
+
   const searchClause = q.q
     ? {
         OR: [
@@ -33,12 +41,19 @@ export const GET = apiHandler(async (req: NextRequest) => {
         ],
       }
     : {};
+
+  const andClauses = [visibilityClause, searchClause].filter(
+    (clause) => Object.keys(clause).length > 0
+  );
+
   const where = {
+    organizationId: user.organizationId,
     deletedAt: null,
     ...(q.industry ? { industry: q.industry } : {}),
     ...(q.ownerId ? { ownerId: q.ownerId } : {}),
-    AND: [searchClause],
+    ...(andClauses.length > 0 ? { AND: andClauses } : {}),
   };
+
   const [total, companies] = await Promise.all([
     db.company.count({ where }),
     db.company.findMany({

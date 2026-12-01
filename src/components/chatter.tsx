@@ -160,7 +160,7 @@ export function Chatter({ entityType, entityId }: Props) {
         </Badge>
       </CardHeader>
       <CardContent className="p-3 space-y-3">
-        <div className="border border-border rounded-lg bg-muted/50 p-3 max-h-[320px] overflow-y-auto">
+        <div className="border border-border rounded-lg bg-muted/50 p-3 max-h-[50vh] overflow-y-auto">
           {loading ? (
             <p className="text-xs text-muted-foreground text-center">Loading…</p>
           ) : messages.length === 0 ? (
