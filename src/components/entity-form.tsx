@@ -23,7 +23,7 @@ export type FieldDef = {
   required?: boolean;
   placeholder?: string;
   defaultValue?: string | number;
-  colSpan?: 1 | 2 | 3;
+  colSpan?: 1 | 2;
 };
 
 export type FieldErrors = Record<string, string>;
@@ -41,7 +41,7 @@ export function FormField({
 }) {
   const id = `field-${field.name}`;
   return (
-    <div className={cn("flex flex-col gap-1.5", field.colSpan === 2 && "sm:col-span-2", field.colSpan === 3 && "sm:col-span-3", field.type === "textarea" && "sm:col-span-3")}>
+    <div className={cn("flex flex-col gap-1.5", field.colSpan === 2 && "sm:col-span-2")}>
       <Label htmlFor={id}>
         {field.label}
         {field.required && <span className="text-destructive ml-0.5">*</span>}
@@ -178,7 +178,7 @@ export function EntityForm({
                   <p className="text-sm text-warning">{warning}</p>
                 </div>
               )}
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {fields.map((f) => (
                   <FormField
                     key={f.name}
