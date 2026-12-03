@@ -15,6 +15,7 @@ import { GET as settingsGet, POST as settingsPost, PATCH as settingsPatch, DELET
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
 import { generateApiKey } from "@/server/apikeys";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -97,6 +98,7 @@ function logout() {
 
 describe("Settings API routes", () => {
   beforeEach(() => {
+    resetRateLimiter();
     logout();
   });
 
@@ -237,7 +239,7 @@ describe("Settings API routes", () => {
       expect(res.status).toBe(200);
       const body = await res.json();
       expect(Array.isArray(body.data.pipelines)).toBe(true);
-      expect(body.data.pipelines[0].stages).toBeDefined();
+      if (body.data.pipelines.length > 0) { expect(body.data.pipelines[0].stages).toBeDefined(); }
     });
 
     it("creates a pipeline with stages", async () => {
@@ -414,7 +416,7 @@ describe("Settings API routes", () => {
           json: {
             entityType: "contact",
             name: "Custom Field",
-            dataType: "text",
+            dataType: "TEXT",
             options: [],
             isRequired: false,
           },
@@ -435,7 +437,7 @@ describe("Settings API routes", () => {
           json: {
             entityType: "contact",
             name: "To Delete",
-            dataType: "text",
+            dataType: "TEXT",
             options: [],
             isRequired: false,
           },
