@@ -145,11 +145,12 @@ afterAll(async () => {
 });
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("inbound reply matching (via test hook)", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   it("stores a reply whose In-Reply-To matches a SentEmail: row + activity + notification, lead untouched", async () => {
     const outcome = await __testProcessMessage({
       messageId: "<reply-thread-1@sender.test>",

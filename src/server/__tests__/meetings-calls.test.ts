@@ -99,11 +99,12 @@ async function loginAs(email: string) {
 }
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("meetings CRUD", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   let meetingId = "";
 
   it("rep schedules a meeting with an attendee", async () => {

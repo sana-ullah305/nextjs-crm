@@ -100,11 +100,12 @@ afterAll(async () => {
 });
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("QA2 regression: unsubToken in enrollments list response", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   it("GET /:id/enrollments must not expose unsubToken per row", async () => {
     const sequence = await db.sequence.create({
       data: { organizationId: orgId, name: "sec-probe-seq", createdById: adminId },

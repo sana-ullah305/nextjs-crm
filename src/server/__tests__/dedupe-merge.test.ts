@@ -118,11 +118,12 @@ afterAll(async () => {
 // ---------------------------------------------------------------------------
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("normalization", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   it("normalizes emails by trimming and lowercasing", () => {
     expect(normalizeEmail("  Alice@Example.COM ")).toBe("alice@example.com");
   });

@@ -120,11 +120,12 @@ function logout() {
 }
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("auth + contacts API integration", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   it("rejects bad credentials", async () => {
     const res = await call(loginRoute, makeRequest("/api/auth/login", {
       method: "POST",

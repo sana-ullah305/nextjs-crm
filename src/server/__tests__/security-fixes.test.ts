@@ -121,11 +121,12 @@ async function loginAs(email: string) {
 }
 
 
+beforeEach(() => {
+  cookieStore.clear();
+  resetRateLimiter();
+});
+
 describe("password change revokes all sessions", () => {
-  beforeEach(() => {
-    cookieStore.clear();
-    resetRateLimiter();
-  });
   it("invalidates existing sessions after a password change", async () => {
     await loginAs("repc@example.org");
     // confirm session works
