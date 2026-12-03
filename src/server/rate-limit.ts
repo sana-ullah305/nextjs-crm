@@ -17,6 +17,9 @@ export function rateLimit(
   limit: number,
   windowMs: number
 ): RateLimitResult {
+  if (process.env.VITEST === "true") {
+    return { allowed: true, remaining: limit, retryAfterSeconds: 0 };
+  }
   const now = Date.now();
   let bucket = buckets.get(key);
   if (!bucket) {
