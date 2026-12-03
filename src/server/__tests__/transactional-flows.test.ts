@@ -101,12 +101,12 @@ afterAll(async () => {
   await db.organization.deleteMany();
 });
 
+
+describe("transactional flows", () => {
   beforeEach(() => {
     cookieStore.clear();
     resetRateLimiter();
   });
-
-describe("transactional flows", () => {
   it("converts a lead atomically (contact + deal + lead update)", async () => {
     await loginAs("admin@tx.test");
     const res = await call(leadsPost, makeRequest(`/api/leads/${leadId}`, { method: "POST", json: { createDeal: true } }), leadCtx(leadId));

@@ -146,12 +146,12 @@ function qCtx(id: string | undefined) {
   return ctx(id);
 }
 
+
+describe("Quotations API", () => {
   beforeEach(() => {
     cookieStore.clear();
     resetRateLimiter();
   });
-
-describe("Quotations API", () => {
   it("requires authentication", async () => {
     logout();
     const res = await call(qList, makeRequest("/api/quotations?dealId=" + dealId), qCtx(undefined));

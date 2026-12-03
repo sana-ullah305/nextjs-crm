@@ -98,12 +98,12 @@ async function loginAs(email: string) {
   expect(res.status).toBe(200);
 }
 
+
+describe("meetings CRUD", () => {
   beforeEach(() => {
     cookieStore.clear();
     resetRateLimiter();
   });
-
-describe("meetings CRUD", () => {
   let meetingId = "";
 
   it("rep schedules a meeting with an attendee", async () => {

@@ -117,12 +117,12 @@ afterAll(async () => {
 // Normalization
 // ---------------------------------------------------------------------------
 
+
+describe("normalization", () => {
   beforeEach(() => {
     cookieStore.clear();
     resetRateLimiter();
   });
-
-describe("normalization", () => {
   it("normalizes emails by trimming and lowercasing", () => {
     expect(normalizeEmail("  Alice@Example.COM ")).toBe("alice@example.com");
   });
