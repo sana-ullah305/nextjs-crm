@@ -3,7 +3,7 @@
  * Pattern: src/server/__tests__/features.test.ts (direct route-handler
  * calls against the isolated test SQLite database).
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 

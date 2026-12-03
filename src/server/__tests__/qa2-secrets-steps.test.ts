@@ -17,7 +17,7 @@
  * unique-position guard (kept: documents the schema-comment divergence
  * noted in the report).
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 

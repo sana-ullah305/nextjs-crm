@@ -3,7 +3,7 @@
  * search features. Runs against the isolated test SQLite database using the
  * same direct route-handler pattern as api-integration.test.ts.
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 

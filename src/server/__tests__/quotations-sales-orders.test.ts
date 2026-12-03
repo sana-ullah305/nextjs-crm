@@ -5,7 +5,7 @@
  * direct handler invocation — no HTTP server, no mocks except next/headers
  * cookies (swapped for an in-memory store).
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 

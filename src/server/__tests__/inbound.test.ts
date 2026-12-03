@@ -6,7 +6,7 @@
  * test hook, and the scan endpoint's "IMAP not configured" path is verified
  * with the IMAP_* env vars unset.
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 

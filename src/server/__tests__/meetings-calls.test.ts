@@ -5,7 +5,7 @@
  * vitest.setup.ts), real Prisma, real session auth, route handlers invoked
  * directly. next/headers cookies are swapped for an in-memory store.
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 
