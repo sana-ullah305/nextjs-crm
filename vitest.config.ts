@@ -9,6 +9,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     fileParallelism: false,
     maxWorkers: 1,
+    pool: "threads",
     testTimeout: 30_000,
     projects: [
       {
