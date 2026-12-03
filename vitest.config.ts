@@ -18,7 +18,7 @@ export default defineConfig({
           name: "server",
           environment: "node",
           pool: "forks",
-          isolate: false,
+          isolate: true,
           setupFiles: ["./vitest.setup.ts", "./vitest.server.setup.ts"],
           include: ["src/server/**/*.test.ts"],
         },
