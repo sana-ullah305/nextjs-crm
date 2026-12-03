@@ -17,7 +17,7 @@ export default defineConfig({
         test: {
           name: "server",
           environment: "node",
-          pool: "vmThreads",
+          pool: "forks",
           isolate: false,
           setupFiles: ["./vitest.setup.ts", "./vitest.server.setup.ts"],
           include: ["src/server/**/*.test.ts"],
