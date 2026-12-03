@@ -1368,7 +1368,7 @@ export default function SettingsPage() {
             <div>
               <CardTitle>Sales teams</CardTitle>
               <CardDescription>
-                Group sales reps into teams. Teammates can see each other's leads.
+                Group sales reps into teams. Teammates can see each other&apos;s leads.
               </CardDescription>
             </div>
             <Button size="sm" onClick={openNewTeam}>
@@ -2555,7 +2555,7 @@ export default function SettingsPage() {
                         />
                         {ruleValues.condition.operator === "isSet" || ruleValues.condition.operator === "isNotSet" ? (
                           <p className="text-xs text-muted-foreground">
-                            Value not required for "{ruleValues.condition.operator}".
+                            Value not required for &quot;{ruleValues.condition.operator}&quot;.
                           </p>
                         ) : null}
                       </>

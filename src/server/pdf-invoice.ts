@@ -192,7 +192,7 @@ export function generateInvoicePdf(input: InvoicePdfInput): Promise<Buffer> {
     doc.moveDown(1);
 
     // ---- Line items table ----
-    let tableY = doc.y;
+    const tableY = doc.y;
     drawTableHeader(doc, tableY);
     let rowY = tableY + 20;
 

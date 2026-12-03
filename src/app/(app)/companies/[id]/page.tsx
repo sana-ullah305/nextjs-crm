@@ -83,6 +83,23 @@ export default function CompanyDetailPage() {
     }
   }, [id]);
 
+  const uploadFileToEntity = useCallback(async (file: File, entityType: string, entityId: string) => {
+    const formData = new FormData();
+    formData.append("entityType", entityType);
+    formData.append("entityId", entityId);
+    formData.append("file", file);
+    setUploadError("");
+    const res = await fetch("/api/attachments", {
+      method: "POST",
+      credentials: "same-origin",
+      body: formData,
+    });
+    if (!res.ok) {
+      const payload = await res.json().catch(() => ({}));
+      throw new Error((payload as { error?: { message?: string } })?.error?.message ?? "Upload failed");
+    }
+  }, []);
+
   const handleUploadFiles = useCallback(
     async (files: FileList | null) => {
       if (!files?.length) return;
@@ -100,25 +117,8 @@ export default function CompanyDetailPage() {
         setUploading(false);
       }
     },
-    [id, toastSuccess, load]
+    [id, toastSuccess, load, uploadFileToEntity]
   );
-
-  const uploadFileToEntity = useCallback(async (file: File, entityType: string, entityId: string) => {
-    const formData = new FormData();
-    formData.append("entityType", entityType);
-    formData.append("entityId", entityId);
-    formData.append("file", file);
-    setUploadError("");
-    const res = await fetch("/api/attachments", {
-      method: "POST",
-      credentials: "same-origin",
-      body: formData,
-    });
-    if (!res.ok) {
-      const payload = await res.json().catch(() => ({}));
-      throw new Error((payload as { error?: { message?: string } })?.error?.message ?? "Upload failed");
-    }
-  }, []);
 
   const deleteAttachment = useCallback(
     async (attachmentId: string) => {

@@ -7,7 +7,6 @@ export default defineConfig({
   test: {
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     fileParallelism: false,
     testTimeout: 30_000,
     projects: [
@@ -18,6 +17,7 @@ export default defineConfig({
           environment: "node",
           pool: "vmThreads",
           isolate: false,
+          setupFiles: ["./vitest.setup.ts", "./vitest.server.setup.ts"],
           include: ["src/server/**/*.test.ts"],
         },
       },
