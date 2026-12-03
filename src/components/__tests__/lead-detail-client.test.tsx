@@ -7,6 +7,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
+import { ToastProvider } from "@/components/ui/toast";
+
 const push = vi.fn();
 const replace = vi.fn();
 const refresh = vi.fn();
@@ -44,6 +46,9 @@ vi.mock("@/components/enroll-dialog", () => ({
 }));
 vi.mock("@/components/merge-dialog", () => ({
   MergeDialog: () => <div data-testid="merge-dialog" />,
+}));
+vi.mock("@/components/custom-fields-section", () => ({
+  CustomFieldsSection: () => null,
 }));
 
 import LeadDetailClient, { type LeadDetailData } from "@/components/lead-detail-client";
@@ -99,7 +104,7 @@ function makeLead(overrides: Partial<LeadDetailData> = {}): LeadDetailData {
 
 describe("LeadDetailClient", () => {
   it("renders the lead name, email, status and score badge", () => {
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     expect(screen.getByRole("heading", { name: "Grace Hopper" })).toBeInTheDocument();
     expect(screen.getAllByText((_, el) => el?.textContent?.includes("grace@acme.test") ?? false).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("QUALIFIED")).toBeInTheDocument();
@@ -109,23 +114,25 @@ describe("LeadDetailClient", () => {
 
   it("shows the duplicate warning banner when candidates exist", () => {
     render(
-      <LeadDetailClient
-        lead={makeLead({
-          duplicateCandidates: [
-            {
-              id: "lead-2",
-              type: "lead",
-              firstName: "Grace",
-              lastName: "Hopper",
-              email: "grace@acme.test",
-              phone: "",
-              status: "NEW",
-              score: 100,
-              matchReasons: ["email_exact"],
-            },
-          ],
-        })}
-      />
+      <ToastProvider>
+        <LeadDetailClient
+          lead={makeLead({
+            duplicateCandidates: [
+              {
+                id: "lead-2",
+                type: "lead",
+                firstName: "Grace",
+                lastName: "Hopper",
+                email: "grace@acme.test",
+                phone: "",
+                status: "NEW",
+                score: 100,
+                matchReasons: ["email_exact"],
+              },
+            ],
+          })}
+        />
+      </ToastProvider>
     );
     expect(screen.getByText(/1 potential duplicate/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Review & merge/ })).toBeInTheDocument();
@@ -133,28 +140,30 @@ describe("LeadDetailClient", () => {
 
   it("shows the converted banner and contact link when converted", () => {
     render(
-      <LeadDetailClient
-        lead={makeLead({
-          status: "CONVERTED",
-          convertedAt: new Date().toISOString(),
-          contactId: "contact-1",
-          contact: { id: "contact-1", firstName: "Grace", lastName: "Hopper" },
-        })}
-      />
+      <ToastProvider>
+        <LeadDetailClient
+          lead={makeLead({
+            status: "CONVERTED",
+            convertedAt: new Date().toISOString(),
+            contactId: "contact-1",
+            contact: { id: "contact-1", firstName: "Grace", lastName: "Hopper" },
+          })}
+        />
+      </ToastProvider>
     );
     expect(screen.getAllByText(/Converted/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole("link", { name: /View contact/ }).length).toBeGreaterThanOrEqual(1);
   });
 
   it("renders the activity timeline and notes", () => {
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     expect(screen.getByText("Discovery call")).toBeInTheDocument();
     expect(screen.getByText("Very interested")).toBeInTheDocument();
   });
 
   it("adds a note via the API and shows a notice", async () => {
     apiPost.mockResolvedValueOnce({ id: "n-2", body: "New note" });
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     const textarea = screen.getByLabelText("New note");
     fireEvent.change(textarea, { target: { value: "New note" } });
     fireEvent.click(screen.getByRole("button", { name: "Add note" }));
@@ -167,20 +176,20 @@ describe("LeadDetailClient", () => {
   });
 
   it("opens the edit form with pre-filled values", () => {
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     fireEvent.click(screen.getByRole("button", { name: /Edit/ }));
     expect(screen.getByTestId("entity-form")).toBeInTheDocument();
   });
 
   it("opens the convert dialog", () => {
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     fireEvent.click(screen.getByRole("button", { name: /Convert/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByText(/Creates a contact record/)).toBeInTheDocument();
   });
 
   it("navigates to the lead on back link", () => {
-    render(<LeadDetailClient lead={makeLead()} />);
+    render(<ToastProvider><LeadDetailClient lead={makeLead()} /></ToastProvider>);
     const back = screen.getByRole("link", { name: /Back to leads/ });
     expect(back).toHaveAttribute("href", "/leads");
   });

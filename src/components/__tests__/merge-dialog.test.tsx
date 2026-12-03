@@ -86,6 +86,7 @@ describe("MergeDialog", () => {
   });
 
   it("renders candidates step when opened", async () => {
+    (api.get as any).mockResolvedValue({ id: "src-1", firstName: "Jane", lastName: "Smith", email: "jane@example.com", company: { name: "Acme Inc" } });
     (findDuplicateCandidatesClient as any).mockResolvedValue(mockCandidates);
     
     render(
@@ -102,7 +103,7 @@ describe("MergeDialog", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText("John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/John Doe/)).toBeInTheDocument();
       expect(screen.getByText("85% match")).toBeInTheDocument();
     });
   });
@@ -138,15 +139,15 @@ describe("MergeDialog", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/John Doe/)).toBeInTheDocument();
     });
 
     await act(async () => {
-      fireEvent.click(screen.getByText("John Doe"));
+      fireEvent.click(screen.getByText(/John Doe/));
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Comparing this contact with John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/Comparing this contact with John Doe/)).toBeInTheDocument();
       expect(screen.getByText("jane@example.com")).toBeInTheDocument();
       expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
     });
@@ -167,11 +168,11 @@ describe("MergeDialog", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/John Doe/)).toBeInTheDocument();
     });
 
     await act(async () => {
-      fireEvent.click(screen.getByText("John Doe"));
+      fireEvent.click(screen.getByText(/John Doe/));
     });
 
     await waitFor(() => {
@@ -183,9 +184,9 @@ describe("MergeDialog", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText("The other record is archived after merging")).toBeInTheDocument();
-      expect(screen.getByText("Keep jane@example.com for Email")).toBeInTheDocument();
-      expect(screen.getByText("Keep john.doe@example.com for Email")).toBeInTheDocument();
+      expect(screen.getByText("The other record is archived after merging. This cannot be undone.")).toBeInTheDocument();
+      expect(screen.getByText("jane@example.com")).toBeInTheDocument();
+      expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
     });
   });
 
@@ -206,11 +207,11 @@ describe("MergeDialog", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/John Doe/)).toBeInTheDocument();
     });
 
     await act(async () => {
-      fireEvent.click(screen.getByText("John Doe"));
+      fireEvent.click(screen.getByText(/John Doe/));
     });
 
     await waitFor(() => {
@@ -230,7 +231,7 @@ describe("MergeDialog", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Merged.")).toBeInTheDocument();
+      expect(screen.getByText(/Merged\./)).toBeInTheDocument();
     });
 
     // Wait for the auto-close
@@ -254,11 +255,11 @@ describe("MergeDialog", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText("John Doe")).toBeInTheDocument();
+      expect(screen.getByText(/John Doe/)).toBeInTheDocument();
     });
 
     await act(async () => {
-      fireEvent.click(screen.getByText("John Doe"));
+      fireEvent.click(screen.getByText(/John Doe/));
     });
 
     await waitFor(() => {

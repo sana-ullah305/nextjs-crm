@@ -32,7 +32,7 @@ const AUDIT_ACTION: Record<EntityType, Record<Action, string>> = {
   deals: { delete: "DEAL_BULK_DELETE", assign: "DEAL_BULK_ASSIGN", addTag: "DEAL_BULK_TAG" },
 };
 
-export const POST = apiHandler<{}>(async (req: NextRequest) => {
+export const POST = apiHandler<Record<string, unknown>>(async (req: NextRequest) => {
   const body = await parseBody(req, bulkActionSchema);
   const { entityType, ids, action, params } = body;
 

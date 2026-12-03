@@ -26,7 +26,7 @@ vi.mock("@/lib/email-template", () => ({
   }),
 }));
 
-import { api } from "@/lib/api-client";
+import { api, ApiError } from "@/lib/api-client";
 import { renderTemplateClient } from "@/lib/email-template";
 
 const mockTemplates = [
@@ -160,7 +160,7 @@ describe("ComposeEmail", () => {
 
   it("shows error when email not configured", async () => {
     (api.post as any).mockRejectedValue(
-      new (eval("require('@/lib/api-client').ApiError"))(
+      new ApiError(
         "SMTP not configured",
         "EMAIL_NOT_CONFIGURED"
       )
@@ -188,7 +188,7 @@ describe("ComposeEmail", () => {
 
   it("shows error when email send fails", async () => {
     (api.post as any).mockRejectedValue(
-      new (eval("require('@/lib/api-client').ApiError"))(
+      new ApiError(
         "Connection timeout",
         "EMAIL_SEND_FAILED",
         500

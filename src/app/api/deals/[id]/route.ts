@@ -313,8 +313,8 @@ async function updateDeal(req: NextRequest, dealId: string) {
   const body = await parseBody(req, dealUpdateSchema);
 
   let stageUpdate: Record<string, unknown> = {};
-  let stageHistoryData: Record<string, unknown> | null = null;
-  let activityData: Record<string, unknown> | null = null;
+  let stageHistoryData: Prisma.StageHistoryCreateInput | null = null;
+  let activityData: Prisma.ActivityCreateInput | null = null;
 
   if (body.stageId) {
     const stage = await db.stage.findFirst({
@@ -471,10 +471,10 @@ async function updateDeal(req: NextRequest, dealId: string) {
   });
 
   if (stageHistoryData) {
-    await db.stageHistory.create({ data: stageHistoryData as any });
+    await db.stageHistory.create({ data: stageHistoryData });
   }
   if (activityData) {
-    await db.activity.create({ data: activityData as any });
+    await db.activity.create({ data: activityData });
   }
   const stageChanged = body.stageId !== undefined && body.stageId !== deal.stageId;
   if (stageChanged) {

@@ -6,7 +6,7 @@ import { quotationCreateSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 
-type Ctx = { params: Promise<{}> };
+type Ctx = { params: Promise<Record<string, unknown>> };
 
 async function resolveId(ctx: Ctx): Promise<string | null> {
   const params = await ctx.params;

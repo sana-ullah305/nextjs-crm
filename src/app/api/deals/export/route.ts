@@ -17,7 +17,7 @@ function csvEscape(v: string): string {
   return /^[=+\-@]/.test(cell) ? `'${cell}` : cell;
 }
 
-export const GET = apiHandler<{}>(async (req: NextRequest) => {
+export const GET = apiHandler<Record<string, unknown>>(async (req: NextRequest) => {
   const user = await requireApiUserWith("deals:export");
   const q = parseQuery(req, exportQuerySchema);
   const where = {

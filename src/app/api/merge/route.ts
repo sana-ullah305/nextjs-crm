@@ -4,6 +4,7 @@ import { apiHandler, ok, parseBody, ApiNotFoundError, clientIp } from "@/server/
 import { requireApiUserWith, canAccessRecord } from "@/server/rbac";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
+import type { SessionUser } from "@/server/auth";
 
 /**
  * POST /api/merge — merge two same-org records, re-pointing every related
@@ -88,7 +89,7 @@ export const POST = apiHandler(async (req: NextRequest) => {
  */
 async function executeMerge(
   req: NextRequest,
-  user: { id: string; organizationId: string; role: string },
+  user: SessionUser,
   body: z.infer<typeof mergeBodySchema>
 ): Promise<MergeResult> {
   const { type, sourceId, targetId } = body;
@@ -119,9 +120,9 @@ async function executeMerge(
   // but the guard is enforced here so the merge can never touch a record the
   // actor may not read even if the permission gate is later relaxed. A blocked
   // record looks like 404 to avoid leaking its existence.
-  const sourceOwner = (source as { ownerId?: string | null }).ownerId;
-  const targetOwner = (target as { ownerId?: string | null }).ownerId;
-  if (!canAccessRecord(user as never, sourceOwner) || !canAccessRecord(user as never, targetOwner)) {
+  const sourceOwner = source.ownerId ?? null;
+  const targetOwner = target.ownerId ?? null;
+  if (!canAccessRecord(user, sourceOwner) || !canAccessRecord(user, targetOwner)) {
     throw new ApiNotFoundError("Source record not found");
   }
 
@@ -139,7 +140,7 @@ async function executeMerge(
  */
 async function runMerge(
   req: NextRequest,
-  user: { id: string; organizationId: string },
+  user: SessionUser,
   orgId: string,
   body: z.infer<typeof mergeBodySchema>,
   sourceKind: "contact" | "lead",

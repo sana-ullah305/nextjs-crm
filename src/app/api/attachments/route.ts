@@ -17,7 +17,7 @@ const listQuerySchema = z.object({
   pageSize: z.coerce.number().int().min(1).max(100).default(50),
 });
 
-type Ctx = { params: Promise<{}> };
+type Ctx = { params: Promise<Record<string, unknown>> };
 
 export const GET = apiHandler<Ctx>(async (req, ctx) => {
   const user = await requireApiUserWith("attachments:read");

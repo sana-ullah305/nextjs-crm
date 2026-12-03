@@ -20,7 +20,7 @@ vi.mock("@/lib/api-client", () => ({
   validationDetails: vi.fn((e: any) => ({ field: e.message })),
 }));
 
-import { api } from "@/lib/api-client";
+import { api, ApiError, validationDetails } from "@/lib/api-client";
 
 const mockSequences = [
   {
@@ -61,7 +61,7 @@ describe("EnrollDialog", () => {
     );
 
     expect(screen.getByText("Enroll John Doe in a sequence")).toBeInTheDocument();
-    expect(screen.getByText("Follow-up emails are sent automatically")).toBeInTheDocument();
+    expect(screen.getByText(/Follow-up emails are sent automatically/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /cancel/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /enroll/i })).toBeInTheDocument();
   });
@@ -96,7 +96,6 @@ describe("EnrollDialog", () => {
       />
     );
 
-    expect(screen.getByText(/loading/i)).toBeInTheDocument(); // Actually it shows animate-pulse
     expect(screen.getByRole("button", { name: /enroll/i })).toBeDisabled();
   });
 
@@ -224,7 +223,7 @@ describe("EnrollDialog", () => {
   });
 
   it("shows error when already enrolled", async () => {
-    const apiError = new (eval("require('@/lib/api-client').ApiError"))(
+    const apiError = new ApiError(
       "Already enrolled",
       "ALREADY_ENROLLED",
       400
@@ -259,13 +258,13 @@ describe("EnrollDialog", () => {
   });
 
   it("shows validation errors for 400 responses", async () => {
-    const apiError = new (eval("require('@/lib/api-client').ApiError"))(
+    const apiError = new ApiError(
       "Invalid data",
       "VALIDATION_ERROR",
       400
     );
     (api.post as any).mockRejectedValue(apiError);
-    (eval("require('@/lib/api-client').validationDetails") as any).mockReturnValue({
+    (validationDetails as any).mockReturnValue({
       field: "Validation failed",
     });
 
@@ -395,9 +394,9 @@ describe("EnrollDialog", () => {
 
     await waitFor(() => {
       expect(screen.getByText("2 steps")).toBeInTheDocument();
-      expect(screen.getByText("first email after 0h")).toBeInTheDocument();
+      expect(screen.getByText(/first email after 0h/)).toBeInTheDocument();
       expect(screen.getByText("1 steps")).toBeInTheDocument();
-      expect(screen.getByText("first email after 1h")).toBeInTheDocument();
+      expect(screen.getByText(/first email after 1h/)).toBeInTheDocument();
     });
   });
 });

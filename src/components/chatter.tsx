@@ -132,8 +132,8 @@ export function Chatter({ entityType, entityId }: Props) {
         setContent("");
         setSuggestions([]);
         void loadMessages();
-      } catch (err: any) {
-        alert(err?.message || "Failed to post message");
+      } catch (err) {
+        alert(err instanceof Error ? err.message : "Failed to post message");
       } finally {
         setSubmitting(false);
       }

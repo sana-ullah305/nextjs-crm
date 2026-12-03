@@ -6,7 +6,7 @@ import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
 import { teamCreateSchema } from "@/lib/schemas";
 
-type Ctx = { params: Promise<{}> };
+type Ctx = { params: Promise<Record<string, unknown>> };
 
 const listQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),

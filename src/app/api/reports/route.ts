@@ -95,11 +95,11 @@ export const GET = apiHandler(async (req) => {
   };
   const teamFilter = q.team;
   const filteredUsers = teamFilter
-    ? users.filter((u: any) => (u.teamMemberships ?? []).some((t: any) => t.teamId === teamFilter))
+    ? users.filter((u) => (u.teamMemberships ?? []).some((t) => t.teamId === teamFilter))
     : users;
-  const usersFiltered = filteredUsers.map((u: any) => ({
+  const usersFiltered = filteredUsers.map((u) => ({
     ...u,
-    ownedDeals: (u.ownedDeals ?? []).filter((d: any) => {
+    ownedDeals: (u.ownedDeals ?? []).filter((d) => {
       if (q.salesperson && d.ownerId !== q.salesperson) return false;
       if (q.leadSource && d.sourceId !== q.leadSource) return false;
       if (q.stage && d.stageId !== q.stage) return false;
@@ -107,19 +107,19 @@ export const GET = apiHandler(async (req) => {
       return true;
     }),
   }));
-  const wonFiltered = wonDeals.filter((d: any) => {
+  const wonFiltered = wonDeals.filter((d) => {
     if (q.salesperson && d.ownerId !== q.salesperson) return false;
     if (q.leadSource && d.sourceId !== q.leadSource) return false;
     if (!dateOk(d.wonAt)) return false;
     return true;
   });
-  const lostFiltered = lostDeals.filter((d: any) => dateOk(d.lostAt));
-  const leadsFiltered = leads.filter((l: any) => {
+  const lostFiltered = lostDeals.filter((d) => dateOk(d.lostAt));
+  const leadsFiltered = leads.filter((l) => {
     if (q.leadSource && l.sourceId !== q.leadSource) return false;
     if (!dateOk(l.createdAt)) return false;
     return true;
   });
-  const openFiltered = (openDealsRaw ?? []).filter((d: any) => {
+  const openFiltered = (openDealsRaw ?? []).filter((d) => {
     if (q.salesperson && d.ownerId !== q.salesperson) return false;
     if (q.leadSource && d.sourceId !== q.leadSource) return false;
     if (q.stage && d.stageId !== q.stage) return false;
@@ -134,10 +134,10 @@ export const GET = apiHandler(async (req) => {
   const openDeals = openFiltered;
 
   // alias
-  (wonDeals as any) = wonDealsF;
-  (lostDeals as any) = lostDealsF;
-  (leads as any) = leadsF;
-  (users as any) = usersF;
+  (wonDeals as unknown as typeof wonDealsF) = wonDealsF;
+  (lostDeals as unknown as typeof lostDealsF) = lostDealsF;
+  (leads as unknown as typeof leadsF) = leadsF;
+  (users as unknown as typeof usersF) = usersF;
 
   const spanMonths = q.period === "year" ? 13 : q.period === "quarter" ? 4 : 2;
   const months: { month: string; revenue: number; dealsWon: number }[] = [];
@@ -299,11 +299,11 @@ export const GET = apiHandler(async (req) => {
   }
 
   const forecastSummary = {
-    totalExpectedRevenue: openDeals.reduce((s: number, d: any) => s + d.value, 0),
-    probabilityWeightedForecast: openDeals.reduce((s: number, d: any) => s + d.value * (d.stage.probability / 100), 0),
-    dealsClosingThisMonth: openDeals.filter((d: any) => d.expectedCloseDate && d.expectedCloseDate.getMonth() === now.getMonth() && d.expectedCloseDate.getFullYear() === now.getFullYear()).length,
-    dealsClosingThisQuarter: openDeals.filter((d: any) => d.expectedCloseDate && d.expectedCloseDate >= new Date(now.getFullYear(), now.getMonth(), 1) && d.expectedCloseDate <= new Date(now.getFullYear(), now.getMonth() + 3, 0)).length,
-    pipelineCoverageRatio: summary.revenue > 0 ? Math.round((openDeals.reduce((s: number, d: any) => s + d.value, 0) / summary.revenue) * 100) / 100 : 0,
+    totalExpectedRevenue: openDeals.reduce((s: number, d) => s + d.value, 0),
+    probabilityWeightedForecast: openDeals.reduce((s: number, d) => s + d.value * (d.stage.probability / 100), 0),
+    dealsClosingThisMonth: openDeals.filter((d) => d.expectedCloseDate && d.expectedCloseDate.getMonth() === now.getMonth() && d.expectedCloseDate.getFullYear() === now.getFullYear()).length,
+    dealsClosingThisQuarter: openDeals.filter((d) => d.expectedCloseDate && d.expectedCloseDate >= new Date(now.getFullYear(), now.getMonth(), 1) && d.expectedCloseDate <= new Date(now.getFullYear(), now.getMonth() + 3, 0)).length,
+    pipelineCoverageRatio: summary.revenue > 0 ? Math.round((openDeals.reduce((s: number, d) => s + d.value, 0) / summary.revenue) * 100) / 100 : 0,
   };
 
   return ok({ summary, months, teamPerformance, funnel, acquisitionBySource, forecastByStage, monthlyTrend, forecastSummary });

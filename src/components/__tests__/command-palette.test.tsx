@@ -2,17 +2,30 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import { CommandPalette } from "@/components/command-palette";
 
+// Mock next/navigation for useRouter
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    replace: vi.fn(),
+    refresh: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    prefetch: vi.fn(),
+  }),
+  usePathname: () => "/",
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 // Mock fetch globally
 global.fetch = vi.fn();
 
 describe("CommandPalette", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it("renders search button", () => {
@@ -105,11 +118,6 @@ describe("CommandPalette", () => {
       fireEvent.change(input, { target: { value: "john" } });
     });
 
-    // Advance timers past debounce
-    await act(async () => {
-      vi.advanceTimersByTime(300);
-    });
-
     await waitFor(() => {
       expect(screen.getByText("John Doe")).toBeInTheDocument();
       expect(screen.getByText("john@example.com")).toBeInTheDocument();
@@ -148,7 +156,7 @@ describe("CommandPalette", () => {
     });
 
     await act(async () => {
-      vi.advanceTimersByTime(300);
+
     });
 
     await waitFor(() => {
@@ -171,7 +179,7 @@ describe("CommandPalette", () => {
     });
 
     await act(async () => {
-      vi.advanceTimersByTime(300);
+
     });
 
     await waitFor(() => {
@@ -213,7 +221,7 @@ describe("CommandPalette", () => {
     });
 
     await act(async () => {
-      vi.advanceTimersByTime(300);
+
     });
 
     await waitFor(() => {
@@ -236,7 +244,9 @@ describe("CommandPalette", () => {
 
     // Second item should be active
     await waitFor(() => {
-      expect(screen.getByText("Contact Two")).toHaveAttribute("aria-selected", "true");
+      const options = screen.getAllByRole("option");
+      const contactTwoOption = options.find((o) => o.textContent?.includes("Contact Two"));
+      expect(contactTwoOption).toHaveAttribute("aria-selected", "true");
     });
   });
 });
