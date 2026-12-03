@@ -37,6 +37,7 @@ import {
 } from "@/app/api/sequences/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -65,6 +66,7 @@ let orgId: string;
 let adminId: string;
 
 beforeAll(async () => {
+    resetRateLimiter();
   const org = await db.organization.create({ data: { name: "QA2 Secrets Org" } });
   orgId = org.id;
   adminId = (

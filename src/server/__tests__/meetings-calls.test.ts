@@ -27,6 +27,7 @@ import { GET as callsGet, POST as callsPost } from "@/app/api/calls/route";
 import { GET as callGet, PATCH as callPatch, DELETE as callDelete } from "@/app/api/calls/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -59,6 +60,7 @@ let orgId: string;
 let contactId = "";
 
 beforeAll(async () => {
+    resetRateLimiter();
   await db.session.deleteMany();
   await db.meetingAttendee.deleteMany();
   await db.meeting.deleteMany();

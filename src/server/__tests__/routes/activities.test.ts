@@ -14,6 +14,7 @@ vi.mock("next/headers", () => ({
 import { GET as activitiesGet, POST as activitiesPost, DELETE as activitiesDelete } from "@/app/api/activities/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -124,6 +125,7 @@ function logout() {
 
 describe("Activities/Notes API routes", () => {
   beforeEach(() => {
+    resetRateLimiter();
     logout();
   });
 

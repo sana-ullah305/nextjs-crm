@@ -24,6 +24,7 @@ import { POST as sequencesPost } from "@/app/api/sequences/[id]/route";
 import { GET as unsubscribeGet } from "@/app/api/unsubscribe/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 import { GET as meGet } from "@/app/api/auth/me/route";
 
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -61,6 +62,7 @@ let dealBId: string;
 let companyBId: string;
 
 beforeAll(async () => {
+    resetRateLimiter();
   await db.session.deleteMany();
   await db.notification.deleteMany();
   await db.activity.deleteMany();

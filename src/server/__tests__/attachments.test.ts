@@ -17,6 +17,7 @@ import { GET as attachmentsGet, POST as attachmentsPost } from "@/app/api/attach
 import { GET as attachmentGet, DELETE as attachmentDelete } from "@/app/api/attachments/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 import { resolveUploadPath } from "@/server/storage";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -116,6 +117,7 @@ function makeMultipart(file: File, entityType: string, entityId: string) {
 
 describe("Attachments API routes", () => {
   beforeEach(() => {
+    resetRateLimiter();
     logout();
   });
 

@@ -32,6 +32,7 @@ import { GET as usersGet } from "@/app/api/users/[id]/route";
 import { PATCH as tasksPatch } from "@/app/api/tasks/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -64,6 +65,7 @@ let orgId: string;
 let contactId = "";
 
 beforeAll(async () => {
+    resetRateLimiter();
   // Wipe test DB data (schema applied by setup script).
   await db.session.deleteMany();
   await db.notification.deleteMany();
