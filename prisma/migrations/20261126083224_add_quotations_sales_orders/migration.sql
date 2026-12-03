@@ -1,17 +1,3 @@
--- CreateTable
-CREATE TABLE "Product" (
-    "id" TEXT NOT NULL PRIMARY KEY,
-    "organizationId" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "description" TEXT NOT NULL DEFAULT '',
-    "sku" TEXT,
-    "unitPrice" REAL NOT NULL,
-    "currency" TEXT NOT NULL DEFAULT 'USD',
-    "isActive" BOOLEAN NOT NULL DEFAULT true,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
-    CONSTRAINT "Product_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "Organization" ("id") ON DELETE CASCADE ON UPDATE CASCADE
-);
 
 -- CreateTable
 CREATE TABLE "Quotation" (
@@ -22,13 +8,13 @@ CREATE TABLE "Quotation" (
     "contactId" TEXT,
     "companyId" TEXT,
     "status" TEXT NOT NULL DEFAULT 'DRAFT',
-    "validUntil" DATETIME,
+    "validUntil" TIMESTAMPTZ,
     "subtotal" REAL NOT NULL DEFAULT 0,
     "tax" REAL NOT NULL DEFAULT 0,
     "total" REAL NOT NULL DEFAULT 0,
     "notes" TEXT NOT NULL DEFAULT '',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
+    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMPTZ NOT NULL,
     CONSTRAINT "Quotation_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "Organization" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "Quotation_dealId_fkey" FOREIGN KEY ("dealId") REFERENCES "Deal" ("id") ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT "Quotation_contactId_fkey" FOREIGN KEY ("contactId") REFERENCES "Contact" ("id") ON DELETE SET NULL ON UPDATE CASCADE,
@@ -45,7 +31,7 @@ CREATE TABLE "QuotationLineItem" (
     "quantity" REAL NOT NULL DEFAULT 1,
     "unitPrice" REAL NOT NULL,
     "total" REAL NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "QuotationLineItem_quotationId_fkey" FOREIGN KEY ("quotationId") REFERENCES "Quotation" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "QuotationLineItem_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product" ("id") ON DELETE SET NULL ON UPDATE CASCADE
 );
@@ -60,14 +46,14 @@ CREATE TABLE "SalesOrder" (
     "contactId" TEXT,
     "companyId" TEXT,
     "status" TEXT NOT NULL DEFAULT 'PENDING',
-    "orderDate" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "orderDate" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "subtotal" REAL NOT NULL DEFAULT 0,
     "tax" REAL NOT NULL DEFAULT 0,
     "total" REAL NOT NULL DEFAULT 0,
     "shippingAddress" TEXT NOT NULL DEFAULT '',
     "notes" TEXT NOT NULL DEFAULT '',
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL,
+    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMPTZ NOT NULL,
     CONSTRAINT "SalesOrder_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "Organization" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "SalesOrder_quotationId_fkey" FOREIGN KEY ("quotationId") REFERENCES "Quotation" ("id") ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT "SalesOrder_dealId_fkey" FOREIGN KEY ("dealId") REFERENCES "Deal" ("id") ON DELETE SET NULL ON UPDATE CASCADE,
@@ -85,19 +71,10 @@ CREATE TABLE "SalesOrderLineItem" (
     "quantity" REAL NOT NULL DEFAULT 1,
     "unitPrice" REAL NOT NULL,
     "total" REAL NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "SalesOrderLineItem_salesOrderId_fkey" FOREIGN KEY ("salesOrderId") REFERENCES "SalesOrder" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "SalesOrderLineItem_productId_fkey" FOREIGN KEY ("productId") REFERENCES "Product" ("id") ON DELETE SET NULL ON UPDATE CASCADE
 );
-
--- CreateIndex
-CREATE INDEX "Product_organizationId_isActive_idx" ON "Product"("organizationId", "isActive");
-
--- CreateIndex
-CREATE INDEX "Product_organizationId_name_idx" ON "Product"("organizationId", "name");
-
--- CreateIndex
-CREATE UNIQUE INDEX "Product_organizationId_sku_key" ON "Product"("organizationId", "sku");
 
 -- CreateIndex
 CREATE INDEX "Quotation_organizationId_idx" ON "Quotation"("organizationId");

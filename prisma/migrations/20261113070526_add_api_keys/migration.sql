@@ -6,10 +6,10 @@ CREATE TABLE "ApiKey" (
     "keyHash" TEXT NOT NULL,
     "prefix" TEXT NOT NULL,
     "createdById" TEXT NOT NULL,
-    "lastUsedAt" DATETIME,
+    "lastUsedAt" TIMESTAMPTZ,
     "isActive" BOOLEAN NOT NULL DEFAULT true,
-    "revokedAt" DATETIME,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "revokedAt" TIMESTAMPTZ,
+    "createdAt" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "ApiKey_organizationId_fkey" FOREIGN KEY ("organizationId") REFERENCES "Organization" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "ApiKey_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "User" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
