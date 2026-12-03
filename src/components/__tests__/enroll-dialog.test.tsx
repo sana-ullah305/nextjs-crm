@@ -9,12 +9,14 @@ vi.mock("@/lib/api-client", () => ({
     post: vi.fn(),
   },
   ApiError: class extends Error {
-    code: string;
     status: number;
-    constructor(message: string, code: string, status: number = 500) {
+    code: string;
+    details?: unknown;
+    constructor(status: number, message: string, code: string = "", details?: unknown) {
       super(message);
-      this.code = code;
       this.status = status;
+      this.code = code;
+      this.details = details;
     }
   },
   validationDetails: vi.fn((e: any) => ({ field: e.message })),

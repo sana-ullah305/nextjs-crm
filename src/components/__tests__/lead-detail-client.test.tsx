@@ -50,6 +50,12 @@ vi.mock("@/components/merge-dialog", () => ({
 vi.mock("@/components/custom-fields-section", () => ({
   CustomFieldsSection: () => null,
 }));
+vi.mock("@/components/attachments-section", () => ({
+  AttachmentsSection: () => <div data-testid="attachments-section" />,
+}));
+vi.mock("@/components/chatter", () => ({
+  Chatter: () => <div data-testid="chatter" />,
+}));
 
 import LeadDetailClient, { type LeadDetailData } from "@/components/lead-detail-client";
 
