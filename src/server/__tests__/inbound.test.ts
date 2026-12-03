@@ -144,6 +144,11 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("inbound reply matching (via test hook)", () => {
   it("stores a reply whose In-Reply-To matches a SentEmail: row + activity + notification, lead untouched", async () => {
     const outcome = await __testProcessMessage({

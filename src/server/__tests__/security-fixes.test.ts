@@ -120,6 +120,11 @@ async function loginAs(email: string) {
   expect(res.status).toBe(200);
 }
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("password change revokes all sessions", () => {
   it("invalidates existing sessions after a password change", async () => {
     await loginAs("repc@example.org");

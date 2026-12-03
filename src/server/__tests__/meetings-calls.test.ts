@@ -98,6 +98,11 @@ async function loginAs(email: string) {
   expect(res.status).toBe(200);
 }
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("meetings CRUD", () => {
   let meetingId = "";
 

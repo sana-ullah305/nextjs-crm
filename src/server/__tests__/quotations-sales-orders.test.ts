@@ -146,6 +146,11 @@ function qCtx(id: string | undefined) {
   return ctx(id);
 }
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("Quotations API", () => {
   it("requires authentication", async () => {
     logout();

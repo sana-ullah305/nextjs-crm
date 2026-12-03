@@ -101,6 +101,11 @@ afterAll(async () => {
   await db.organization.deleteMany();
 });
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("transactional flows", () => {
   it("converts a lead atomically (contact + deal + lead update)", async () => {
     await loginAs("admin@tx.test");

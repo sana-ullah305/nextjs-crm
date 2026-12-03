@@ -99,6 +99,11 @@ afterAll(async () => {
   await db.organization.delete({ where: { id: orgId } });
 });
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("QA2 regression: unsubToken in enrollments list response", () => {
   it("GET /:id/enrollments must not expose unsubToken per row", async () => {
     const sequence = await db.sequence.create({

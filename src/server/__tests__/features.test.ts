@@ -151,6 +151,11 @@ afterAll(async () => {
   await db.$disconnect();
 });
 
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
+
 describe("email outreach API", () => {
   it("rejects sending when SMTP is not configured (409 EMAIL_NOT_CONFIGURED)", async () => {
     await loginAs("admin@feature.test");
