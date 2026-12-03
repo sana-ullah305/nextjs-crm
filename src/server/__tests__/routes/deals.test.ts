@@ -14,6 +14,7 @@ vi.mock("next/headers", () => ({
 import { GET as dealsGet, POST as dealsPost, PATCH as dealsPatch, DELETE as dealsDelete } from "@/app/api/deals/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -141,6 +142,7 @@ function logout() {
 
 describe("Deals API routes", () => {
   beforeEach(() => {
+    resetRateLimiter();
     logout();
   });
 
@@ -323,7 +325,7 @@ describe("Deals API routes", () => {
       makeRequest(`/api/deals/${deal.id}?action=move`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
-        json: { stageId: stageLostId },
+        json: { stageId: stageLostId, lostReasonId },
       }) as never,
       ctx(deal.id)
     );
