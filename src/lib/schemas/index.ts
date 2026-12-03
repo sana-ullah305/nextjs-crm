@@ -75,7 +75,7 @@ export const automationRuleCreateSchema = z.object({
 export const automationRuleUpdateSchema = automationRuleCreateSchema.partial();
 
 const emptyToUndefined = (v: string | null | undefined) =>
-  (v === null || v === "" || v === undefined ? undefined : v);
+  (v === "" || v === undefined ? undefined : v);
 
 const trimToDefault = (v: string | undefined) => (v === undefined ? "" : v.trim());
 const optionalTrimmed = z
