@@ -26,7 +26,7 @@ type Ctx = { params: Promise<{ id: string }> };
 
 async function resolvePath(ctx: Ctx): Promise<string[]> {
   const parts = ((await ctx?.params) ?? undefined) as unknown as { id: string } | undefined;
-  return parts?.id ? [parts.id] : [];
+  return parts?.id ? parts.id.split("/") : [];
 }
 
 // Fragment identifiers for the nested resources that share this catch-all:

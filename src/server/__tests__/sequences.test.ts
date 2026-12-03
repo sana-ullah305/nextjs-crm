@@ -57,7 +57,7 @@ function makeRequest(pathname: string, init?: { method?: string; json?: unknown 
 }
 
 function seqCtx(segments?: string | string[]) {
-  const id = Array.isArray(segments) ? segments[0] : segments;
+  const id = Array.isArray(segments) ? segments.join("/") : segments;
   return { params: Promise.resolve({ id: id as string }) };
 }
 

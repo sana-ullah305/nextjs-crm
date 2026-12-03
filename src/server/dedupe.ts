@@ -295,7 +295,7 @@ export class MergeGuardError extends Error {
 
 async function tableExists(tableName: string): Promise<boolean> {
   const rows = await db.$queryRawUnsafe<Array<{ name: string }>>(
-    `SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?`,
+    `SELECT table_name AS name FROM information_schema.tables WHERE table_schema = 'public' AND table_name = $1`,
     tableName
   );
   return rows.length > 0;
@@ -345,14 +345,23 @@ export async function assertNotAlreadyEnrolled(
   const contactIds = contacts.map((c) => c.id);
   const leadIds = leads.map((l) => l.id);
 
-  const conditions: string[] = [`"enrolledEmail" = ?`];
-  const params: Array<string> = [organizationId, "ACTIVE", normalized];
+  const params: Array<string> = [];
+  let idx = 1;
+  const enrolledEmailIdx = idx++;
+  params.push(normalized);
+  const orgIdx = idx++;
+  const statusIdx = idx++;
+  params.push(organizationId);
+  params.push("ACTIVE");
+  const conditions: string[] = [`"enrolledEmail" = $${enrolledEmailIdx}`];
   if (contactIds.length > 0) {
-    conditions.push(`("contactId" IN (${contactIds.map(() => "?").join(", ")}))`);
+    const placeholders = contactIds.map(() => `$${idx++}`).join(", ");
+    conditions.push(`("contactId" IN (${placeholders}))`);
     params.push(...contactIds);
   }
   if (leadIds.length > 0) {
-    conditions.push(`("leadId" IN (${leadIds.map(() => "?").join(", ")}))`);
+    const placeholders = leadIds.map(() => `$${idx++}`).join(", ");
+    conditions.push(`("leadId" IN (${placeholders}))`);
     params.push(...leadIds);
   }
 
@@ -365,7 +374,7 @@ export async function assertNotAlreadyEnrolled(
     }>
   >(
     `SELECT "id", "contactId", "leadId", "sequenceId" FROM "SequenceEnrollment" ` +
-      `WHERE "organizationId" = ? AND "status" = ? AND (${conditions.join(" OR ")}) LIMIT 1`,
+      `WHERE "organizationId" = $${orgIdx} AND "status" = $${statusIdx} AND (${conditions.join(" OR ")}) LIMIT 1`,
     ...params
   );
   const enrollment = rows[0];
