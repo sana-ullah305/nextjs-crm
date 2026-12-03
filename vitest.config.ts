@@ -8,6 +8,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     fileParallelism: false,
+    maxWorkers: 1,
     testTimeout: 30_000,
     projects: [
       {
