@@ -118,7 +118,7 @@ beforeAll(async () => {
   orgId = (await db.organization.create({ data: { name: "Feature Org" } })).id;
   const passwordHash = await hashPassword("password123");
   const admin = await db.user.create({
-    data: { organizationId: orgId, name: "Admin", email: "admin@feature.test", passwordHash, role: "ADMIN" },
+    data: { organizationId: orgId, name: "Admin", email: "admin@feature.test", passwordHash, role: "ADMIN", notificationPreferences: {} },
   });
   adminId = admin.id;
   const rep = await db.user.create({
@@ -318,7 +318,7 @@ describe("reminder scheduler", () => {
 
     // The assignee got an in-app notification.
     const notif = await db.notification.findFirst({
-      where: { userId: adminId, type: "WARNING", title: { contains: "Follow-up" } },
+      where: { userId: adminId, type: "WARNING", title: { contains: "Follow-up", mode: "insensitive" } },
     });
     expect(notif).not.toBeNull();
   });

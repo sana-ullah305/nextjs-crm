@@ -33,9 +33,9 @@ export const GET = apiHandler(async (req) => {
         AND: [
           {
             OR: [
-              { firstName: { contains: q } },
-              { lastName: { contains: q } },
-              { email: { contains: q } },
+              { firstName: { contains: q, mode: "insensitive" } },
+              { lastName: { contains: q, mode: "insensitive" } },
+              { email: { contains: q, mode: "insensitive" } },
             ],
           },
           ...(seeAll
@@ -60,7 +60,7 @@ export const GET = apiHandler(async (req) => {
         deletedAt: null,
         AND: [
           {
-            OR: [{ name: { contains: q } }, { domain: { contains: q } }],
+            OR: [{ name: { contains: q, mode: "insensitive" } }, { domain: { contains: q, mode: "insensitive" } }],
           },
           ...(seeAll
             ? []
@@ -79,10 +79,10 @@ export const GET = apiHandler(async (req) => {
         AND: [
           {
             OR: [
-              { firstName: { contains: q } },
-              { lastName: { contains: q } },
-              { email: { contains: q } },
-              { companyName: { contains: q } },
+              { firstName: { contains: q, mode: "insensitive" } },
+              { lastName: { contains: q, mode: "insensitive" } },
+              { email: { contains: q, mode: "insensitive" } },
+              { companyName: { contains: q, mode: "insensitive" } },
             ],
           },
           ...(seeAll
@@ -115,7 +115,7 @@ export const GET = apiHandler(async (req) => {
         organizationId: orgId,
         deletedAt: null,
         status: "OPEN",
-        name: { contains: q },
+        name: { contains: q, mode: "insensitive" },
         ...(seeAll ? {} : { OR: [{ ownerId: user.id }, { ownerId: null }] }),
       },
       select: { id: true, name: true, value: true, currency: true, ownerId: true },
@@ -126,7 +126,7 @@ export const GET = apiHandler(async (req) => {
       where: {
         organizationId: orgId,
         status: { in: ["PENDING", "IN_PROGRESS"] },
-        title: { contains: q },
+        title: { contains: q, mode: "insensitive" },
         ...(seeAll
           ? {}
           : { OR: [{ assignedUserId: user.id }, { assignedUserId: null }] }),
