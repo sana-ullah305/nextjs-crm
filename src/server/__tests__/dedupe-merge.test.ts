@@ -28,6 +28,7 @@ import {
 import { normalizeEmail, normalizeName } from "@/lib/dedupe-normalize";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -68,6 +69,7 @@ let adminId: string;
 let otherOrgAdminId: string;
 
 beforeAll(async () => {
+    resetRateLimiter();
   await db.session.deleteMany();
   await db.notification.deleteMany();
   await db.followUpReminder.deleteMany();

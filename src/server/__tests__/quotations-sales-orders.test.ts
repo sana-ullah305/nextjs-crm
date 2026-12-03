@@ -26,6 +26,7 @@ import { GET as soList, POST as soCreate } from "@/app/api/sales-orders/route";
 import { GET as soGet, PATCH as soPatch, DELETE as soDelete } from "@/app/api/sales-orders/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -61,6 +62,7 @@ let companyId: string;
 let productId: string;
 
 beforeAll(async () => {
+    resetRateLimiter();
   // Wipe test DB data (schema applied by setup script).
   await db.salesOrderLineItem.deleteMany();
   await db.salesOrder.deleteMany();

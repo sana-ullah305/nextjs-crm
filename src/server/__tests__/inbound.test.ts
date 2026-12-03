@@ -25,6 +25,7 @@ import { GET as inboundGet, POST as inboundPost } from "@/app/api/inbound/route"
 import { __testProcessMessage, runInboundScan } from "@/server/inbound-mail";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -68,6 +69,7 @@ async function loginAs(email: string) {
 }
 
 beforeAll(async () => {
+    resetRateLimiter();
   await db.session.deleteMany();
   await db.notification.deleteMany();
   await db.followUpReminder.deleteMany();
