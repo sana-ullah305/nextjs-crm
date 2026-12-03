@@ -79,7 +79,7 @@ async function logActivity(req: NextRequest) {
       leadId: body.leadId || null,
       userId: user.id,
       durationMinutes: body.durationMinutes ?? null,
-      occurredAt: parseDate(body.occurredAt) ?? new Date(),
+      occurredAt: parseDate(body.occurredAt ?? undefined) ?? new Date(),
     },
     include: { user: { select: { id: true, name: true, avatarColor: true } } },
   });

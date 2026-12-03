@@ -121,7 +121,7 @@ async function createDeal(req: NextRequest) {
       ownerId: body.ownerId || user.id,
       sourceId: body.sourceId || null,
       value: body.value,
-      expectedCloseDate: parseDate(body.expectedCloseDate),
+      expectedCloseDate: parseDate(body.expectedCloseDate ?? undefined),
       nextStep: body.nextStep,
       summary: body.notes,
       probability: stage.probability,
@@ -460,7 +460,7 @@ async function updateDeal(req: NextRequest, dealId: string) {
       ...(body.value !== undefined ? { value: body.value } : {}),
       ...(body.status !== undefined && !body.stageId ? { status: body.status } : {}),
       ...(body.expectedCloseDate !== undefined
-        ? { expectedCloseDate: parseDate(body.expectedCloseDate) }
+        ? { expectedCloseDate: parseDate(body.expectedCloseDate ?? undefined) }
         : {}),
       ...(body.nextStep !== undefined ? { nextStep: body.nextStep } : {}),
       ...(body.notes !== undefined ? { summary: body.notes } : {}),

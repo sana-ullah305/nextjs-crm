@@ -58,8 +58,8 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
   }
   const body = await parseBody(req, meetingUpdateSchema);
-  const startTime = body.startTime !== undefined ? parseDate(body.startTime) : undefined;
-  const endTime = body.endTime !== undefined ? parseDate(body.endTime) : undefined;
+  const startTime = body.startTime !== undefined ? parseDate(body.startTime ?? undefined) : undefined;
+  const endTime = body.endTime !== undefined ? parseDate(body.endTime ?? undefined) : undefined;
 
   const updated = await db.meeting.update({
     where: { id },

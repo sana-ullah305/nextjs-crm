@@ -162,7 +162,7 @@ export const POST = apiHandler<Ctx>(async (req, ctx) => {
 async function createLead(req: NextRequest) {
   const user = await requireApiUserWith("leads:create");
   const body = await parseBody(req, leadCreateSchema);
-  const followUp = parseDate(body.followUpAt);
+  const followUp = parseDate(body.followUpAt ?? undefined);
   let companyId: string | null = null;
   if (body.companyName) {
     const company = await db.company.findFirst({
@@ -198,7 +198,7 @@ async function createLead(req: NextRequest) {
       status: body.status,
       score,
       estimatedValue: body.estimatedValue,
-      expectedCloseDate: parseDate(body.expectedCloseDate),
+      expectedCloseDate: parseDate(body.expectedCloseDate ?? undefined),
       followUpAt: followUp,
       summary: body.notes ?? "",
       assignedUserId: body.assignedUserId || user.id,
@@ -398,7 +398,7 @@ async function convertLead(req: NextRequest, leadId: string) {
           sourceId: lead.sourceId,
           value: body.dealValue ?? lead.estimatedValue,
           probability: firstStage.probability,
-          expectedCloseDate: parseDate(body.expectedCloseDate) ?? lead.expectedCloseDate,
+          expectedCloseDate: parseDate(body.expectedCloseDate ?? undefined) ?? lead.expectedCloseDate,
           leadId: lead.id,
         },
       });
@@ -479,7 +479,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
   const nextCompany = body.companyName ?? lead.companyName;
   const nextSource = body.sourceId !== undefined ? body.sourceId || null : lead.sourceId;
   const nextValue = body.estimatedValue ?? lead.estimatedValue;
-  const nextFollowUp = body.followUpAt !== undefined ? parseDate(body.followUpAt) : lead.followUpAt;
+  const nextFollowUp = body.followUpAt !== undefined ? parseDate(body.followUpAt ?? undefined) : lead.followUpAt;
   const rating = await computeScore(user.organizationId, {
     email: nextEmail,
     phone: nextPhone,
@@ -503,7 +503,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
       ...(body.status !== undefined ? { status: body.status } : {}),
       ...(body.estimatedValue !== undefined ? { estimatedValue: body.estimatedValue } : {}),
       ...(body.expectedCloseDate !== undefined
-        ? { expectedCloseDate: parseDate(body.expectedCloseDate) }
+        ? { expectedCloseDate: parseDate(body.expectedCloseDate ?? undefined) }
         : {}),
       ...(body.followUpAt !== undefined ? { followUpAt: nextFollowUp } : {}),
       ...(body.notes !== undefined ? { summary: body.notes } : {}),

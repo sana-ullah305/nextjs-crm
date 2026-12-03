@@ -103,7 +103,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     ...(body.contactId !== undefined ? { contactId: body.contactId || null } : {}),
     ...(body.companyId !== undefined ? { companyId: body.companyId || null } : {}),
     ...(body.status !== undefined ? { status: body.status } : {}),
-    ...(body.validUntil !== undefined ? { validUntil: parseDate(body.validUntil) } : {}),
+    ...(body.validUntil !== undefined ? { validUntil: parseDate(body.validUntil ?? undefined) } : {}),
     ...(body.subtotal !== undefined && body.lineItems === undefined ? { subtotal: body.subtotal } : {}),
     ...(body.tax !== undefined && body.lineItems === undefined ? { tax: body.tax } : {}),
     ...(body.total !== undefined && body.lineItems === undefined ? { total: body.total } : {}),

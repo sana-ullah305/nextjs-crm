@@ -64,7 +64,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
       ...(body.outcome !== undefined ? { outcome: body.outcome } : {}),
       ...(body.recordingUrl !== undefined ? { recordingUrl: body.recordingUrl } : {}),
       ...(body.notes !== undefined ? { notes: body.notes } : {}),
-      ...(body.calledAt !== undefined ? { calledAt: parseDate(body.calledAt) ?? undefined } : {}),
+      ...(body.calledAt !== undefined ? { calledAt: parseDate(body.calledAt ?? undefined) ?? undefined } : {}),
     },
     include: callInclude,
   });

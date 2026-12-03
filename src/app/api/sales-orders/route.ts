@@ -138,7 +138,7 @@ async function createSalesOrder(req: NextRequest) {
       companyId: body.companyId || null,
       status: body.status,
       invoiceStatus: body.invoiceStatus,
-      orderDate: parseDate(body.orderDate) ?? new Date(),
+      orderDate: parseDate(body.orderDate ?? undefined) ?? new Date(),
       subtotal,
       tax,
       total,

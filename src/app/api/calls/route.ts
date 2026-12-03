@@ -68,7 +68,7 @@ export const POST = apiHandler<Ctx>(async (req, _ctx) => {
       outcome: body.outcome ?? "",
       recordingUrl: body.recordingUrl ?? "",
       notes: body.notes ?? "",
-      calledAt: parseDate(body.calledAt) ?? new Date(),
+      calledAt: parseDate(body.calledAt ?? undefined) ?? new Date(),
       createdById: user.id,
     },
     include: callInclude,

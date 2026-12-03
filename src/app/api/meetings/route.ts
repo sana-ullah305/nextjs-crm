@@ -65,9 +65,9 @@ export const GET = apiHandler<Ctx>(async (req) => {
 export const POST = apiHandler<Ctx>(async (req, _ctx) => {
   const user = await requireApiUserWith("meetings:create");
   const body = await parseBody(req, meetingCreateSchema);
-  const startTime = parseDate(body.startTime);
+  const startTime = parseDate(body.startTime ?? undefined);
   if (!startTime) throw new ApiNotFoundError("Invalid start time");
-  const endTime = parseDate(body.endTime);
+  const endTime = parseDate(body.endTime ?? undefined);
   const meeting = await db.meeting.create({
     data: {
       organizationId: user.organizationId,

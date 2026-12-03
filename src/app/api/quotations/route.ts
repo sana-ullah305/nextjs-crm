@@ -126,7 +126,7 @@ async function createQuotation(req: NextRequest) {
       contactId: body.contactId || null,
       companyId: body.companyId || null,
       status: body.status,
-      validUntil: parseDate(body.validUntil),
+      validUntil: parseDate(body.validUntil ?? undefined),
       subtotal,
       tax,
       total,
