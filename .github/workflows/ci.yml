@@ -45,6 +45,8 @@ jobs:
 
       - name: Prisma generate
         run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://crm:crm@localhost:5432/crm_test
 
       - name: Typecheck
         run: npm run typecheck
