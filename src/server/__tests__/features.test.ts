@@ -16,6 +16,7 @@ vi.mock("next/headers", () => ({
   }),
 }));
 
+import { resetRateLimiter } from "@/server/rate-limit";
 vi.mock("@/server/mailer", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/server/mailer")>();
   return {
