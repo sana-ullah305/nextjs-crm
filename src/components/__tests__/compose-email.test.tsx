@@ -161,6 +161,7 @@ describe("ComposeEmail", () => {
   it("shows error when email not configured", async () => {
     (api.post as any).mockRejectedValue(
       new ApiError(
+        500,
         "SMTP not configured",
         "EMAIL_NOT_CONFIGURED"
       )
@@ -189,9 +190,9 @@ describe("ComposeEmail", () => {
   it("shows error when email send fails", async () => {
     (api.post as any).mockRejectedValue(
       new ApiError(
+        500,
         "Connection timeout",
-        "EMAIL_SEND_FAILED",
-        500
+        "EMAIL_SEND_FAILED"
       )
     );
 

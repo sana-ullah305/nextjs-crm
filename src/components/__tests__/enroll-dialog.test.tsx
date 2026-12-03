@@ -224,9 +224,9 @@ describe("EnrollDialog", () => {
 
   it("shows error when already enrolled", async () => {
     const apiError = new ApiError(
+      400,
       "Already enrolled",
-      "ALREADY_ENROLLED",
-      400
+      "ALREADY_ENROLLED"
     );
     (api.post as any).mockRejectedValue(apiError);
 
@@ -259,9 +259,9 @@ describe("EnrollDialog", () => {
 
   it("shows validation errors for 400 responses", async () => {
     const apiError = new ApiError(
+      400,
       "Invalid data",
-      "VALIDATION_ERROR",
-      400
+      "VALIDATION_ERROR"
     );
     (api.post as any).mockRejectedValue(apiError);
     (validationDetails as any).mockReturnValue({

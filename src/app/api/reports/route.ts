@@ -53,7 +53,7 @@ export const GET = apiHandler(async (req) => {
     }),
     db.deal.findMany({
       where: { organizationId: orgId, deletedAt: null, status: "LOST", lostAt: { gte: start } },
-      select: { id: true, value: true, lostReason: true },
+      select: { id: true, value: true, lostReason: true, lostAt: true },
     }),
     db.lead.findMany({
       where: { organizationId: orgId, deletedAt: null },

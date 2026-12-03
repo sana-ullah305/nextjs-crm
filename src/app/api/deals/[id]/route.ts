@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import type { Prisma } from "@/generated/prisma/client";
 import { apiHandler, ok, parseBody, parseQuery, ApiNotFoundError, ApiValidationError, clientIp } from "@/server/api";
 import { requireApiUserWith, hasPermission } from "@/server/rbac";
 import { dealCreateSchema, dealUpdateSchema, stageMoveSchema } from "@/lib/schemas";
@@ -313,8 +314,8 @@ async function updateDeal(req: NextRequest, dealId: string) {
   const body = await parseBody(req, dealUpdateSchema);
 
   let stageUpdate: Record<string, unknown> = {};
-  let stageHistoryData: Prisma.StageHistoryCreateInput | null = null;
-  let activityData: Prisma.ActivityCreateInput | null = null;
+  let stageHistoryData: Prisma.StageHistoryUncheckedCreateInput | null = null;
+  let activityData: Prisma.ActivityUncheckedCreateInput | null = null;
 
   if (body.stageId) {
     const stage = await db.stage.findFirst({
