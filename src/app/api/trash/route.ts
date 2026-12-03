@@ -47,15 +47,15 @@ type TrashRow = {
 };
 
 export const GET = apiHandler(async (req: NextRequest) => {
-  await requireApiUserWith("contacts:read");
+  const user = await requireApiUserWith("contacts:read");
   const q = parseQuery(req, trashQuerySchema);
-  return ok(await listTrash(q.type));
+  return ok(await listTrash(q.type, user.organizationId));
 });
 
-async function listTrash(type: TrashType): Promise<TrashRow[]> {
+async function listTrash(type: TrashType, organizationId: string): Promise<TrashRow[]> {
   if (type === "company") {
     const rows = await db.company.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -78,7 +78,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
   }
   if (type === "contact") {
     const rows = await db.contact.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -102,7 +102,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
   }
   if (type === "lead") {
     const rows = await db.lead.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -126,7 +126,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
   }
   if (type === "deal") {
     const rows = await db.deal.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -151,7 +151,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
   }
   if (type === "task") {
     const rows = await db.task.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -175,7 +175,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
   }
   if (type === "product") {
     const rows = await db.product.findMany({
-      where: { deletedAt: { not: null } },
+      where: { organizationId, deletedAt: { not: null } },
       orderBy: { deletedAt: "desc" },
       take: 200,
       select: {
@@ -198,7 +198,7 @@ async function listTrash(type: TrashType): Promise<TrashRow[]> {
     }));
   }
   const rows = await db.priceList.findMany({
-    where: { deletedAt: { not: null } },
+    where: { organizationId, deletedAt: { not: null } },
     orderBy: { deletedAt: "desc" },
     take: 200,
     select: {

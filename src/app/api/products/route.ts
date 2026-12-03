@@ -18,6 +18,7 @@ const listQuerySchema = z.object({
   sort: z.enum(["recent", "name", "price"]).default("recent"),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(20),
+  deleted: z.enum(["true", "false"]).optional(),
 });
 
 export const GET = apiHandler(async (req: NextRequest) => {
@@ -25,7 +26,7 @@ export const GET = apiHandler(async (req: NextRequest) => {
   const q = parseQuery(req, listQuerySchema);
   const where = {
     organizationId: user.organizationId,
-    deletedAt: null,
+    ...(q.deleted === "true" ? { deletedAt: { not: null } } : { deletedAt: null }),
     ...(q.isActive !== undefined ? { isActive: q.isActive === "true" } : {}),
     ...(q.q
       ? {
