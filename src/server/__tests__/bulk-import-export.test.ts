@@ -23,6 +23,7 @@ import { POST as bulkPost } from "@/app/api/bulk/route";
 import { GET as contactsGet } from "@/app/api/contacts/[id]/route";
 import db from "@/server/db";
 import { hashPassword } from "@/server/auth";
+import { resetRateLimiter } from "@/server/rate-limit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (req: any, ctx?: any) => Promise<Response>;
@@ -112,6 +113,10 @@ async function loginAs(email: string) {
 }
 
 describe("leads CSV import", () => {
+  beforeEach(() => {
+    cookieStore.clear();
+    resetRateLimiter();
+  });
   it("imports leads and skips duplicates", async () => {
     await loginAs("admin@bulk.org");
     const res = await leadsPost(
