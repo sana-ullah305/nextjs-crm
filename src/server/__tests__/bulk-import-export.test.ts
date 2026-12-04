@@ -3,7 +3,7 @@
  * bulk-actions endpoint. Uses the shared test SQLite database and real
  * route handlers via direct invocation, mirroring api-integration.test.ts.
  */
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 
