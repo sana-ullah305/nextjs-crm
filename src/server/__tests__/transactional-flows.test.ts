@@ -39,7 +39,7 @@ function makeRequest(pathname: string, init?: { method?: string; json?: unknown 
     nextUrl: url,
   };
 }
-function leadCtx(id: string) { return { params: Promise.resolve({ id: [id] }) }; }
+function leadCtx(id: string) { return { params: Promise.resolve({ id: id }) }; }
 function settingsCtx(segments?: string[] | undefined) { return { params: Promise.resolve({ section: segments }) }; }
 function seqCtx() { return { params: Promise.resolve({ id: "" as string }) }; }
 
@@ -149,7 +149,7 @@ describe("transactional flows", () => {
   it("imports contacts in batches", async () => {
     await loginAs("admin@tx.test");
     const rows = Array.from({ length: 55 }, (_, i) => ({ firstName: `C${i}`, lastName: "L", email: `c${i}@batch.test`, company: i % 2 === 0 ? "Acme" : "" }));
-    const res = await call(contactsPost, makeRequest("/api/contacts/import", { method: "POST", json: { contacts: rows } }), { params: Promise.resolve({ id: ["import"] }) });
+    const res = await call(contactsPost, makeRequest("/api/contacts/import", { method: "POST", json: { contacts: rows } }), { params: Promise.resolve({ id: "import" }) });
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.data.imported).toBe(55);

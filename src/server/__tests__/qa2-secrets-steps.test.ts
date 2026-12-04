@@ -130,7 +130,7 @@ describe("QA2 regression: unsubToken in enrollments list response", () => {
     const res = await call(
       sequencesGet,
       makeRequest(`/api/sequences/${sequence.id}/enrollments`),
-      { params: Promise.resolve({ id: [sequence.id, "enrollments"] }) }
+      { params: Promise.resolve({ id: sequence.id + "/enrollments" }) }
     );
     expect(res.status).toBe(200);
     const rows = ((await res.json()).data.enrollments ?? []) as Array<Record<string, unknown>>;
@@ -163,7 +163,7 @@ describe("QA2 documented divergence: steps schema comment vs route guard", () =>
           ],
         },
       }),
-      { params: Promise.resolve({ id: [] }) }
+      { params: Promise.resolve({ id: "" }) }
     );
     const status = res.status;
     if (status === 201) {
