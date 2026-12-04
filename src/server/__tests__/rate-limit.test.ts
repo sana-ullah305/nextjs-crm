@@ -1,6 +1,18 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
 import { rateLimit, resetRateLimiter } from "@/server/rate-limit";
 
+const cookieStore = new Map<string, { name: string; value: string }>();
+
+vi.mock("next/headers", () => ({
+  headers: async () => ({ get: (_name: string) => null }),
+  cookies: async () => ({
+    get: (name: string) => cookieStore.get(name),
+    set: (name: string, value: string) => cookieStore.set(name, { name, value }),
+    delete: (name: string) => cookieStore.delete(name),
+  }),
+}));
+
+
 describe("sliding-window rate limiter", () => {
   beforeEach(() => resetRateLimiter());
 
@@ -39,16 +51,6 @@ describe("login rate-limit integration", { timeout: 30_000 }, () => {
     await db.user.create({
       data: { organizationId: orgId, name: "Test User", email: "ratelimit@example.org", passwordHash, role: "SALES_REP" },
     });
-
-    const cookieStore = new Map<string, { name: string; value: string }>();
-    vi.mock("next/headers", () => ({
-      headers: async () => ({ get: (_name: string) => null }),
-      cookies: async () => ({
-        get: (name: string) => cookieStore.get(name),
-        set: (name: string, value: string) => cookieStore.set(name, { name, value }),
-        delete: (name: string) => cookieStore.delete(name),
-      }),
-    }));
 
     function makeRequest(pathname: string, init?: { method?: string; headers?: Record<string, string>; json?: unknown }) {
       const url = new URL(`http://localhost:3000${pathname}`);
