@@ -186,6 +186,7 @@ describe("email outreach API", () => {
   });
 
   it("rejects invalid payloads with 400", async () => {
+    await loginAs("admin@feature.test");
     const res = await call(
       emailPost,
       makeRequest("/api/emails", {

@@ -168,6 +168,7 @@ describe("auth + contacts API integration", () => {
   });
 
   it("lists contacts with pagination metadata", async () => {
+    await loginAs("admin@example.org");
     const res = await contactsGet(makeRequest("/api/contacts?pageSize=1") as never, ctx(undefined));
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -176,6 +177,7 @@ describe("auth + contacts API integration", () => {
   });
 
   it("gets, updates, then soft-deletes a contact", async () => {
+    await loginAs("admin@example.org");
     const got = await contactsGet(makeRequest(`/api/contacts/${contactId}`) as never, ctx(contactId));
     expect(got.status).toBe(200);
     expect((await got.json()).data.email).toBe("ada@example.org");
@@ -202,6 +204,7 @@ describe("auth + contacts API integration", () => {
   });
 
   it("returns 404 for a missing contact", async () => {
+    await loginAs("admin@example.org");
     const res = await contactsGet(
       makeRequest("/api/contacts/does-not-exist") as never,
       ctx("does-not-exist")
@@ -210,6 +213,7 @@ describe("auth + contacts API integration", () => {
   });
 
   it("returns 400 with field details for invalid payload", async () => {
+    await loginAs("admin@example.org");
     const res = await contactsPost(
       makeRequest("/api/contacts", {
         method: "POST",

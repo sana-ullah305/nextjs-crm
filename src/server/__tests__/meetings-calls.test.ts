@@ -130,6 +130,7 @@ describe("meetings CRUD", () => {
   });
 
   it("lists meetings filtered by contact", async () => {
+    await loginAs("rep@example.org");
     const res = await meetingsGet(makeRequest(`/api/meetings?contactId=${contactId}`) as never, ctx(undefined));
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -137,12 +138,14 @@ describe("meetings CRUD", () => {
   });
 
   it("gets a single meeting", async () => {
+    await loginAs("rep@example.org");
     const res = await meetingGet(makeRequest(`/api/meetings/${meetingId}`) as never, ctx(meetingId));
     expect(res.status).toBe(200);
     expect((await res.json()).data.title).toBe("Discovery call");
   });
 
   it("rep cannot manage (PATCH) a meeting they did not create", async () => {
+    await loginAs("rep@example.org");
     // Rep lacks meetings:manage -> 403 at permission gate.
     const res = await meetingPatch(
       makeRequest(`/api/meetings/${meetingId}`, {
@@ -172,6 +175,7 @@ describe("meetings CRUD", () => {
   });
 
   it("admin adds, updates, and removes an attendee", async () => {
+    await loginAs("admin@example.org");
     const added = await attendeesPost(
       makeRequest(`/api/meetings/${meetingId}/attendees`, {
         method: "POST",
@@ -205,6 +209,7 @@ describe("meetings CRUD", () => {
   });
 
   it("validates missing title", async () => {
+    await loginAs("rep@example.org");
     const res = await meetingsPost(
       makeRequest("/api/meetings", {
         method: "POST",
@@ -217,6 +222,7 @@ describe("meetings CRUD", () => {
   });
 
   it("admin deletes a meeting", async () => {
+    await loginAs("admin@example.org");
     const res = await meetingDelete(makeRequest(`/api/meetings/${meetingId}`, { method: "DELETE" }) as never, ctx(meetingId));
     expect(res.status).toBe(200);
     const row = await db.meeting.findUnique({ where: { id: meetingId } });
@@ -245,18 +251,21 @@ describe("calls CRUD", () => {
   });
 
   it("lists calls filtered by contact", async () => {
+    await loginAs("rep@example.org");
     const res = await callsGet(makeRequest(`/api/calls?contactId=${contactId}`) as never, ctx(undefined));
     expect(res.status).toBe(200);
     expect((await res.json()).data.total).toBe(1);
   });
 
   it("gets a single call", async () => {
+    await loginAs("rep@example.org");
     const res = await callGet(makeRequest(`/api/calls/${callId}`) as never, ctx(callId));
     expect(res.status).toBe(200);
     expect((await res.json()).data.title).toBe("Intro call");
   });
 
   it("rep cannot manage (PATCH) a call", async () => {
+    await loginAs("rep@example.org");
     const res = await callPatch(
       makeRequest(`/api/calls/${callId}`, {
         method: "PATCH",
