@@ -17,8 +17,13 @@ if (process.env.VITEST === "true" && (process.env.TEST_DB ?? "1") === "1") {
         'integration tests, e.g. "postgresql://user:password@localhost:5432/crm_test".',
     );
   }
-  process.env.DATABASE_URL = testUrl;
-  execSync("npx prisma db push --force-reset", {
+  // Append sslmode=disable if not already present so the connection works
+  // against PostgreSQL instances that do not have TLS configured.
+  const url = testUrl.includes("sslmode=")
+    ? testUrl
+    : testUrl + (testUrl.includes("?") ? "&" : "?") + "sslmode=disable";
+  process.env.DATABASE_URL = url;
+  execSync("./node_modules/.bin/prisma db push --force-reset", {
     env: { ...process.env },
     stdio: "ignore",
     cwd: path.resolve(),

@@ -100,9 +100,14 @@ afterAll(async () => {
 });
 
 
-beforeEach(() => {
+beforeEach(async () => {
   cookieStore.clear();
   resetRateLimiter();
+  await call(
+    loginRoute,
+    makeRequest("/api/auth/login", { method: "POST", json: { email: "admin@qa2sec.test", password: "password123" } }),
+    { params: Promise.resolve({}) }
+  );
 });
 
 describe("QA2 regression: unsubToken in enrollments list response", () => {
