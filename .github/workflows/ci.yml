@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22]
+        # Node 20 removed: jsdom@31 and vitest@5 require Node >=22 (jsdom: ^22.22.2 || ^24.15.0 || >=26; vitest: ^22.12.0 || ^24.0.0 || >=26).
+        node: [22, 24]
 
     services:
       postgres:
