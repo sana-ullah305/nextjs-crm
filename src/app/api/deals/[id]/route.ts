@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import type { Prisma } from "@/generated/prisma/client";
 import { apiHandler, ok, parseBody, parseQuery, ApiNotFoundError, ApiValidationError, clientIp } from "@/server/api";
-import { requireApiUserWith, hasPermission } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, canAccessTeamRecord } from "@/server/rbac";
 import { dealCreateSchema, dealUpdateSchema, stageMoveSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
@@ -91,6 +91,9 @@ async function getDeal(id: string) {
     },
   });
   if (!deal) throw new ApiNotFoundError("Deal not found");
+  if (!(await canAccessTeamRecord(user, deal.ownerId))) {
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
+  }
   return ok(deal);
 }
 

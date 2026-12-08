@@ -99,9 +99,14 @@ async function loginAs(email: string) {
 }
 
 
-beforeEach(() => {
+beforeEach(async () => {
   cookieStore.clear();
   resetRateLimiter();
+  await call(
+    loginRoute,
+    makeRequest("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, json: { email: "admin@example.org", password: "password123" } }),
+    { params: Promise.resolve({}) }
+  );
 });
 
 describe("meetings CRUD", () => {

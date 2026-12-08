@@ -19,6 +19,10 @@ export const GET = apiHandler<Ctx>(async (req, ctx) => {
   const id = await resolveId(ctx);
   if (id === "audit") return listAudit(req);
   const user = await requireApiUserWith("users:read");
+  if (id) {
+    const target = await db.user.findFirst({ where: { id, organizationId: user.organizationId } });
+    if (!target) throw new ApiNotFoundError("User not found");
+  }
   const users = await db.user.findMany({
     where: { organizationId: user.organizationId, isActive: true },
     orderBy: { createdAt: "asc" },
@@ -141,7 +145,7 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
   const updated = await db.user.update({
     where: { id },
     data,
-    select: { id: true, name: true, email: true, role: true, isActive: true, avatarColor: true },
+    select: { id: true, name: true, email: true, role: true, isActive: true, avatarColor: true, title: true, phone: true },
   });
   // Password change invalidates every existing session for the account so
   // all other devices/tokens are forced to re-authenticate.

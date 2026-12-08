@@ -43,7 +43,7 @@ type Ctx = { params: Promise<{ id: string }> };
 
 async function resolveSegments(ctx: Ctx): Promise<string[]> {
   const parts = (await ctx.params) as unknown as { id?: string };
-  return parts.id ? [parts.id] : [];
+  return parts.id ? parts.id.split("/").filter(Boolean) : [];
 }
 
 export const GET = apiHandler<Ctx>(async (req, ctx) => {

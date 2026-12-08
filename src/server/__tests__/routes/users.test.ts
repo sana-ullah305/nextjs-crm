@@ -107,12 +107,19 @@ function logout() {
 }
 
 describe("Users API routes", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     resetRateLimiter();
     logout();
+    const { POST: loginRoute } = await import("@/app/api/auth/login/route");
+    await call(
+      loginRoute,
+      makeRequest("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, json: { email: "admin-users@example.org", password: "password123" } }),
+      { params: Promise.resolve({}) }
+    );
   });
 
   it("requires auth for GET /api/users", async () => {
+    cookieStore.clear();
     const res = await usersGet(makeRequest("/api/users") as never, ctx(undefined));
     expect(res.status).toBe(401);
   });

@@ -72,7 +72,7 @@ async function listCompanies(req: NextRequest) {
 async function getCompany(id: string) {
   const user = await requireApiUserWith("companies:read");
   const company = await db.company.findFirst({
-    where: { ...recordScope(user, "company", "read"), id, deletedAt: null },
+    where: { id, organizationId: user.organizationId, deletedAt: null },
     include: {
       owner: { select: { id: true, name: true, avatarColor: true } },
       parent: { select: { id: true, name: true } },

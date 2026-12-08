@@ -1,4 +1,4 @@
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const cookieStore = new Map<string, { name: string; value: string }>();
 
@@ -73,6 +73,10 @@ function logout() {
   cookieStore.clear();
 }
 
+beforeEach(async () => {
+  await loginAs("auth@example.org");
+});
+
 describe("Auth /me and /logout routes", () => {
   it("returns 401 for /me without session", async () => {
     cookieStore.clear();
@@ -103,6 +107,7 @@ describe("Auth /me and /logout routes", () => {
   });
 
   it("logs out and clears session cookie", async () => {
+    await db.session.deleteMany({ where: { user: { email: "auth@example.org" } } });
     await loginAs("auth@example.org");
     
     // Verify we're logged in

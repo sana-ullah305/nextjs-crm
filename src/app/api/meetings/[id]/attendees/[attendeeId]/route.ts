@@ -8,9 +8,8 @@ import { writeAudit } from "@/server/audit";
 type Ctx = { params: Promise<{ id: string }> };
 
 async function resolveIds(ctx: Ctx): Promise<{ meetingId: string | null; attendeeId: string | null }> {
-  const parts = (await ctx.params) as unknown as { id?: string };
-  const segs = parts.id ?? [];
-  return { meetingId: segs[0] ?? null, attendeeId: segs[1] ?? null };
+  const parts = (await ctx.params) as unknown as { id?: string; attendeeId?: string };
+  return { meetingId: parts.id ?? null, attendeeId: parts.attendeeId ?? null };
 }
 
 const attendeeInclude = {

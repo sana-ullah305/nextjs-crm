@@ -106,7 +106,13 @@ export async function deleteFile(filePath: string): Promise<void> {
  */
 export function resolveUploadPath(filePath: string): string {
   const root = path.resolve(UPLOAD_DIR);
-  const target = path.resolve(root, filePath);
+  // Stored paths are sometimes persisted with the upload root already prefixed
+  // (e.g. "uploads/<orgId>/<file>"). Strip a leading root segment so we don't
+  // double it.
+  const normalized = filePath.startsWith(UPLOAD_DIR + path.sep)
+    ? filePath.slice(UPLOAD_DIR.length + 1)
+    : filePath;
+  const target = path.resolve(root, normalized);
   if (target !== root && !target.startsWith(root + path.sep)) {
     const err = new Error("Unsafe file path") as NodeJS.ErrnoException;
     err.code = "EINVAL";

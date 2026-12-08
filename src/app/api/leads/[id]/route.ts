@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { apiHandler, ok, parseBody, parseQuery, ApiNotFoundError, ApiValidationError, clientIp } from "@/server/api";
-import { requireApiUserWith, hasPermission, teamMemberIds } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, teamMemberIds, canAccessTeamRecord, canReassignRecord } from "@/server/rbac";
 import { leadCreateSchema, leadUpdateSchema, leadConvertSchema, leadImportSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
@@ -102,6 +102,9 @@ async function getLead(id: string) {
     },
   });
   if (!lead) throw new ApiNotFoundError("Lead not found");
+  if (!(await canAccessTeamRecord(user, lead.assignedUserId ?? lead.ownerId))) {
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
+  }
   return ok(lead);
 }
 
@@ -474,6 +477,9 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
   }
   const body = await parseBody(req, leadUpdateSchema);
+  if (body.assignedUserId !== undefined && !canReassignRecord(user, body.assignedUserId || null, "leads:update_all")) {
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
+  }
   const nextEmail = body.email ?? lead.email;
   const nextPhone = body.phone ?? lead.phone;
   const nextCompany = body.companyName ?? lead.companyName;

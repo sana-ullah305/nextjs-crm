@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { apiHandler, ok, parseBody, parseQuery, ApiNotFoundError, clientIp } from "@/server/api";
-import { requireApiUserWith, hasPermission, canAccessTeamRecord, teamMemberIds } from "@/server/rbac";
+import { requireApiUserWith, hasPermission, canAccessTeamRecord, teamMemberIds, canReassignRecord } from "@/server/rbac";
 import { contactCreateSchema, contactUpdateSchema, contactImportSchema } from "@/lib/schemas";
 import { db } from "@/server/db";
 import { writeAudit } from "@/server/audit";
@@ -40,22 +40,26 @@ async function listContacts(req: NextRequest) {
   const where = {
     organizationId: user.organizationId,
     deletedAt: null,
-    ...(hasPermission(user, "contacts:read_all")
-      ? {}
-      : { OR: [{ ownerId: { in: teamIds } }, { ownerId: null }] }),
     ...(q.status ? { status: q.status } : {}),
     ...(q.companyId ? { companyId: q.companyId } : {}),
     ...(q.ownerId ? { ownerId: q.ownerId } : {}),
-    ...(q.q
-      ? {
-          OR: [
-            { firstName: { contains: q.q } },
-            { lastName: { contains: q.q } },
-            { email: { contains: q.q } },
-            { phone: { contains: q.q } },
-          ],
-        }
-      : {}),
+    AND: [
+      ...(hasPermission(user, "contacts:read_all")
+        ? []
+        : [{ OR: [{ ownerId: { in: teamIds } }, { ownerId: null }] }]),
+      ...(q.q
+        ? [
+            {
+              OR: [
+                { firstName: { contains: q.q } },
+                { lastName: { contains: q.q } },
+                { email: { contains: q.q } },
+                { phone: { contains: q.q } },
+              ],
+            },
+          ]
+        : []),
+    ],
   };
   const [total, contacts] = await Promise.all([
     db.contact.count({ where }),
@@ -290,6 +294,9 @@ export const PATCH = apiHandler<Ctx>(async (req, ctx) => {
     return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
   }
   const body = await parseBody(req, contactUpdateSchema);
+  if (body.ownerId !== undefined && !canReassignRecord(user, body.ownerId || null, "contacts:update_all")) {
+    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Forbidden" } }, { status: 403 });
+  }
   const tagIds = body.tags ? await resolveTags(user.organizationId, body.tags) : undefined;
   const { tags, email, ...data } = body;
   const contact = await db.contact.update({

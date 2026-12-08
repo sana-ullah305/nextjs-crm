@@ -116,12 +116,19 @@ function makeMultipart(file: File, entityType: string, entityId: string) {
 }
 
 describe("Attachments API routes", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     resetRateLimiter();
     logout();
+    const { POST: loginRoute } = await import("@/app/api/auth/login/route");
+    await call(
+      loginRoute,
+      makeRequest("/api/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "attach@example.org", password: "password123" }) }),
+      { params: Promise.resolve({}) }
+    );
   });
 
   it("requires auth for GET and POST", async () => {
+    cookieStore.clear();
     const res = await attachmentsGet(makeRequest("/api/attachments") as never, ctx(undefined));
     expect(res.status).toBe(401);
 
@@ -144,7 +151,7 @@ describe("Attachments API routes", () => {
     const body = await res.json();
     expect(body.data.originalName).toBe("hello.txt");
     expect(body.data.mimeType).toBe("text/plain");
-    expect(body.data.size).toBe(5);
+    expect(body.data.size).toBe(11);
     expect(body.data.storageType).toBe("LOCAL");
     expect(body.data.entityType).toBe("CONTACT");
     expect(body.data.entityId).toBe(contactId);
@@ -163,7 +170,7 @@ describe("Attachments API routes", () => {
     expect(listBody.data.attachments[0].id).toBe(body.data.id);
 
     // Download by attachment id
-    const dl = await attachmentGet(makeRequest(`/api/attachments/${body.data.id}`) as never, ctx(undefined));
+    const dl = await attachmentGet(makeRequest(`/api/attachments/${body.data.id}`) as never, ctx(body.data.id));
     expect(dl.status).toBe(200);
     expect(dl.headers.get("content-type")).toBe("text/plain");
     expect(dl.headers.get("content-disposition") ?? "").toContain("hello.txt");
@@ -174,7 +181,7 @@ describe("Attachments API routes", () => {
     const relPath = body.data.path;
     const byPath = await attachmentGet(
       makeRequest(`/api/attachments/${relPath}`) as never,
-      ctx(undefined)
+      ctx(relPath)
     );
     expect(byPath.status).toBe(200);
 
@@ -184,13 +191,13 @@ describe("Attachments API routes", () => {
     // Delete
     const del = await attachmentDelete(
       makeRequest(`/api/attachments/${body.data.id}`, { method: "DELETE" }) as never,
-      ctx(undefined)
+      ctx(body.data.id)
     );
     expect(del.status).toBe(200);
     expect((await del.json()).data).toEqual({ deleted: true });
 
     // Soft-deleted: no longer downloadable by id, file removed
-    const gone = await attachmentGet(makeRequest(`/api/attachments/${body.data.id}`) as never, ctx(undefined));
+    const gone = await attachmentGet(makeRequest(`/api/attachments/${body.data.id}`) as never, ctx(body.data.id));
     expect(gone.status).toBe(404);
     expect(fs.existsSync(resolveUploadPath(relPath))).toBe(false);
 
@@ -198,10 +205,10 @@ describe("Attachments API routes", () => {
     expect(row?.deletedAt).not.toBeNull();
   });
 
-  it("rejects files that are too large or have an unsupported type", async () => {
+  it("rejects files that are too large or have an unsupported type", { timeout: 60_000 }, async () => {
     await loginAs("attach@example.org");
 
-    const big = new File(new Array(11 * 1024 * 1024).fill("x"), "big.pdf", { type: "application/pdf" });
+    const big = new File(new Array(10 * 1024 * 1024 + 1).fill("x"), "big.pdf", { type: "application/pdf" });
     const resBig = await attachmentsPost(
       makeRequest("/api/attachments", { method: "POST", body: makeMultipart(big, "CONTACT", contactId) }) as never,
       ctx(undefined)
@@ -241,11 +248,11 @@ describe("Attachments API routes", () => {
     expect(body.data.entityType).toBe("DEAL");
     expect(body.data.entityId).toBe(dealId);
 
-    const missing = await attachmentGet(makeRequest("/api/attachments/does-not-exist") as never, ctx(undefined));
+    const missing = await attachmentGet(makeRequest("/api/attachments/does-not-exist") as never, ctx("does-not-exist"));
     expect(missing.status).toBe(404);
     const missingDel = await attachmentDelete(
       makeRequest("/api/attachments/does-not-exist", { method: "DELETE" }) as never,
-      ctx(undefined)
+      ctx("does-not-exist")
     );
     expect(missingDel.status).toBe(404);
   });

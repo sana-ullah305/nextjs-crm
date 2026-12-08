@@ -46,7 +46,8 @@ export const GET = apiHandler(async (req) => {
   const orgId = user.organizationId;
   const start = periodStart(q.period);
 
-  const [wonDeals, lostDeals, leads, contacts, users, openDealsRaw, sources] = await Promise.all([
+  // eslint-disable-next-line prefer-const
+  let [wonDeals, lostDeals, leads, contacts, users, openDealsRaw, sources] = await Promise.all([
     db.deal.findMany({
       where: { organizationId: orgId, deletedAt: null, status: "WON", wonAt: { gte: start } },
       select: { id: true, value: true, wonAt: true, ownerId: true, sourceId: true },
@@ -133,11 +134,10 @@ export const GET = apiHandler(async (req) => {
   const usersF = usersFiltered;
   const openDeals = openFiltered;
 
-  // alias
-  (wonDeals as unknown as typeof wonDealsF) = wonDealsF;
-  (lostDeals as unknown as typeof lostDealsF) = lostDealsF;
-  (leads as unknown as typeof leadsF) = leadsF;
-  (users as unknown as typeof usersF) = usersF;
+  wonDeals = wonDealsF;
+  lostDeals = lostDealsF;
+  leads = leadsF;
+  users = usersF;
 
   const spanMonths = q.period === "year" ? 13 : q.period === "quarter" ? 4 : 2;
   const months: { month: string; revenue: number; dealsWon: number }[] = [];
