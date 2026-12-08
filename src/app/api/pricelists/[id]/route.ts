@@ -39,6 +39,7 @@ async function listPriceLists(req: NextRequest) {
   const q = parseQuery(req, listQuerySchema);
   const where = {
     organizationId: user.organizationId,
+    deletedAt: null,
     ...(q.isDefault !== undefined ? { isDefault: q.isDefault } : {}),
     ...(q.q ? { name: { contains: q.q } } : {}),
   };
@@ -229,11 +230,11 @@ export const DELETE = apiHandler<Ctx>(async (req, ctx) => {
   if (!id) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Missing id" } }, { status: 404 });
   const user = await requireApiUserWith("pricelists:delete");
   const existing = await db.priceList.findFirst({
-    where: { id, organizationId: user.organizationId },
+    where: { id, organizationId: user.organizationId, deletedAt: null },
     select: { id: true },
   });
   if (!existing) throw new ApiNotFoundError("Price list not found");
-  await db.priceList.delete({ where: { id } });
+  await db.priceList.update({ where: { id }, data: { deletedAt: new Date() } });
   await writeAudit({
     organizationId: user.organizationId,
     userId: user.id,

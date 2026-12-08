@@ -36,6 +36,7 @@ async function listProducts(req: NextRequest) {
   const q = parseQuery(req, listQuerySchema);
   const where = {
     organizationId: user.organizationId,
+    deletedAt: null,
     ...(q.isActive !== undefined ? { isActive: q.isActive } : {}),
     ...(q.q
       ? {
@@ -138,11 +139,11 @@ export const DELETE = apiHandler<Ctx>(async (req, ctx) => {
   if (!id) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Missing id" } }, { status: 404 });
   const user = await requireApiUserWith("products:delete");
   const existing = await db.product.findFirst({
-    where: { id, organizationId: user.organizationId },
+    where: { id, organizationId: user.organizationId, deletedAt: null },
     select: { id: true },
   });
   if (!existing) throw new ApiNotFoundError("Product not found");
-  await db.product.delete({ where: { id } });
+  await db.product.update({ where: { id }, data: { deletedAt: new Date() } });
   await writeAudit({
     organizationId: user.organizationId,
     userId: user.id,
