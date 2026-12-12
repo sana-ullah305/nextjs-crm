@@ -68,8 +68,26 @@ export default function ReportsPage() {
     void load();
   }, [load]);
 
-  if (error) return <EmptyState icon={FileBarChart} title="Reports unavailable" description={error} />;
-  if (!data) return <div className="h-96 animate-pulse rounded-lg bg-muted" />;
+  if (error)
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold">Reports</h1>
+          <p className="text-sm text-muted-foreground">Sales, conversion, and team performance</p>
+        </div>
+        <EmptyState icon={FileBarChart} title="Reports unavailable" description={error} />
+      </div>
+    );
+  if (!data)
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-bold">Reports</h1>
+          <p className="text-sm text-muted-foreground">Sales, conversion, and team performance</p>
+        </div>
+        <div className="h-96 animate-pulse rounded-lg bg-muted" />
+      </div>
+    );
 
   const { summary } = data;
 
